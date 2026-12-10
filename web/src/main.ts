@@ -190,14 +190,65 @@ function notas(parent: Element, titulo: string, itens: string[], fontes: Fonte[]
   }
 }
 
-/* ------------------------------------------------------------------ abertura */
-function painelCartaz(ol: Element, id: string, href: string, num: string, rot: string, det: string, carimbo: string): void {
-  const li = el("li", { class: "pc", id }, undefined, ol);
-  const a = el("a", { href, class: "cartaz" }, undefined, li);
-  el("p", { class: "pc-num" }, num, a);
-  el("p", { class: "pc-rot" }, rot, a);
-  el("p", { class: "pc-det" }, det, a);
-  el("p", { class: "carimbo" }, carimbo, a);
+/* ------------------------------------------------------------------ abertura: carrossel de cartazes */
+type CorCartaz = "amarelo" | "rosa" | "papel";
+interface Cartaz { id: string; aba: string; cor: CorCartaz; href: string; pre: string; num: string; pos: string; legenda: string; carimbo: string }
+
+function cartazSlide(palco: Element, c: Cartaz): void {
+  document.getElementById(c.id)?.remove();
+  const a = el("a", { class: `cartaz slide ${c.cor}`, id: c.id, href: c.href, role: "tabpanel", "aria-roledescription": "cartaz" }, undefined, palco);
+  el("p", { class: "cc-pre" }, c.pre, a);
+  el("p", { class: "cc-numero" }, c.num, a);
+  el("p", { class: "cc-pos" }, c.pos, a);
+  if (c.legenda) el("p", { class: "cc-legenda" }, c.legenda, a);
+  el("p", { class: "carimbo" }, c.carimbo, a);
+}
+
+/* Troca sozinho a cada 8 s (a barra da aba é o relógio). Para quando a pessoa escolhe um cartaz. */
+function carrossel(abasInfo: { id: string; aba: string; cor: CorCartaz }[]): void {
+  const palco = secao("carrossel-palco"), ctrl = secao("carrossel-controles"), abas = secao("ci-abas");
+  const pausa = secao("ci-pausa") as HTMLButtonElement;
+  const slides = abasInfo.map((c) => secao(c.id));
+  let atual = 0;
+  abas.replaceChildren();
+  const mostrar = (i: number, foco = false) => {
+    atual = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => { s.classList.toggle("ativo", j === atual); s.toggleAttribute("inert", j !== atual); });
+    botoes.forEach((b, j) => { b.setAttribute("aria-selected", String(j === atual)); b.tabIndex = j === atual ? 0 : -1; });
+    if (foco) botoes[atual].focus();
+  };
+  const parar = () => { ctrl.classList.add("parado"); pausa.textContent = "Reproduzir"; palco.setAttribute("aria-live", "polite"); };
+  const rodar = () => { ctrl.classList.remove("parado"); pausa.textContent = "Pausar"; palco.setAttribute("aria-live", "off"); };
+  const botoes = abasInfo.map((c, i) => {
+    const b = el("button", { type: "button", class: `ci-aba ${c.cor}`, role: "tab", id: `aba-${c.id}`, "aria-controls": c.id }, undefined, abas);
+    el("span", { class: "ci-cor", "aria-hidden": "true" }, undefined, b);
+    el("span", { class: "ci-nome" }, c.aba, b);
+    el("span", { class: "ci-barra", "aria-hidden": "true" }, undefined, b);
+    slides[i].setAttribute("aria-labelledby", b.id);
+    b.addEventListener("click", () => { parar(); mostrar(i); });
+    return b;
+  });
+  abas.addEventListener("keydown", (e) => {
+    const passo = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
+    if (passo) { e.preventDefault(); parar(); mostrar(atual + passo, true); }
+    else if (e.key === "Home" || e.key === "End") { e.preventDefault(); parar(); mostrar(e.key === "Home" ? 0 : slides.length - 1, true); }
+  });
+  pausa.addEventListener("click", () => (ctrl.classList.contains("parado") ? rodar() : parar()));
+  ctrl.addEventListener("animationend", (e) => { if (e.animationName === "enche") mostrar(atual + 1); });
+  palco.addEventListener("focusin", parar);
+  // arrastar para o lado no celular
+  let x0: number | null = null, arrastou = false;
+  palco.addEventListener("pointerdown", (e) => { x0 = e.pointerType === "mouse" ? null : e.clientX; arrastou = false; });
+  palco.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50) { arrastou = true; parar(); mostrar(atual + (dx < 0 ? 1 : -1)); }
+  });
+  palco.addEventListener("click", (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) parar(); else rodar();
+  ctrl.hidden = false;
+  mostrar(0);
 }
 
 function abertura(resumo: Resumo, trilhos: Trilhos, atos: Atos, seg: Seguranca): void {
@@ -205,16 +256,22 @@ function abertura(resumo: Resumo, trilhos: Trilhos, atos: Atos, seg: Seguranca):
   const dia = Math.floor((Date.now() - inicio.getTime()) / 86_400_000) + 1;
   secao("dia-mandato").textContent = `Dia ${nf(dia)} do mandato`;
 
-  const ol = secao("painel-linhas");
-  ol.replaceChildren();
+  const palco = secao("carrossel-palco");
   const op = trilhos.operador;
-  const desde = op ? (() => { const [a, m] = op.periodo[0].split("-").map(Number); return `${MESES[m - 1].replace(".", "")} de ${a}`; })() : "";
-  painelCartaz(ol, "pc-trilhos", "#trilhos", op ? nf(op.episodios) : "?", `falhas nas linhas 8 e 9 desde ${desde}`,
-    op ? `Uma a cada ${nf(op.a_cada_dias, 1)} dias, em cada linha.` : "", "Operação com impacto pontual");
   const k = seg.kpis;
-  painelCartaz(ol, "pc-policia", "#seguranca", nf(k.mortos_ultimo_ano), `mortes pela polícia em ${k.ultimo_ano_completo}`,
-    `Uma a cada ${nf(k.horas_por_morte, 1)} horas. ${seg.manchete_sub}`, "Operação especial");
-  painelCartaz(ol, "pc-atos", "#atos", nf(atos.itens.length), "decisões do governo desde 2023", atos.manchete_sub, "Atividade programada");
+  const cartazes: Cartaz[] = [
+    { id: "cartaz-policia", aba: "Polícia", cor: "rosa", href: "#seguranca", pre: `Em ${k.ultimo_ano_completo}, a polícia matou`,
+      num: nf(k.mortos_ultimo_ano), pos: "pessoas", legenda: `Uma a cada ${nf(k.horas_por_morte, 1)} horas. ${seg.manchete_sub}`, carimbo: "Operação especial" },
+    { id: "cartaz-atos", aba: "Decisões", cor: "papel", href: "#atos", pre: "Desde 2023,",
+      num: nf(atos.itens.length), pos: "decisões do governo", legenda: atos.manchete_sub, carimbo: "Atividade programada" },
+  ];
+  if (op) {
+    const [a, m] = op.periodo[0].split("-").map(Number);
+    cartazes.unshift({ id: "cartaz-linhas89", aba: "Linhas 8 e 9", cor: "amarelo", href: "#trilhos", pre: `Desde ${MESES[m - 1].replace(".", "")} de ${a},`,
+      num: nf(op.episodios), pos: "falhas nas linhas 8 e 9", legenda: `Uma a cada ${nf(op.a_cada_dias, 1)} dias, em cada linha.`, carimbo: "Operação com impacto pontual" });
+  }
+  cartazes.forEach((c) => cartazSlide(palco, c));
+  carrossel([{ id: "placa", aba: "Trilhos hoje", cor: "amarelo" }, ...cartazes]);
 }
 
 function desenharContador(p: Plantao | null, op: Operador | null): void {

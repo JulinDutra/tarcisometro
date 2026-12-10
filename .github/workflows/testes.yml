@@ -2,6 +2,7 @@ name: Testes
 
 on:
   push:
+    branches: ["**"]   # só branches: a tag "estado" do release não precisa de teste
   pull_request:
 
 jobs:

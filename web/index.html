@@ -34,26 +34,31 @@
 
     <main id="conteudo">
       <section class="abertura" aria-label="Agora">
-        <figure class="cartaz cartaz-contador" id="placa" aria-live="polite">
-          <p class="cc-pre">Estamos há</p>
-          <p class="cc-numero" id="placa-numero">—</p>
-          <p class="cc-pos" id="placa-pos">dias sem falha nos trilhos de São Paulo</p>
-          <p class="carimbo" id="placa-carimbo" hidden></p>
-          <figcaption class="cc-legenda" id="placa-legenda"></figcaption>
-        </figure>
+        <div class="carrossel" aria-roledescription="carrossel" aria-label="Destaques">
+          <div class="carrossel-palco" id="carrossel-palco" aria-live="polite">
+            <figure class="cartaz slide amarelo cartaz-contador ativo" id="placa" role="tabpanel" aria-roledescription="cartaz">
+              <p class="cc-pre">Estamos há</p>
+              <p class="cc-numero" id="placa-numero">—</p>
+              <p class="cc-pos" id="placa-pos">dias sem falha nos trilhos de São Paulo</p>
+              <p class="carimbo" id="placa-carimbo" hidden></p>
+              <figcaption class="cc-legenda" id="placa-legenda"></figcaption>
+            </figure>
+          </div>
+        </div>
 
         <section class="quadro" id="quadro" hidden aria-labelledby="titulo-quadro">
           <h2 id="titulo-quadro"><span>Situação das linhas</span> <span class="quadro-hora" id="quadro-hora"></span></h2>
           <ol class="quadro-linhas" id="quadro-linhas"></ol>
           <p class="quadro-fonte" id="quadro-fonte"></p>
         </section>
+
+        <div class="carrossel-controles" id="carrossel-controles" hidden>
+          <div class="ci-abas" id="ci-abas" role="tablist" aria-label="Cartazes"></div>
+          <button type="button" class="ci-pausa" id="ci-pausa">Pausar</button>
+        </div>
       </section>
 
       <section class="capitulo" id="semana" aria-labelledby="titulo-semana" hidden></section>
-
-      <section class="painel" aria-label="Situação do governo">
-        <ol class="painel-cartazes" id="painel-linhas"></ol>
-      </section>
 
       <section class="capitulo" id="trilhos" aria-labelledby="titulo-trilhos"></section>
       <section class="capitulo" id="seguranca" aria-labelledby="titulo-seguranca"></section>
