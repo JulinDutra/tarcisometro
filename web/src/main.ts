@@ -165,15 +165,18 @@ function capitulo(id: string, tituloId: string, titulo: string, sub: string, pap
   if (selos.length) { const s = el("div", { class: "selos" }, undefined, faixa); selos.forEach((l) => selo(l, s)); }
   el("h2", { id: tituloId }, titulo, faixa);
   if (sub) el("p", { class: "cap-sub" }, sub, faixa);
+  const foto = (FOTOS as Record<string, Foto>)[id];
+  if (foto) fotoFundo(faixa, foto);
   return el("div", { class: "cap-corpo" }, undefined, sec);
 }
 const bloco = (parent: Element, span?: 4 | 5 | 6 | 7 | 8) => el("div", span ? { class: `s${span}` } : {}, undefined, parent);
 
-function numeros(parent: Element, itens: [string, string][]): void {
+function numeros(parent: Element, itens: [string, string][], ref?: Ref): void {
   const ul = el("ul", { class: "numeros" }, undefined, parent);
   for (const [v, r] of itens) {
     const li = el("li", {}, undefined, ul);
-    el("span", { class: "valor" }, v, li);
+    const sv = el("span", { class: "valor" }, ref ? undefined : v, li);
+    if (ref) dado(v, ref, sv);
     el("span", { class: "rotulo" }, r, li);
   }
 }
@@ -190,51 +193,154 @@ function notas(parent: Element, titulo: string, itens: string[], fontes: Fonte[]
   }
 }
 
+/* ------------------------------------------------------------------ números com fonte */
+interface Ref { url: string; nome: string }
+type Trecho = string | [string, Ref];
+
+/* número citado: é link para a fonte, e o nome da fonte aparece ao passar o mouse */
+function dado(valor: string, ref: Ref, parent?: Element): HTMLAnchorElement {
+  const a = el("a", { class: "dado", href: ref.url, rel: "noopener", target: "_blank" }, valor, parent) as HTMLAnchorElement;
+  el("span", { class: "dado-fonte" }, `Fonte: ${ref.nome}`, a);
+  return a;
+}
+function trechos(parent: Element, partes: Trecho[]): Element {
+  for (const t of partes) if (typeof t === "string") parent.append(t); else dado(t[0], t[1], parent);
+  return parent;
+}
+const MESES_EXT = "janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+const NUM = /(?:R\$\s?)?\d+(?:[.,]\d+)*(?:\s?%|\s?m³|\s(?:mil|milhões|milhão|bilhões|bilhão)\b)?/g;
+/* escreve o texto com cada número virando link para a fonte. Ano, dia do mês e número de linha ficam como texto. */
+function comDados(parent: Element, texto: string, ref: Ref | ((token: string) => Ref | null)): Element {
+  let i = 0;
+  for (const m of texto.matchAll(NUM)) {
+    const ini = m.index ?? 0, fim = ini + m[0].length;
+    const antes = texto.slice(Math.max(0, ini - 16), ini), depois = texto.slice(fim, fim + 16);
+    if (/^(19|20)\d\d$/.test(m[0]) || (m[0] === "100" && /cada $/.test(antes)) || depois.startsWith("º") || new RegExp(`^\\s?de (${MESES_EXT})`, "i").test(depois)
+      || /linhas?\s[\d,\se]*$/i.test(antes)) continue;
+    const r = typeof ref === "function" ? ref(m[0]) : ref;
+    if (!r) continue;
+    parent.append(texto.slice(i, ini));
+    dado(m[0], r, parent);
+    i = fim;
+  }
+  parent.append(texto.slice(i));
+  return parent;
+}
+const hostDe = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
+/* re-escreve um texto já na página com os números ligados à fonte */
+function ligarNumeros(alvo: Element | null, ref: Ref): void {
+  if (!alvo) return;
+  const t = alvo.textContent ?? "";
+  alvo.replaceChildren();
+  comDados(alvo, t, ref);
+}
+const refAto = (i: Ato, url: string): Ref => ({ url, nome: i.fontes.find((f) => f.url === url)?.veiculo ?? hostDe(url) });
+const valorDe = (t: string) => {
+  const m = t.replace(/R\$\s?/, "").match(/\d+(?:[.,]\d+)*/);
+  if (!m) return NaN;
+  const v = Number(m[0].replace(/\./g, "").replace(",", "."));
+  return /\smil\b/.test(t) ? v * 1000 : v;
+};
+/* número no texto de uma decisão: a fonte do próprio número, se ele estiver na lista; senão a primeira fonte do item */
+function fontesDoAto(i: Ato): (t: string) => Ref | null {
+  const primeira = i.fontes[0] ? { url: i.fontes[0].url, nome: i.fontes[0].veiculo } : null;
+  return (t) => {
+    const v = valorDe(t);
+    const n = i.numeros.find((x) => Math.abs(x.valor - v) < 1e-9);
+    return n ? refAto(i, n.fonte_url) : primeira;
+  };
+}
+
+/* ------------------------------------------------------------------ fotos de fundo (Wikimedia Commons, licença livre, com crédito) */
+interface Foto { src: string; pagina: string; autor: string; licenca: string; sobre: string }
+const COMMONS = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+const FOTOS = {
+  trilhosHoje: { src: COMMONS + "b/b5/Tubular_passageway_of_a_CPTM_Line_9-Emerald_station_during_the_evening_rush%2C_S%C3%A3o_Paulo.jpg/1280px-Tubular_passageway_of_a_CPTM_Line_9-Emerald_station_during_the_evening_rush%2C_S%C3%A3o_Paulo.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Tubular_passageway_of_a_CPTM_Line_9-Emerald_station_during_the_evening_rush,_S%C3%A3o_Paulo.jpg", autor: "Wilfredo Rodríguez", licenca: "CC0", sobre: "Linha 9-Esmeralda na hora do rush, 2016" },
+  policia: { src: COMMONS + "b/b8/Viaturas_da_Pol%C3%ADcia_Militar_de_S%C3%A3o_Paulo.jpg/1280px-Viaturas_da_Pol%C3%ADcia_Militar_de_S%C3%A3o_Paulo.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Viaturas_da_Pol%C3%ADcia_Militar_de_S%C3%A3o_Paulo.jpg", autor: "Alexandre Carvalho/A2img", licenca: "CC BY 2.0", sobre: "Viaturas da PM, 2017" },
+  trivia: { src: COMMONS + "5/5a/Esta%C3%A7%C3%A3o_Calmon_Viana_%28Linha_11_Coral%2C_CPTM%29_%E2%80%A2_placa_e_trem_S%C3%A9rie_2000.jpg/1280px-Esta%C3%A7%C3%A3o_Calmon_Viana_%28Linha_11_Coral%2C_CPTM%29_%E2%80%A2_placa_e_trem_S%C3%A9rie_2000.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Calmon_Viana_(Linha_11_Coral,_CPTM)_%E2%80%A2_placa_e_trem_S%C3%A9rie_2000.jpg", autor: "Geogast", licenca: "CC BY 4.0", sobre: "Estação Calmon Viana, Linha 11-Coral, 2020" },
+  agua: { src: COMMONS + "6/6f/Reservat%C3%B3rio_da_Sabesp_%28Vila_Jaguara%29_01.jpg/1280px-Reservat%C3%B3rio_da_Sabesp_%28Vila_Jaguara%29_01.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Reservat%C3%B3rio_da_Sabesp_(Vila_Jaguara)_01.jpg", autor: "Dornicke", licenca: "CC BY-SA 4.0", sobre: "Reservatório da Sabesp na Vila Jaguara, 2016" },
+  educacao: { src: COMMONS + "8/80/%282015-03-27%29_-_Greve_dos_professores_estaduais_de_S%C3%A3o_Paulo_-_10_-_Romerito_Pontes_%2816796045749%29.jpg/1280px-%282015-03-27%29_-_Greve_dos_professores_estaduais_de_S%C3%A3o_Paulo_-_10_-_Romerito_Pontes_%2816796045749%29.jpg", pagina: "https://commons.wikimedia.org/wiki/File:(2015-03-27)_-_Greve_dos_professores_estaduais_de_S%C3%A3o_Paulo_-_10_-_Romerito_Pontes_(16796045749).jpg", autor: "Romerito Pontes", licenca: "CC BY 2.0", sobre: "Greve de professores da rede estadual, 2015" },
+  trilhos: { src: COMMONS + "1/16/Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg/1280px-Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station,_S%C3%A3o_Paulo.jpg", autor: "Wilfredo Rodríguez", licenca: "CC0", sobre: "Linha 4-Amarela em Pinheiros, 2016" },
+  seguranca: { src: COMMONS + "b/b5/Pol%C3%ADcia_Militar_in_Avenida_Paulista_2.jpg/1280px-Pol%C3%ADcia_Militar_in_Avenida_Paulista_2.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Pol%C3%ADcia_Militar_in_Avenida_Paulista_2.jpg", autor: "Wilfredo Rodríguez", licenca: "CC BY-SA 4.0", sobre: "Policiais militares na Avenida Paulista, 2016" },
+  atos: { src: COMMONS + "a/ab/Sede_da_Assembleia_Legislativa_do_Estado_de_S%C3%A3o_Paulo.jpg/1280px-Sede_da_Assembleia_Legislativa_do_Estado_de_S%C3%A3o_Paulo.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Sede_da_Assembleia_Legislativa_do_Estado_de_S%C3%A3o_Paulo.jpg", autor: "Marco Antônio Cardelino", licenca: "CC BY 4.0", sobre: "Sede da Assembleia Legislativa, 2024" },
+  semana: { src: COMMONS + "8/87/Alagamento_Taboao_-_3348_%288436821124%29.jpg/1280px-Alagamento_Taboao_-_3348_%288436821124%29.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Alagamento_Taboao_-_3348_(8436821124).jpg", autor: "Jardiel Carvalho", licenca: "CC BY 2.0", sobre: "Alagamento em Taboão da Serra, 2013" },
+} satisfies Record<string, Foto>;
+
+function fotoFundo(alvo: Element | null, f: Foto): void {
+  if (!alvo) return;
+  alvo.classList.add("com-foto");
+  const d = el("div", { class: "foto", "aria-hidden": "true" }, undefined, alvo) as HTMLElement;
+  d.style.backgroundImage = `url("${f.src}")`;
+  const c = el("p", { class: "credito" }, `${f.sobre}. Foto: `, alvo);
+  link(f.pagina, f.autor, c);
+  c.append(`, ${f.licenca}.`);
+}
+
 /* ------------------------------------------------------------------ abertura: carrossel de cartazes */
-type CorCartaz = "amarelo" | "rosa" | "papel";
-interface Cartaz { id: string; aba: string; cor: CorCartaz; href: string; pre: string; num: string; pos: string; legenda: string; carimbo: string }
+type CorCartaz = "amarelo" | "rosa" | "papel" | "laranja" | "azul";
+interface Cartaz { id: string; nome: string; cor: CorCartaz; foto: Foto; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[]; carimbo: string; mais: [string, string] }
+
+function irPara(href: string, a: HTMLAnchorElement): void {
+  a.addEventListener("click", (e) => {
+    const alvo = document.getElementById(href.slice(1));
+    if (alvo instanceof HTMLDetailsElement) alvo.open = true;
+    if (!alvo || alvo.hidden) { e.preventDefault(); location.hash = href.startsWith("#ato-") ? "#atos" : "#trilhos"; }
+  });
+}
 
 function cartazSlide(palco: Element, c: Cartaz): void {
   document.getElementById(c.id)?.remove();
-  const a = el("a", { class: `cartaz slide ${c.cor}`, id: c.id, href: c.href, role: "tabpanel", "aria-roledescription": "cartaz" }, undefined, palco);
-  el("p", { class: "cc-pre" }, c.pre, a);
-  el("p", { class: "cc-numero" }, c.num, a);
-  el("p", { class: "cc-pos" }, c.pos, a);
-  if (c.legenda) el("p", { class: "cc-legenda" }, c.legenda, a);
-  el("p", { class: "carimbo" }, c.carimbo, a);
+  const f = el("div", { class: `cartaz slide ${c.cor}`, id: c.id }, undefined, palco);
+  el("p", { class: "cc-pre" }, c.pre, f);
+  const n = el("p", { class: "cc-numero" }, undefined, f) as HTMLElement;
+  n.style.setProperty("--chars", String(Math.max(2, c.num[0].length)));
+  dado(c.num[0], c.num[1], n);
+  el("p", { class: "cc-pos" }, c.pos, f);
+  trechos(el("p", { class: "cc-legenda" }, undefined, f), c.legenda);
+  el("p", { class: "carimbo" }, c.carimbo, f);
+  const a = el("a", { href: c.mais[1] }, c.mais[0], el("p", { class: "cc-mais" }, undefined, f)) as HTMLAnchorElement;
+  irPara(c.mais[1], a);
+  fotoFundo(f, c.foto);
 }
 
-/* Troca sozinho a cada 8 s (a barra da aba é o relógio). Para quando a pessoa escolhe um cartaz. */
-function carrossel(abasInfo: { id: string; aba: string; cor: CorCartaz }[]): void {
-  const palco = secao("carrossel-palco"), ctrl = secao("carrossel-controles"), abas = secao("ci-abas");
-  const pausa = secao("ci-pausa") as HTMLButtonElement;
-  const slides = abasInfo.map((c) => secao(c.id));
+/* Carrossel tradicional: um cartaz por vez, setas nos lados e uma barra por cartaz embaixo.
+   Troca sozinho a cada 8 s (a barra ativa é o relógio) e para quando a pessoa escolhe um cartaz. */
+interface Aba { id: string; nome: string }
+
+function carrossel(abas: Aba[]): void {
+  const raiz = secao("carrossel"), palco = secao("carrossel-palco"), pontos = secao("ci-pontos");
+  const pausa = secao("ci-pausa") as HTMLButtonElement, ant = secao("ci-ant"), prox = secao("ci-prox");
+  const slides = abas.map((c) => secao(c.id));
+  const n = slides.length;
   let atual = 0;
-  abas.replaceChildren();
-  const mostrar = (i: number, foco = false) => {
-    atual = (i + slides.length) % slides.length;
-    slides.forEach((s, j) => { s.classList.toggle("ativo", j === atual); s.toggleAttribute("inert", j !== atual); });
-    botoes.forEach((b, j) => { b.setAttribute("aria-selected", String(j === atual)); b.tabIndex = j === atual ? 0 : -1; });
-    if (foco) botoes[atual].focus();
-  };
-  const parar = () => { ctrl.classList.add("parado"); pausa.textContent = "Reproduzir"; palco.setAttribute("aria-live", "polite"); };
-  const rodar = () => { ctrl.classList.remove("parado"); pausa.textContent = "Pausar"; palco.setAttribute("aria-live", "off"); };
-  const botoes = abasInfo.map((c, i) => {
-    const b = el("button", { type: "button", class: `ci-aba ${c.cor}`, role: "tab", id: `aba-${c.id}`, "aria-controls": c.id }, undefined, abas);
-    el("span", { class: "ci-cor", "aria-hidden": "true" }, undefined, b);
-    el("span", { class: "ci-nome" }, c.aba, b);
+  pontos.replaceChildren();
+  const parar = () => { raiz.classList.add("parado"); pausa.textContent = "Reproduzir"; palco.setAttribute("aria-live", "polite"); };
+  const rodar = () => { raiz.classList.remove("parado"); pausa.textContent = "Pausar"; palco.setAttribute("aria-live", "off"); };
+  const botoes = abas.map((c, i) => {
+    const b = el("button", { type: "button", class: "ci-ponto", role: "tab", id: `aba-${c.id}`, "aria-controls": c.id }, undefined, pontos) as HTMLButtonElement;
     el("span", { class: "ci-barra", "aria-hidden": "true" }, undefined, b);
+    el("span", { class: "ci-nome" }, c.nome, b);
+    slides[i].setAttribute("role", "tabpanel");
+    slides[i].setAttribute("aria-roledescription", "cartaz");
     slides[i].setAttribute("aria-labelledby", b.id);
     b.addEventListener("click", () => { parar(); mostrar(i); });
     return b;
   });
-  abas.addEventListener("keydown", (e) => {
-    const passo = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
+  function mostrar(i: number, foco = false): void {
+    atual = (i + n) % n;
+    slides.forEach((s, j) => { s.classList.toggle("ativo", j === atual); s.toggleAttribute("inert", j !== atual); });
+    botoes.forEach((b, j) => { b.setAttribute("aria-selected", String(j === atual)); b.tabIndex = j === atual ? 0 : -1; });
+    if (foco) botoes[atual].focus();
+  }
+  pontos.addEventListener("keydown", (e) => {
+    const passo = ({ ArrowRight: 1, ArrowLeft: -1 } as Record<string, number>)[e.key];
     if (passo) { e.preventDefault(); parar(); mostrar(atual + passo, true); }
-    else if (e.key === "Home" || e.key === "End") { e.preventDefault(); parar(); mostrar(e.key === "Home" ? 0 : slides.length - 1, true); }
+    else if (e.key === "Home" || e.key === "End") { e.preventDefault(); parar(); mostrar(e.key === "Home" ? 0 : n - 1, true); }
   });
-  pausa.addEventListener("click", () => (ctrl.classList.contains("parado") ? rodar() : parar()));
-  ctrl.addEventListener("animationend", (e) => { if (e.animationName === "enche") mostrar(atual + 1); });
+  ant.addEventListener("click", () => { parar(); mostrar(atual - 1); });
+  prox.addEventListener("click", () => { parar(); mostrar(atual + 1); });
+  pausa.addEventListener("click", () => (raiz.classList.contains("parado") ? rodar() : parar()));
+  pontos.addEventListener("animationend", (e) => { if (e.animationName === "enche") mostrar(atual + 1); });
   palco.addEventListener("focusin", parar);
   // arrastar para o lado no celular
   let x0: number | null = null, arrastou = false;
@@ -247,32 +353,63 @@ function carrossel(abasInfo: { id: string; aba: string; cor: CorCartaz }[]): voi
   });
   palco.addEventListener("click", (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) parar(); else rodar();
-  ctrl.hidden = false;
+  for (const x of [ant, prox, secao("carrossel-controles")]) x.hidden = false;
   mostrar(0);
 }
 
-function abertura(resumo: Resumo, trilhos: Trilhos, atos: Atos, seg: Seguranca): void {
+function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const inicio = new Date(`${resumo.mandato_inicio}T00:00:00-03:00`);
   const dia = Math.floor((Date.now() - inicio.getTime()) / 86_400_000) + 1;
   secao("dia-mandato").textContent = `Dia ${nf(dia)} do mandato`;
+  irPara("#semana", secao("placa-mais").querySelector("a")!);
+  fotoFundo(secao("placa"), FOTOS.trilhosHoje);
+
+  const k = seg.kpis;
+  const ssp: Ref = { url: seg.fontes[0].url, nome: "SSP-SP, estatísticas trimestrais" };
+  const cartazes: Cartaz[] = [
+    { id: "cartaz-policia", nome: "Polícia", cor: "rosa", foto: FOTOS.policia, pre: `Em ${k.ultimo_ano_completo}, a polícia matou`, num: [nf(k.mortos_ultimo_ano), ssp], pos: "pessoas",
+      legenda: ["Uma a cada ", [`${nf(k.horas_por_morte, 1)} horas`, ssp], `. ${seg.manchete_sub}`], carimbo: "Operação especial", mais: ["Mais sobre a polícia", "#seguranca"] },
+  ];
+
+  // decisões em destaque: cada número vem do item, com a fonte do próprio item
+  const ato = (id: string) => atos.itens.find((i) => i.id === id);
+  const numDe = (i: Ato, r: RegExp): Ref | null => { const x = i.numeros.find((n) => r.test(n.rotulo)); return x ? refAto(i, x.fonte_url) : null; };
+  const fonteDe = (i: Ato, r: RegExp): Ref | null => { const f = i.fontes.find((x) => r.test(x.url)); return f ? { url: f.url, nome: f.veiculo } : null; };
+
+  const tr = ato("transferencia-linhas-11-12-13-trivia-trens-2026");
+  const tr275 = tr && numDe(tr, /Linha 11/), tr90 = tr && numDe(tr, /Prazo/), trVolta = tr && fonteDe(tr, /retoma-operacao/);
+  if (tr && tr275 && tr90) cartazes.push({
+    id: "cartaz-trivia", nome: "Trens privatizados", cor: "laranja", foto: FOTOS.trivia, pre: "Linha 11 privatizada:", num: ["+275%", tr275], pos: "de ocorrências",
+    legenda: ["Na operação assistida da Trivia Trens, segundo o MP-SP. Depois de um incêndio na Linha 12, a Artesp mandou a CPTM reassumir as linhas 11, 12 e 13 por ", ["90 dias", tr90], ".",
+      ...(trVolta ? [" A Trivia voltou às linhas 11 e 12 em ", ["26 de novembro", trVolta] as Trecho, "."] : []),
+      " O governo chama a concessão de essencial para modernizar o serviço."],
+    carimbo: "Operação assistida", mais: ["Mais sobre a concessão", `#ato-${tr.id}`],
+  });
+
+  const ag = ato("reajuste-tarifa-sabesp-2027");
+  const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/);
+  if (ag && ag62 && agReal && agConta) cartazes.push({
+    id: "cartaz-agua", nome: "Conta de água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro",
+    legenda: ["Inclui aumento real de ", ["1,5%", agReal], ", acima da inflação. Até 10 m³ por mês, a conta vai de ", ["R$ 75,39", agConta], " para ", ["R$ 80,05", agConta], ".",
+      ...(ag.contraponto_url ? [" O governo diz que, sem a privatização, a alta seria de ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
+    carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
+  });
+
+  const ed = ato("pec-reducao-piso-educacao-30-25-2024");
+  const ed25 = ed && numDe(ed, /^Novo piso/), ed30 = ed && numDe(ed, /^Piso anterior/), ed11 = ed && numDe(ed, /oposição/);
+  if (ed && ed25 && ed30 && ed11) cartazes.push({
+    id: "cartaz-educacao", nome: "Educação", cor: "papel", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
+    legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " por ano podem sair da educação.",
+      ...(ed.contraponto_url ? [" ", ["O governo diz que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
+    carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],
+  });
 
   const palco = secao("carrossel-palco");
-  const op = trilhos.operador;
-  const k = seg.kpis;
-  const cartazes: Cartaz[] = [
-    { id: "cartaz-policia", aba: "Polícia", cor: "rosa", href: "#seguranca", pre: `Em ${k.ultimo_ano_completo}, a polícia matou`,
-      num: nf(k.mortos_ultimo_ano), pos: "pessoas", legenda: `Uma a cada ${nf(k.horas_por_morte, 1)} horas. ${seg.manchete_sub}`, carimbo: "Operação especial" },
-    { id: "cartaz-atos", aba: "Decisões", cor: "papel", href: "#atos", pre: "Desde 2023,",
-      num: nf(atos.itens.length), pos: "decisões do governo", legenda: atos.manchete_sub, carimbo: "Atividade programada" },
-  ];
-  if (op) {
-    const [a, m] = op.periodo[0].split("-").map(Number);
-    cartazes.unshift({ id: "cartaz-linhas89", aba: "Linhas 8 e 9", cor: "amarelo", href: "#trilhos", pre: `Desde ${MESES[m - 1].replace(".", "")} de ${a},`,
-      num: nf(op.episodios), pos: "falhas nas linhas 8 e 9", legenda: `Uma a cada ${nf(op.a_cada_dias, 1)} dias, em cada linha.`, carimbo: "Operação com impacto pontual" });
-  }
   cartazes.forEach((c) => cartazSlide(palco, c));
-  carrossel([{ id: "placa", aba: "Trilhos hoje", cor: "amarelo" }, ...cartazes]);
+  carrossel([{ id: "placa", nome: "Trilhos hoje" }, ...cartazes.map((c) => ({ id: c.id, nome: c.nome }))]);
 }
+
+const VIA_STATUS = "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/";
 
 function desenharContador(p: Plantao | null, op: Operador | null): void {
   const num = secao("placa-numero"), pos = secao("placa-pos"), leg = secao("placa-legenda"), car = secao("placa-carimbo");
@@ -280,7 +417,7 @@ function desenharContador(p: Plantao | null, op: Operador | null): void {
   car.hidden = true;
   const c = p?.contador;
   if (c && c.dias_sem_falha !== null && c.ultima) {
-    num.textContent = nf(c.dias_sem_falha);
+    num.replaceChildren(dado(nf(c.dias_sem_falha), { url: c.ultima.url, nome: c.ultima.fonte }));
     pos.textContent = `${c.dias_sem_falha === 1 ? "dia" : "dias"} sem falha nos trilhos de São Paulo`;
     const u = c.ultima;
     const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
@@ -289,10 +426,10 @@ function desenharContador(p: Plantao | null, op: Operador | null): void {
     leg.append(".");
     if (c.falhas_7d > 0) { car.textContent = `${plural(c.falhas_7d, "falha", "falhas")} em 7 dias`; car.hidden = false; }
   } else if (op && op.dias_desde_ultima_falha !== null && op.ultima_falha) {
-    num.textContent = nf(op.dias_desde_ultima_falha);
+    num.replaceChildren(dado(nf(op.dias_desde_ultima_falha), { url: VIA_STATUS, nome: "ViaMobilidade" }));
     pos.textContent = `${op.dias_desde_ultima_falha === 1 ? "dia" : "dias"} sem falha nas linhas 8 e 9`;
     leg.append(el("strong", {}, "Última: "), `${nomeLinha(op.ultima_falha.linha)}, ${quando(op.ultima_falha.momento)}. Fonte: `);
-    link("https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/", "ViaMobilidade", leg);
+    link(VIA_STATUS, "ViaMobilidade", leg);
     leg.append(".");
   } else {
     num.textContent = "?";
@@ -443,6 +580,7 @@ function capTrilhos(t: Trilhos): void {
   const corpo = capitulo("trilhos", "titulo-trilhos", "Trens e metrô", "Metrô, CPTM e as linhas concedidas a empresas privadas, desde 2019.", "amarelo");
 
   const op = t.operador;
+  const via: Ref = { url: VIA_STATUS, nome: "ViaMobilidade, situação das linhas" };
   if (op) {
     const topo = bloco(corpo);
     el("h3", {}, "Linhas 8 e 9, aviso por aviso", topo);
@@ -451,7 +589,7 @@ function capTrilhos(t: Trilhos): void {
       [`${nf(op.horas_afetadas, 0)} h`, "de circulação prejudicada, somadas"],
       [duracao(op.duracao_mediana_min), "de duração típica (mediana)"],
       [`${nf(op.pct_hora_pico, 0)}%`, "começaram na hora do rush"],
-    ]);
+    ], via);
 
     const mb = bloco(corpo, 7);
     el("p", { class: "nota" }, "Falhas a cada 30 dias. Coluna tracejada: mês com poucos dias de dados. Mês vazio: sem dados.", mb);
@@ -464,6 +602,7 @@ function capTrilhos(t: Trilhos): void {
         linhas: meses.map((m) => [mesCurto(m.mes), m.dias_cobertos, m.episodios, m.por_30_dias === null ? "sem dado" : nf(m.por_30_dias, 1)]),
       });
       f.legenda.remove();
+      ligarNumeros(f.fig.querySelector(".grafico-sub"), via);
       const s = selo(pl.linha, document.createElement("span"));
       s.style.cssText += ";width:1.6rem;height:1.6rem;font-size:.8rem;float:left;margin:1px .5rem 0 0";
       f.fig.querySelector("figcaption")!.prepend(s);
@@ -531,7 +670,8 @@ function capTrilhos(t: Trilhos): void {
     })), { altura: 240 });
     const box = el("div", { class: "destaque s5" }, undefined, corpo);
     box.style.marginTop = "0";
-    for (const tx of cptm.texto) el("p", {}, tx, box);
+    const refCptm: Ref = { url: cptm.anos[cptm.anos.length - 1].fonte_url, nome: "CPTM, Portal da Transparência" };
+    for (const tx of cptm.texto) comDados(el("p", {}, undefined, box), tx, refCptm);
     const pf = el("p", { class: "nota" }, "Fonte: ", box);
     link(cptm.anos[cptm.anos.length - 1].fonte_url, "CPTM, Portal da Transparência, planilhas de ocorrências notáveis", pf);
     pf.append(".");
@@ -547,7 +687,9 @@ function capTrilhos(t: Trilhos): void {
     });
     fi.legenda.remove();
     barrasH(fi.area, iqs.linhas.map((l) => ({ rotulo: nomeLinha(l.linha), valor: l.valor, cor: cor("--marca-enfase") })), (v) => nf(v, 2));
-    const pf = el("p", { class: "nota" }, iqs.melhora ? `${iqs.melhora} Fonte: ` : "Fonte: ", ba);
+    const pf = el("p", { class: "nota" }, undefined, ba);
+    if (iqs.melhora) comDados(pf, `${iqs.melhora} `, { url: iqs.fonte_url, nome: "Artesp" });
+    pf.append("Fonte: ");
     link(iqs.fonte_url, `Artesp, Relatório Anual de Atividades ${iqs.linhas[0].ano}`, pf);
     pf.append(".");
   }
@@ -564,7 +706,7 @@ function capTrilhos(t: Trilhos): void {
       if (inc.linhas[0]) li.style.setProperty("--cor-linha", COR_LINHA[inc.linhas[0]] ?? "#000");
       el("span", { class: "log-titulo" }, inc.titulo, li);
       el("time", { datetime: inc.data }, `${dataBR(inc.data)}${inc.linhas.length ? `. ${linhasTxt(inc.linhas)}` : ""}${inc.operador ? ` (${inc.operador})` : ""}.`, li);
-      el("p", {}, inc.resumo, li);
+      if (inc.fontes[0]) comDados(el("p", {}, undefined, li), inc.resumo, { url: inc.fontes[0].url, nome: inc.fontes[0].veiculo }); else el("p", {}, inc.resumo, li);
       if (inc.resposta_oficial) el("p", { class: "resposta" }, `Resposta oficial: ${inc.resposta_oficial}`, li);
       const pf = el("p", { class: "fontes-inc" }, "", li);
       inc.fontes.forEach((f, i) => { if (i) pf.append(", "); link(f.url, f.veiculo, pf); });
@@ -586,10 +728,12 @@ function capTrilhos(t: Trilhos): void {
 function capSeguranca(s: Seguranca): void {
   const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Pessoas mortas por policiais em serviço e de folga, segundo a Secretaria da Segurança Pública.", "rosa");
   const tx = el("div", { class: "texto s5" }, undefined, corpo);
-  for (const p of s.texto) el("p", {}, p, tx);
+  const sspTri: Ref = { url: s.fontes[0].url, nome: s.fontes[0].nome ?? "SSP-SP" };
+  const sspMes: Ref = s.fontes[1] ? { url: s.fontes[1].url, nome: s.fontes[1].nome ?? "SSP-SP" } : sspTri;
+  for (const p of s.texto) comDados(el("p", {}, undefined, tx), p, /homic/i.test(p) && !/polícia matou/i.test(p) ? sspMes : sspTri);
   const c = s.comparacao_baseline;
   const box = el("div", { class: "destaque" }, undefined, tx);
-  el("p", {}, c.texto, box);
+  comDados(el("p", {}, undefined, box), c.texto, sspTri);
   const claro = c.veredito === "aumento" || c.veredito === "queda";
   el("p", { class: "nota" }, `${claro ? "A diferença é maior do que o acaso explicaria" : "A diferença pode ser acaso"} (intervalo de 95% para a razão: ${nf(c.ic95[0], 2)} a ${nf(c.ic95[1], 2)}).`, box);
 
@@ -632,7 +776,7 @@ function capSeguranca(s: Seguranca): void {
 
   const bb = bloco(corpo, 7);
   el("h3", {}, "Baixada Santista", bb);
-  el("p", { class: "texto" }, s.baixada.texto, bb);
+  comDados(el("p", { class: "texto" }, undefined, bb), s.baixada.texto, sspTri);
   const bs = s.baixada.serie;
   const rotB = bs.map((b) => tri(b.periodo));
   const iMax = bs.reduce((im, b, i) => (b.participacao_pct > bs[im].participacao_pct ? i : im), 0);
@@ -698,7 +842,7 @@ function capAtos(a: Atos): void {
         el("h3", {}, ano, g);
         grupo = el("div", { class: "ano-itens" }, undefined, g);
       }
-      const d = el("details", { class: "ato" }, undefined, grupo);
+      const d = el("details", { class: "ato", id: `ato-${i.id}` }, undefined, grupo);
       const s = el("summary", {}, undefined, d);
       el("time", { datetime: i.data }, mesBR(i.data, i.data_precisao), s);
       el("span", { class: "categoria" }, `${i.categoria_rotulo}, ${i.tipo_rotulo.toLowerCase()}`, s);
@@ -706,8 +850,9 @@ function capAtos(a: Atos): void {
       const cs = el("span", { class: "carimbos" }, undefined, s);
       for (const c of carimbosDoAto(i)) el("span", { class: "carimbo" }, c, cs);
       const corpoAto = el("div", { class: "ato-corpo" }, undefined, d);
-      el("p", {}, i.resumo, corpoAto);
-      if (i.impacto) { el("h4", {}, "O que mudou", corpoAto); el("p", {}, i.impacto, corpoAto); }
+      const daqui = fontesDoAto(i);
+      comDados(el("p", {}, undefined, corpoAto), i.resumo, daqui);
+      if (i.impacto) { el("h4", {}, "O que mudou", corpoAto); comDados(el("p", {}, undefined, corpoAto), i.impacto, daqui); }
       if (i.numeros.length) {
         el("h4", {}, "Números", corpoAto);
         const ul = el("ul", {}, undefined, corpoAto);
@@ -721,7 +866,8 @@ function capAtos(a: Atos): void {
       }
       if (i.contraponto) {
         el("h4", {}, "O que diz o governo", corpoAto);
-        const p = el("p", { class: "contraponto" }, i.contraponto, corpoAto);
+        const p = el("p", { class: "contraponto" }, undefined, corpoAto);
+        comDados(p, i.contraponto, i.contraponto_url ? refAto(i, i.contraponto_url) : daqui);
         if (i.contraponto_url) { p.append(" "); link(i.contraponto_url, "Fonte", p); }
       }
       if (i.status) { el("h4", {}, "Situação", corpoAto); el("p", {}, situacao(i.status), corpoAto); }
@@ -802,7 +948,7 @@ async function iniciar(): Promise<void> {
     const [resumo, trilhos, seg, atos, plantao] = await Promise.all([
       carregar<Resumo>("resumo"), carregar<Trilhos>("trilhos"), carregar<Seguranca>("seguranca"), carregar<Atos>("atos"), carregarPlantao(),
     ]);
-    abertura(resumo, trilhos, atos, seg);
+    abertura(resumo, atos, seg);
     capSemana(plantao);
     capTrilhos(trilhos);
     capSeguranca(seg);

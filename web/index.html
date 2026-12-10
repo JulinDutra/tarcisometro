@@ -34,15 +34,22 @@
 
     <main id="conteudo">
       <section class="abertura" aria-label="Agora">
-        <div class="carrossel" aria-roledescription="carrossel" aria-label="Destaques">
+        <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Destaques">
           <div class="carrossel-palco" id="carrossel-palco" aria-live="polite">
-            <figure class="cartaz slide amarelo cartaz-contador ativo" id="placa" role="tabpanel" aria-roledescription="cartaz">
+            <div class="cartaz slide amarelo cartaz-contador ativo" id="placa">
               <p class="cc-pre">Estamos há</p>
               <p class="cc-numero" id="placa-numero">—</p>
               <p class="cc-pos" id="placa-pos">dias sem falha nos trilhos de São Paulo</p>
+              <p class="cc-legenda" id="placa-legenda"></p>
               <p class="carimbo" id="placa-carimbo" hidden></p>
-              <figcaption class="cc-legenda" id="placa-legenda"></figcaption>
-            </figure>
+              <p class="cc-mais" id="placa-mais"><a href="#semana">Os últimos 7 dias</a></p>
+            </div>
+          </div>
+          <button type="button" class="ci-seta ci-ant" id="ci-ant" aria-label="Cartaz anterior" hidden>←</button>
+          <button type="button" class="ci-seta ci-prox" id="ci-prox" aria-label="Próximo cartaz" hidden>→</button>
+          <div class="carrossel-controles" id="carrossel-controles" hidden>
+            <div class="ci-pontos" id="ci-pontos" role="tablist" aria-label="Cartazes"></div>
+            <button type="button" class="ci-pausa" id="ci-pausa">Pausar</button>
           </div>
         </div>
 
@@ -51,11 +58,6 @@
           <ol class="quadro-linhas" id="quadro-linhas"></ol>
           <p class="quadro-fonte" id="quadro-fonte"></p>
         </section>
-
-        <div class="carrossel-controles" id="carrossel-controles" hidden>
-          <div class="ci-abas" id="ci-abas" role="tablist" aria-label="Cartazes"></div>
-          <button type="button" class="ci-pausa" id="ci-pausa">Pausar</button>
-        </div>
       </section>
 
       <section class="capitulo" id="semana" aria-labelledby="titulo-semana" hidden></section>
