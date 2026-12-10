@@ -411,23 +411,40 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
 
 const VIA_STATUS = "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/";
 
+/** Até 1 dia, o tempo vai em horas (ou minutos): "1 dia" diz pouco quando a falha foi ontem à noite. */
+function tempoDesde(dias: number, momento: string): [string, string] {
+  const ms = Date.now() - Date.parse(momento);
+  if (dias > 1 || !(ms >= 0)) return [nf(dias), dias === 1 ? "dia" : "dias"];
+  const h = Math.floor(ms / 3_600_000);
+  if (h >= 1) return [nf(h), h === 1 ? "hora" : "horas"];
+  const m = Math.max(1, Math.floor(ms / 60_000));
+  return [nf(m), m === 1 ? "minuto" : "minutos"];
+}
+
+let chaveContador = "";
 function desenharContador(p: Plantao | null, op: Operador | null): void {
+  const c = p?.contador;
+  const tempo = c && c.dias_sem_falha !== null && c.ultima ? tempoDesde(c.dias_sem_falha, c.ultima.momento)
+    : op && op.dias_desde_ultima_falha !== null && op.ultima_falha ? tempoDesde(op.dias_desde_ultima_falha, op.ultima_falha.momento)
+    : null;
+  const chave = JSON.stringify([tempo, c?.ultima?.url, c?.falhas_7d, op?.ultima_falha?.momento]);
+  if (chave === chaveContador) return;
+  chaveContador = chave;
   const num = secao("placa-numero"), pos = secao("placa-pos"), leg = secao("placa-legenda"), car = secao("placa-carimbo");
   leg.replaceChildren();
   car.hidden = true;
-  const c = p?.contador;
-  if (c && c.dias_sem_falha !== null && c.ultima) {
-    num.replaceChildren(dado(nf(c.dias_sem_falha), { url: c.ultima.url, nome: c.ultima.fonte }));
-    pos.textContent = `${c.dias_sem_falha === 1 ? "dia" : "dias"} sem falha nos trilhos de São Paulo`;
+  if (tempo && c && c.dias_sem_falha !== null && c.ultima) {
+    num.replaceChildren(dado(tempo[0], { url: c.ultima.url, nome: c.ultima.fonte }));
+    pos.textContent = `${tempo[1]} sem falha nos trilhos de São Paulo`;
     const u = c.ultima;
     const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
     leg.append(el("strong", {}, "Última: "), `${prefixo}${quando(u.momento)}. ${u.titulo.replace(/\.$/, "")}. Fonte: `);
     link(u.url, u.fonte, leg);
     leg.append(".");
     if (c.falhas_7d > 0) { car.textContent = `${plural(c.falhas_7d, "falha", "falhas")} em 7 dias`; car.hidden = false; }
-  } else if (op && op.dias_desde_ultima_falha !== null && op.ultima_falha) {
-    num.replaceChildren(dado(nf(op.dias_desde_ultima_falha), { url: VIA_STATUS, nome: "ViaMobilidade" }));
-    pos.textContent = `${op.dias_desde_ultima_falha === 1 ? "dia" : "dias"} sem falha nas linhas 8 e 9`;
+  } else if (tempo && op && op.ultima_falha) {
+    num.replaceChildren(dado(tempo[0], { url: VIA_STATUS, nome: "ViaMobilidade" }));
+    pos.textContent = `${tempo[1]} sem falha nas linhas 8 e 9`;
     leg.append(el("strong", {}, "Última: "), `${nomeLinha(op.ultima_falha.linha)}, ${quando(op.ultima_falha.momento)}. Fonte: `);
     link(VIA_STATUS, "ViaMobilidade", leg);
     leg.append(".");
@@ -935,7 +952,7 @@ async function atualizarPlantao(t: Trilhos): Promise<void> {
     if (!versaoPlantao) { desenharContador(null, t.operador); void quadroSoMetro(); }
     return;
   }
-  if (p.atualizado === versaoPlantao) return;
+  if (p.atualizado === versaoPlantao) { desenharContador(p, t.operador); return; }
   versaoPlantao = p.atualizado;
   desenharContador(p, t.operador);
   if (p.status.length) desenharQuadro(p.status, p.atualizado); else void quadroSoMetro();
