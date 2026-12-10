@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarcisômetro — o governo de SP medido pelos próprios números</title>
+    <meta name="description" content="Falhas nos trens e no metrô, mortes pela polícia e decisões do governo de São Paulo desde 2023." />
+    <meta property="og:title" content="Tarcisômetro" />
+    <meta property="og:description" content="Falhas nos trens e no metrô, mortes pela polícia e decisões do governo de São Paulo desde 2023." />
+    <meta name="theme-color" content="#ffe600" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffe600'/%3E%3Ctext x='16' y='27' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <p class="topo-dia" id="dia-mandato"></p>
+      <nav aria-label="Seções">
+        <a href="#semana">7 dias</a>
+        <a href="#trilhos">Trens e metrô</a>
+        <a href="#seguranca">Polícia</a>
+        <a href="#atos">Decisões</a>
+        <a href="#metodo">Método</a>
+      </nav>
+    </header>
+
+    <div class="cabeca">
+      <h1 class="mancheteira">Tarcisômetro</h1>
+      <p class="cabeca-sub">
+        O governo de São Paulo, medido pelos próprios números. Falhas nos trens e no metrô,
+        mortes pela polícia e as decisões do governo desde 1º de janeiro de 2023.
+      </p>
+    </div>
+
+    <main id="conteudo">
+      <section class="abertura" aria-label="Agora">
+        <figure class="cartaz cartaz-contador" id="placa" aria-live="polite">
+          <p class="cc-pre">Estamos há</p>
+          <p class="cc-numero" id="placa-numero">—</p>
+          <p class="cc-pos" id="placa-pos">dias sem falha nos trilhos de São Paulo</p>
+          <p class="carimbo" id="placa-carimbo" hidden></p>
+          <figcaption class="cc-legenda" id="placa-legenda"></figcaption>
+        </figure>
+
+        <section class="quadro" id="quadro" hidden aria-labelledby="titulo-quadro">
+          <h2 id="titulo-quadro"><span>Situação das linhas</span> <span class="quadro-hora" id="quadro-hora"></span></h2>
+          <ol class="quadro-linhas" id="quadro-linhas"></ol>
+          <p class="quadro-fonte" id="quadro-fonte"></p>
+        </section>
+      </section>
+
+      <section class="capitulo" id="semana" aria-labelledby="titulo-semana" hidden></section>
+
+      <section class="painel" aria-label="Situação do governo">
+        <ol class="painel-cartazes" id="painel-linhas"></ol>
+      </section>
+
+      <section class="capitulo" id="trilhos" aria-labelledby="titulo-trilhos"></section>
+      <section class="capitulo" id="seguranca" aria-labelledby="titulo-seguranca"></section>
+      <section class="capitulo" id="atos" aria-labelledby="titulo-atos"></section>
+      <section class="capitulo metodo" id="metodo" aria-labelledby="titulo-metodo"></section>
+    </main>
+
+    <footer class="rodape">
+      <p>Site independente, sem vínculo com o Governo do Estado de São Paulo, partidos ou empresas.</p>
+      <p id="gerado-em"></p>
+    </footer>
+
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

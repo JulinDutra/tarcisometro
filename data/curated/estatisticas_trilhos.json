@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "tvglobo-falhas-rede-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [],
+    "metrica": "falhas na rede de trens e metrô da Grande São Paulo (levantamento da TV Globo)",
+    "valor": 205,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 161
+    },
+    "fonte_url": "https://www.brasildefato.com.br/2026/07/08/falhas-em-trens-e-metros-de-sp-crescem-27-em-um-ano-e-sindicalista-aponta-ligacao-com-as-privatizacoes-de-tarcisio/",
+    "veiculo": "Brasil de Fato (citando levantamento da TV Globo)",
+    "nota": "Rede inteira (Metrô, CPTM e concessionárias). Número produzido pela TV Globo; a reportagem original do g1 (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta, e os dados vêm de veículos que a citam. Segundo o NC News, o levantamento exclui ocorrências externas como alagamentos, atropelamentos e pessoas na via; o Metrô contestou os números (ver linha própria)."
+  },
+  {
+    "id": "tvglobo-falhas-rede-1sem-2026-variacao",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [],
+    "metrica": "variação das falhas na rede de trens e metrô em relação ao 1º semestre de 2025 (levantamento da TV Globo)",
+    "valor": 27,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://www.brasildefato.com.br/2026/07/08/falhas-em-trens-e-metros-de-sp-crescem-27-em-um-ano-e-sindicalista-aponta-ligacao-com-as-privatizacoes-de-tarcisio/",
+    "veiculo": "Brasil de Fato (citando levantamento da TV Globo)",
+    "nota": "Rede inteira. Percentual informado pela reportagem com base no levantamento da TV Globo (161 para 205 falhas); a reportagem original do g1 (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta."
+  },
+  {
+    "id": "tvglobo-falhas-linhas-concedidas-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "metrica": "falhas nas linhas operadas por concessionárias privadas (levantamento da TV Globo)",
+    "valor": 89,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 57
+    },
+    "fonte_url": "https://revistaforum.com.br/sp/tarcisio-cptm-falhas-trens-privatizados/",
+    "veiculo": "Revista Fórum (citando levantamento da TV Globo)",
+    "nota": "Grupo de linhas listado pelo ICL Notícias como 4-Amarela, 5-Lilás, 7-Rubi, 8-Diamante e 9-Esmeralda; no 1º semestre de 2025 a Linha 7 ainda era operada pela CPTM. Dado da TV Globo reproduzido por veículos secundários; a reportagem original do g1 (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta."
+  },
+  {
+    "id": "tvglobo-falhas-linhas-concedidas-1sem-2026-variacao",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "metrica": "variação das falhas nas linhas concedidas em relação ao 1º semestre de 2025 (levantamento da TV Globo)",
+    "valor": 56,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://revistaforum.com.br/sp/tarcisio-cptm-falhas-trens-privatizados/",
+    "veiculo": "Revista Fórum (citando levantamento da TV Globo)",
+    "nota": "Percentual informado pela reportagem (57 para 89 falhas; o ICL Notícias cita 56,1%). Dado da TV Globo reproduzido por veículo secundário; a reportagem original do g1 não pôde ser aberta."
+  },
+  {
+    "id": "tvglobo-falhas-linha-7-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "7"
+    ],
+    "metrica": "falhas na Linha 7-Rubi, operada pela TIC Trens (levantamento da TV Globo)",
+    "valor": 21,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 3
+    },
+    "fonte_url": "https://revistaforum.com.br/sp/tarcisio-cptm-falhas-trens-privatizados/",
+    "veiculo": "Revista Fórum (citando levantamento da TV Globo)",
+    "nota": "A reportagem informa que as falhas 'saltaram de 3 para 21, aumento de 600%'. No 1º semestre de 2025 a linha ainda era operada pela CPTM. Dado da TV Globo reproduzido por veículo secundário; a reportagem original do g1 (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta."
+  },
+  {
+    "id": "tvglobo-falhas-linha-11-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "11"
+    ],
+    "metrica": "falhas na Linha 11-Coral (levantamento da TV Globo e do g1)",
+    "valor": 15,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 4
+    },
+    "fonte_url": "https://www.brasil247.com/?p=1017337",
+    "veiculo": "Brasil 247 (citando levantamento da TV Globo e do g1)",
+    "nota": "O veículo informa alta de 275% (de quatro para 15); a Revista Fórum acrescenta que 10 das 15 ocorreram em junho. A linha era operada pela CPTM no período e passou à Trivia Trens em julho de 2026. A reportagem original do g1/TV Globo (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta nesta pesquisa; o dado vem de veículo que a cita."
+  },
+  {
+    "id": "tvglobo-falhas-linha-3-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "3"
+    ],
+    "metrica": "ocorrências na Linha 3-Vermelha do Metrô (levantamento da TV Globo)",
+    "valor": 28,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://ncnews.com.br/2026/07/08/falhas-em-trens-e-metro-de-sao-paulo-disparam-em-2026-e-passageiros-convivem-com-mais-de-uma-ocorrencia-por-dia/",
+    "veiculo": "NC News (levantamento atribuído por outros veículos à TV Globo/g1)",
+    "nota": "Linha com maior número absoluto no levantamento, segundo o NC News e o Hora do Povo. Em nota, o Metrô afirmou ter registrado quatro falhas com impacto relevante na Linha 3 no semestre, por critério próprio. A reportagem original do g1 (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta."
+  },
+  {
+    "id": "metro-falhas-impacto-relevante-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "1",
+      "2",
+      "3",
+      "15"
+    ],
+    "metrica": "falhas em equipamentos com impacto relevante em toda a rede do Metrô (dado do próprio Metrô)",
+    "valor": 28,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 31
+    },
+    "fonte_url": "https://ncnews.com.br/2026/07/10/ocorrencias-em-trens-e-metros-de-sp-crescem-27-em-2026-e-passam-de-uma-por-dia/",
+    "veiculo": "NC News (citando nota do Metrô)",
+    "nota": "Número informado pelo Metrô em nota contestando o levantamento da TV Globo; refere-se a 'toda a rede' operada pela companhia estatal (a nota não lista as linhas). O Metrô citou 31 falhas no 1º semestre de 2025 e afirmou que a quilometragem média entre falhas aumentou 17%."
+  },
+  {
+    "id": "metro-falhas-impacto-relevante-linha-3-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "3"
+    ],
+    "metrica": "falhas em equipamentos com impacto relevante na Linha 3-Vermelha (dado do próprio Metrô)",
+    "valor": 4,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 13
+    },
+    "fonte_url": "https://ncnews.com.br/2026/07/10/ocorrencias-em-trens-e-metros-de-sp-crescem-27-em-2026-e-passam-de-uma-por-dia/",
+    "veiculo": "NC News (citando nota do Metrô)",
+    "nota": "Dado da nota do Metrô em resposta ao levantamento da TV Globo, que atribuía 28 ocorrências à linha no mesmo período."
+  },
+  {
+    "id": "metro-mkbf-variacao-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "1",
+      "2",
+      "3",
+      "15"
+    ],
+    "metrica": "variação da quilometragem média entre falhas na rede do Metrô, 2025 para 2026 (dado do próprio Metrô)",
+    "valor": 17,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://ncnews.com.br/2026/07/10/ocorrencias-em-trens-e-metros-de-sp-crescem-27-em-2026-e-passam-de-uma-por-dia/",
+    "veiculo": "NC News (citando nota do Metrô)",
+    "nota": "Aumento informado pelo Metrô (maior distância entre falhas indica melhora). O Metrô também citou alta de 20% na quilometragem entre falhas com impacto operacional; o método de cálculo não foi detalhado."
+  },
+  {
+    "id": "tvglobo-falhas-viamobilidade-l8-l9-primeiro-ano",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-01-27",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "falhas nas linhas 8-Diamante e 9-Esmeralda no primeiro ano da concessão à ViaMobilidade (levantamento da TV Globo)",
+    "valor": 132,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2021-01-27",
+      "periodo_fim": "2022-01-27",
+      "valor": 19
+    },
+    "fonte_url": "https://www.cut.org.br/noticias/depois-da-privatizacao-linhas-de-trens-de-sp-somam-uma-falha-a-cada-tres-dias-8ef8/amp",
+    "veiculo": "CUT (citando levantamento da TV Globo publicado pelo g1)",
+    "nota": "A comparação (19) refere-se ao último ano das linhas sob a CPTM, segundo o mesmo levantamento. A reportagem original do g1 não pôde ser aberta; dado reproduzido por site sindical."
+  },
+  {
+    "id": "tvglobo-falhas-linha-8-primeiro-ano-concessao",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-01-27",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "falhas na Linha 8-Diamante no primeiro ano da concessão (levantamento da TV Globo)",
+    "valor": 52,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2021-01-27",
+      "periodo_fim": "2022-01-27",
+      "valor": 6
+    },
+    "fonte_url": "https://www.cut.org.br/noticias/depois-da-privatizacao-linhas-de-trens-de-sp-somam-uma-falha-a-cada-tres-dias-8ef8/amp",
+    "veiculo": "CUT (citando levantamento da TV Globo publicado pelo g1)",
+    "nota": "Comparação com o último ano de operação da CPTM, segundo o mesmo levantamento. Reportagem original do g1 não pôde ser aberta."
+  },
+  {
+    "id": "tvglobo-falhas-linha-9-primeiro-ano-concessao",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-01-27",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "problemas que impediram a operação normal na Linha 9-Esmeralda no primeiro ano da concessão (levantamento da TV Globo)",
+    "valor": 80,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2021-01-27",
+      "periodo_fim": "2022-01-27",
+      "valor": 13
+    },
+    "fonte_url": "https://www.cut.org.br/noticias/depois-da-privatizacao-linhas-de-trens-de-sp-somam-uma-falha-a-cada-tres-dias-8ef8/amp",
+    "veiculo": "CUT (citando levantamento da TV Globo publicado pelo g1)",
+    "nota": "Comparação com o último ano de operação da CPTM, segundo o mesmo levantamento. Reportagem original do g1 não pôde ser aberta."
+  },
+  {
+    "id": "stm-cmcp-falhas-notaveis-l8-l9-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "falhas notáveis (interrupção de três partidas ou mais) nas linhas 8 e 9",
+    "valor": 110,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/02/17/viamobilidade-entrega-plano-de-melhoria-para-mp-que-ja-analisa-e-vai-decidir-se-pede-na-justica-rompimento-de-contrato-pelas-linhas-8-e-9-stm-respondeu-questionamentos/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM enviado ao MP-SP; critério: falhas que interrompem três partidas ou mais. Detalhamento: 45 na Linha 8 e 65 na Linha 9."
+  },
+  {
+    "id": "stm-cmcp-falhas-notaveis-linha-8-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "falhas notáveis (interrupção de três partidas ou mais) na Linha 8-Diamante",
+    "valor": 45,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/02/17/viamobilidade-entrega-plano-de-melhoria-para-mp-que-ja-analisa-e-vai-decidir-se-pede-na-justica-rompimento-de-contrato-pelas-linhas-8-e-9-stm-respondeu-questionamentos/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM em resposta ao MP-SP."
+  },
+  {
+    "id": "stm-cmcp-falhas-notaveis-linha-9-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "falhas notáveis (interrupção de três partidas ou mais) na Linha 9-Esmeralda",
+    "valor": 65,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/02/17/viamobilidade-entrega-plano-de-melhoria-para-mp-que-ja-analisa-e-vai-decidir-se-pede-na-justica-rompimento-de-contrato-pelas-linhas-8-e-9-stm-respondeu-questionamentos/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM em resposta ao MP-SP."
+  },
+  {
+    "id": "stm-cmcp-falhas-escadas-rolantes-l8-l9-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "falhas em escadas rolantes nas estações das linhas 8 e 9",
+    "valor": 2896,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/02/17/viamobilidade-entrega-plano-de-melhoria-para-mp-que-ja-analisa-e-vai-decidir-se-pede-na-justica-rompimento-de-contrato-pelas-linhas-8-e-9-stm-respondeu-questionamentos/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM: 773 na Linha 8 e 2.123 na Linha 9."
+  },
+  {
+    "id": "stm-cmcp-falhas-ar-condicionado-l8-l9-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "falhas urgentes em ar-condicionado de trens das linhas 8 e 9",
+    "valor": 938,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/02/17/viamobilidade-entrega-plano-de-melhoria-para-mp-que-ja-analisa-e-vai-decidir-se-pede-na-justica-rompimento-de-contrato-pelas-linhas-8-e-9-stm-respondeu-questionamentos/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM; segundo a reportagem, em parte considerável dos casos os trens foram retirados da operação comercial."
+  },
+  {
+    "id": "stm-cmcp-falhas-amv-linha-8-2022",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-01-03",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "falhas em aparelhos de mudança de via (AMV) na Linha 8-Diamante",
+    "valor": 496,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/03/01/linhas-8-e-9-da-viamobilidade-registraram-mais-de-900-falhas-em-aparelhos-de-mudanca-de-via-a-causa-do-descarrilamento-desta-terca-28/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM enviado ao MP-SP; 14 dessas falhas interferiram nos intervalos dos trens. A CMCP atribuiu 90% das falhas de AMV à 'falsa ocupação'."
+  },
+  {
+    "id": "stm-cmcp-falhas-amv-linha-9-2022",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-01-03",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "falhas em aparelhos de mudança de via (AMV) na Linha 9-Esmeralda",
+    "valor": 438,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/03/01/linhas-8-e-9-da-viamobilidade-registraram-mais-de-900-falhas-em-aparelhos-de-mudanca-de-via-a-causa-do-descarrilamento-desta-terca-28/",
+    "veiculo": "Diário do Transporte (citando a Comissão de Monitoramento das Concessões da STM)",
+    "nota": "Dado da CMCP/STM enviado ao MP-SP; 15 dessas falhas tiveram impactos significativos aos usuários."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2019",
+    "periodo_inicio": "2019-01-01",
+    "periodo_fim": "2019-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 20,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/075be47b-08db-49a4-a612-9320c2518b48/renditions/0eebeeb6-4440-4148-8f07-f13b179b5d8d?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 13 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 7 de causa interna. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2019",
+    "periodo_inicio": "2019-01-01",
+    "periodo_fim": "2019-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 7,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/075be47b-08db-49a4-a612-9320c2518b48/renditions/0eebeeb6-4440-4148-8f07-f13b179b5d8d?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2020",
+    "periodo_inicio": "2020-01-01",
+    "periodo_fim": "2020-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 21,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/bc98e94a-f406-4ec1-8e33-2790e751a6c9/renditions/01dd9aae-d87c-4b90-8c07-28e5d34caf4e?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 20 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 1 de causa interna. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2020",
+    "periodo_inicio": "2020-01-01",
+    "periodo_fim": "2020-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 1,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/bc98e94a-f406-4ec1-8e33-2790e751a6c9/renditions/01dd9aae-d87c-4b90-8c07-28e5d34caf4e?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2021",
+    "periodo_inicio": "2021-01-01",
+    "periodo_fim": "2021-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 13,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/864a60a2-5c4f-451f-a7d5-1b81c3ae36c5/renditions/9b8a40ab-8dea-4595-8069-81d76c6e2a5f?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 10 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 3 de causa interna. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2021",
+    "periodo_inicio": "2021-01-01",
+    "periodo_fim": "2021-12-31",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 3,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/864a60a2-5c4f-451f-a7d5-1b81c3ae36c5/renditions/9b8a40ab-8dea-4595-8069-81d76c6e2a5f?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Abrange as linhas então operadas pela CPTM (7 a 13)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 23,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/19779233-7f77-460e-b8f8-1ef00d496372/renditions/0843fa3b-a2e4-457f-bc01-f30544ff01b8?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 18 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 5 de causa interna. As linhas 8 e 9 passaram à ViaMobilidade em 27/01/2022, portanto a planilha passa a cobrir uma rede menor que em 2019-2021."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 5,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/19779233-7f77-460e-b8f8-1ef00d496372/renditions/0843fa3b-a2e4-457f-bc01-f30544ff01b8?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. As linhas 8 e 9 passaram à ViaMobilidade em 27/01/2022, portanto a planilha passa a cobrir uma rede menor que em 2019-2021."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2023",
+    "periodo_inicio": "2023-01-01",
+    "periodo_fim": "2023-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 21,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/bd57ac23-9450-469b-8da1-b7ff16415af9/renditions/934dab5d-4854-4527-a01d-70e096b45750?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 19 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 2 de causa interna. Cobre as linhas operadas pela CPTM (sem as linhas 8 e 9, concedidas em 2022)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2023",
+    "periodo_inicio": "2023-01-01",
+    "periodo_fim": "2023-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 2,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/bd57ac23-9450-469b-8da1-b7ff16415af9/renditions/934dab5d-4854-4527-a01d-70e096b45750?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Cobre as linhas operadas pela CPTM (sem as linhas 8 e 9, concedidas em 2022)."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2024",
+    "periodo_inicio": "2024-01-01",
+    "periodo_fim": "2024-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 22,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/14864bea-05b9-4e56-beed-9085eb07f266/renditions/260561b1-c46d-4de3-846e-9e4b6e2067b3?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 19 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 3 de causa interna. Cobre as linhas operadas pela CPTM (sem as linhas 8 e 9, concedidas em 2022). No arquivo, as categorias internas somam 2, mas o total interno informado é 3."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2024",
+    "periodo_inicio": "2024-01-01",
+    "periodo_fim": "2024-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 3,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/14864bea-05b9-4e56-beed-9085eb07f266/renditions/260561b1-c46d-4de3-846e-9e4b6e2067b3?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Cobre as linhas operadas pela CPTM (sem as linhas 8 e 9, concedidas em 2022). No arquivo, as categorias internas somam 2, mas o total interno informado é 3."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 24,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/e31e7919-4818-4d65-b5c7-c96458cf3eb2/renditions/cd25a0ba-16db-4bcf-9c6d-3c964de9f205?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 21 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 3 de causa interna. Cobre as linhas operadas pela CPTM; a Linha 7 passou à TIC Trens no fim de 2025, segundo reportagens."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 3,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/e31e7919-4818-4d65-b5c7-c96458cf3eb2/renditions/cd25a0ba-16db-4bcf-9c6d-3c964de9f205?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Cobre as linhas operadas pela CPTM; a Linha 7 passou à TIC Trens no fim de 2025, segundo reportagens."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-total-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-11-30",
+    "linhas": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM (interrupção total da circulação em determinado trecho), causas externas e internas",
+    "valor": 7,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/f7003e55-c574-4081-b7c9-dd350a293e8b/renditions/feb47746-f765-4cd6-92f8-246fb54f0543?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; definição do próprio arquivo: ocorrências que geraram interrupção total da circulação dos trens em determinado trecho. Desse total, 7 de causa externa (alagamentos, vandalismo, descargas atmosféricas, usuários na via, outros) e 0 de causa interna. Ano parcial (colunas preenchidas até novembro). Cobre as linhas operadas pela CPTM; as linhas 11, 12 e 13 passaram à Trivia Trens em 21 de julho de 2026, mas por determinação da Artesp a CPTM voltou a operá-las temporariamente a partir de 23 de julho, até a retomada gradual pela Trivia (linha 13 em 26 de outubro; linhas 11 e 12 em 26 de novembro), segundo a imprensa."
+  },
+  {
+    "id": "cptm-ocorrencias-notaveis-internas-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-11-30",
+    "linhas": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências notáveis da CPTM de causa interna (sinalização, via permanente/civil, elétrica, material rodante, outros)",
+    "valor": 0,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.cptm.sp.gov.br/dx/api/dam/v1/collections/3c75d6e4-fab0-4713-9ac4-d39a0073ea8b/items/f7003e55-c574-4081-b7c9-dd350a293e8b/renditions/feb47746-f765-4cd6-92f8-246fb54f0543?binary=true",
+    "veiculo": "CPTM (Portal da Transparência, seção Manutenção, planilha 'Ocorrências Notáveis')",
+    "nota": "Dado oficial da CPTM; conta apenas interrupções totais de circulação em trecho, critério mais restrito que o dos levantamentos de imprensa. Ano parcial (colunas preenchidas até novembro). Cobre as linhas operadas pela CPTM; as linhas 11, 12 e 13 passaram à Trivia Trens em julho de 2026, restando a Linha 10."
+  },
+  {
+    "id": "tvglobo-falhas-rede-ano-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [],
+    "metrica": "falhas na rede de trens e metrô da Grande São Paulo em todo o ano de 2025 (levantamento citado pelo NC News)",
+    "valor": 313,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://ncnews.com.br/2026/07/10/ocorrencias-em-trens-e-metros-de-sp-crescem-27-em-2026-e-passam-de-uma-por-dia/",
+    "veiculo": "NC News",
+    "nota": "Rede inteira. O NC News informa que as 205 ocorrências do 1º semestre de 2026 equivalem a 66% das 313 registradas em 2025, sem nomear o autor do levantamento; outros veículos atribuem a série à TV Globo. A reportagem original do g1/TV Globo (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta nesta pesquisa; o dado vem de veículo que a cita."
+  },
+  {
+    "id": "tvglobo-falhas-linhas-cptm-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "falhas nas linhas operadas pela CPTM (levantamento citado pelo NC News)",
+    "valor": 36,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 18
+    },
+    "fonte_url": "https://ncnews.com.br/2026/07/08/falhas-em-trens-e-metro-de-sao-paulo-disparam-em-2026-e-passageiros-convivem-com-mais-de-uma-ocorrencia-por-dia/",
+    "veiculo": "NC News",
+    "nota": "O texto fala em linhas da CPTM sem listá-las; no 1º semestre de 2026 a CPTM operava as linhas 10, 11, 12 e 13 (a Linha 7 já estava com a TIC Trens). O NC News não nomeia o autor do levantamento; outros veículos atribuem os mesmos totais à TV Globo."
+  },
+  {
+    "id": "tvglobo-falhas-linha-8-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "falhas na Linha 8-Diamante, operada pela ViaMobilidade (levantamento citado pelo NC News)",
+    "valor": 20,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://ncnews.com.br/2026/07/08/falhas-em-trens-e-metro-de-sao-paulo-disparam-em-2026-e-passageiros-convivem-com-mais-de-uma-ocorrencia-por-dia/",
+    "veiculo": "NC News",
+    "nota": "Número do mesmo levantamento que aponta 205 falhas na rede; o texto não dá o valor de 2025 para a linha. A reportagem original do g1/TV Globo (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta nesta pesquisa; o dado vem de veículo que a cita."
+  },
+  {
+    "id": "tvglobo-falhas-linha-12-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "12"
+    ],
+    "metrica": "ocorrências na Linha 12-Safira (levantamento da TV Globo e do g1)",
+    "valor": 9,
+    "unidade": "ocorrências",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 11
+    },
+    "fonte_url": "https://www.brasil247.com/?p=1017337",
+    "veiculo": "Brasil 247 (citando levantamento da TV Globo e do g1)",
+    "nota": "O veículo informa redução de 18,18%. A linha era operada pela CPTM no período e passou à Trivia Trens em julho de 2026. A reportagem original do g1/TV Globo (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta nesta pesquisa; o dado vem de veículo que a cita."
+  },
+  {
+    "id": "tvglobo-falhas-linha-13-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "13"
+    ],
+    "metrica": "falhas na Linha 13-Jade (levantamento da TV Globo e do g1)",
+    "valor": 1,
+    "unidade": "falhas",
+    "comparacao": {
+      "periodo_inicio": "2025-01-01",
+      "periodo_fim": "2025-06-30",
+      "valor": 1
+    },
+    "fonte_url": "https://www.brasil247.com/?p=1017337",
+    "veiculo": "Brasil 247 (citando levantamento da TV Globo e do g1)",
+    "nota": "Uma falha em cada período analisado, segundo o veículo. Linha operada pela CPTM no período. A reportagem original do g1/TV Globo (https://g1.globo.com/sp/sao-paulo/noticia/2026/07/08/falhas-nas-linhas-de-trens-e-metros-de-sp-crescem-27percent-em-2026-e-media-passa-de-uma-ocorrencia-por-dia.ghtml) não pôde ser aberta nesta pesquisa; o dado vem de veículo que a cita."
+  },
+  {
+    "id": "g1-descarrilamentos-viamobilidade-desde-2020",
+    "periodo_inicio": "2020-01-01",
+    "periodo_fim": "2026-04-28",
+    "linhas": [
+      "5",
+      "8",
+      "9"
+    ],
+    "metrica": "descarrilamentos em linhas operadas pela ViaMobilidade (levantamento da Globo)",
+    "valor": 14,
+    "unidade": "descarrilamentos",
+    "comparacao": null,
+    "fonte_url": "https://apublica.org/2026/08/as-denuncias-por-tras-dos-acidentes-e-da-greve-de-trens-em-sao-paulo/",
+    "veiculo": "Agência Pública (citando levantamento da Globo/g1)",
+    "nota": "A Pública cita levantamento da Globo publicado em 28/04/2026 (https://g1.globo.com/sp/sao-paulo/noticia/2026/04/28/sp-registra-18-descarrilamentos-de-trens-desde-2020-e-expoem-falhas-na-rede-de-trilhos.ghtml), cujo endereço fala em 18 descarrilamentos desde 2020; o texto da Pública não explicita o período. A reportagem do g1 não pôde ser aberta."
+  },
+  {
+    "id": "g1-descarrilamentos-cptm-desde-2020",
+    "periodo_inicio": "2020-01-01",
+    "periodo_fim": "2026-04-28",
+    "linhas": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "descarrilamentos em linhas geridas pela CPTM (levantamento da Globo)",
+    "valor": 3,
+    "unidade": "descarrilamentos",
+    "comparacao": null,
+    "fonte_url": "https://apublica.org/2026/08/as-denuncias-por-tras-dos-acidentes-e-da-greve-de-trens-em-sao-paulo/",
+    "veiculo": "Agência Pública (citando levantamento da Globo/g1)",
+    "nota": "Linhas operadas pela CPTM em algum momento do período; a Pública não informa em quais ocorreram. Período inferido do endereço da reportagem do g1 ('desde 2020'), que não pôde ser aberta."
+  },
+  {
+    "id": "g1-descarrilamentos-viaquatro-desde-2020",
+    "periodo_inicio": "2020-01-01",
+    "periodo_fim": "2026-04-28",
+    "linhas": [
+      "4"
+    ],
+    "metrica": "descarrilamentos na linha operada pela ViaQuatro (levantamento da Globo)",
+    "valor": 1,
+    "unidade": "descarrilamentos",
+    "comparacao": null,
+    "fonte_url": "https://apublica.org/2026/08/as-denuncias-por-tras-dos-acidentes-e-da-greve-de-trens-em-sao-paulo/",
+    "veiculo": "Agência Pública (citando levantamento da Globo/g1)",
+    "nota": "Período inferido do endereço da reportagem do g1 ('desde 2020'), que não pôde ser aberta."
+  },
+  {
+    "id": "diariodotransporte-descarrilamentos-l8-l9-2022-2023",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2023-06-27",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "descarrilamentos nas linhas 8 e 9 desde o início da operação da ViaMobilidade (contagem do Diário do Transporte)",
+    "valor": 7,
+    "unidade": "descarrilamentos",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2023/06/27/ouca-linhas-8-e-9-vao-ter-problemas-mais-graves-resolvidos-ate-o-fim-de-agosto-e-tempo-de-viagem-vai-voltar-ao-normal-promete-presidente-da-viamobilidade-na-alesp/",
+    "veiculo": "Diário do Transporte",
+    "nota": "Contagem do próprio veículo ('ao menos sete'): seis na Linha 8 e um na Linha 9, até a data da reportagem."
+  },
+  {
+    "id": "viamobilidade-reducao-falhas-dez-2022",
+    "periodo_inicio": "2022-12-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "redução das falhas nas linhas 8 e 9 em dezembro de 2022 em relação a março de 2022 (dado da concessionária)",
+    "valor": 76,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2023-02/linhas-de-trens-de-sp-tem-menos-falhas-apos-investimentos-diz-empresa",
+    "veiculo": "Agência Brasil (citando a ViaMobilidade)",
+    "nota": "Percentual informado pela própria ViaMobilidade, sem detalhamento de método; a mesma empresa informou queda de 78% nas reclamações no mesmo comparativo."
+  },
+  {
+    "id": "viamobilidade-reducao-reclamacoes-dez-2022",
+    "periodo_inicio": "2022-12-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "redução das reclamações de passageiros nas linhas 8 e 9 em dezembro de 2022 em relação a março de 2022 (dado da concessionária)",
+    "valor": 78,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2023-02/linhas-de-trens-de-sp-tem-menos-falhas-apos-investimentos-diz-empresa",
+    "veiculo": "Agência Brasil (citando a ViaMobilidade)",
+    "nota": "Percentual informado pela própria ViaMobilidade, sem detalhamento de método."
+  },
+  {
+    "id": "viamobilidade-reducao-falhas-2023-alesp",
+    "periodo_inicio": "2023-01-01",
+    "periodo_fim": "2023-06-27",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "redução do número de ocorrências e falhas operacionais nas linhas 8 e 9 de 2022 para 2023 (declaração da concessionária)",
+    "valor": 80,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://www.al.sp.gov.br/spl/2023/08/Transcricao/1000499199_1000636434_Transcricao.pdf",
+    "veiculo": "Alesp, Comissão de Transportes e Comunicações (transcrição da reunião de 27/06/2023)",
+    "nota": "Declaração do presidente da ViaMobilidade, Francisco Pierrini, à comissão; sem números absolutos nem método. Na mesma reunião, um deputado citou o levantamento da Rede Globo de 132 falhas em um ano."
+  },
+  {
+    "id": "stm-punicoes-viamobilidade-2022",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2022-05-12",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "total de punições (multas) aplicadas pela STM à ViaMobilidade nas linhas 8 e 9",
+    "valor": 7900000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://diariodotransporte.com.br/2022/05/12/total-de-punicoes-a-viamobilidade-chega-r-79-milhoes-com-multa-de-r-36-milhoes-diz-stm/amp/",
+    "veiculo": "Diário do Transporte (citando a STM)",
+    "nota": "Dado da Secretaria dos Transportes Metropolitanos: R$ 4,3 milhões em março de 2022 por descumprimento de procedimentos operacionais e R$ 3,6 milhões em maio por reincidência de 'incidentes notáveis'. A concessionária disse não ter sido notificada da segunda decisão."
+  },
+  {
+    "id": "stm-multas-viamobilidade-ano-2022",
+    "periodo_inicio": "2022-01-01",
+    "periodo_fim": "2022-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "multas aplicadas pela STM à ViaMobilidade em 2022 por descumprimento contratual ligado a falhas recorrentes",
+    "valor": 7800000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2023-02/linhas-de-trens-de-sp-tem-menos-falhas-apos-investimentos-diz-empresa",
+    "veiculo": "Agência Brasil",
+    "nota": "Valor informado pela reportagem ('R$ 7,8 milhões em multas'); difere ligeiramente do total de R$ 7,9 milhões informado pela STM em maio de 2022 ao Diário do Transporte."
+  },
+  {
+    "id": "mpsp-tac-viamobilidade-indenizacao-2023",
+    "periodo_inicio": "2023-01-01",
+    "periodo_fim": "2023-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "indenização prevista no Termo de Ajustamento de Conduta (TAC) firmado entre ViaMobilidade, governo estadual e MP-SP",
+    "valor": 150000000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://istoedinheiro.com.br/mp-sp-abre-novo-inquerito-para-apurar-falhas-da-viamobilidade-nas-linhas-8-e-9",
+    "veiculo": "IstoÉ Dinheiro (Estadão Conteúdo)",
+    "nota": "TAC de 2023 relacionado às falhas desde o início da concessão; além da indenização, prevê a antecipação de cerca de R$ 636 milhões em investimentos nas linhas 8 e 9 (o Metrópoles cita R$ 786 milhões no total)."
+  },
+  {
+    "id": "mpsp-tac-viamobilidade-investimentos-2023",
+    "periodo_inicio": "2023-01-01",
+    "periodo_fim": "2023-12-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "investimentos antecipados previstos no TAC firmado entre ViaMobilidade, governo estadual e MP-SP",
+    "valor": 636000000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://istoedinheiro.com.br/mp-sp-abre-novo-inquerito-para-apurar-falhas-da-viamobilidade-nas-linhas-8-e-9",
+    "veiculo": "IstoÉ Dinheiro (Estadão Conteúdo)",
+    "nota": "Valor descrito como 'cerca de R$ 636 milhões'."
+  },
+  {
+    "id": "artesp-valor-cobrado-viamobilidade-2026",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2026-11-26",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "valor cobrado da ViaMobilidade pela Artesp em multas e atrasos de investimento (declarado como 'quase R$ 700 milhões')",
+    "valor": 700000000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://bpmoney.com.br/?p=439548",
+    "veiculo": "BPMoney (citando entrevista do presidente da Artesp à TV Globo)",
+    "nota": "Declaração do presidente da Artesp, Milton Persoli Isper; a composição entre multas e atrasos não foi detalhada. Fonte secundária de menor porte; a entrevista original não foi aberta."
+  },
+  {
+    "id": "artesp-retencao-pagamentos-viamobilidade-2026",
+    "periodo_inicio": "2022-01-27",
+    "periodo_fim": "2026-11-26",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "pagamentos retidos pela Artesp à ViaMobilidade por descumprimento de indicadores de desempenho e manutenção (declarado como 'aproximadamente R$ 12 milhões')",
+    "valor": 12000000,
+    "unidade": "R$",
+    "comparacao": null,
+    "fonte_url": "https://bpmoney.com.br/?p=439548",
+    "veiculo": "BPMoney (citando a Artesp)",
+    "nota": "Informação atribuída à Artesp; período não especificado (acumulado até a data da reportagem)."
+  },
+  {
+    "id": "artesp-tecnicos-descarrilamentos-l8-l9-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-10-31",
+    "linhas": [
+      "8",
+      "9"
+    ],
+    "metrica": "descarrilamentos nas linhas 8 e 9 em 2026 citados por técnicos da Artesp",
+    "valor": 8,
+    "unidade": "descarrilamentos",
+    "comparacao": null,
+    "fonte_url": "https://bpmoney.com.br/?p=439548",
+    "veiculo": "BPMoney",
+    "nota": "Segundo a reportagem, técnicos da Artesp citaram em outubro de 2026 oito descarrilamentos e quase 100 acidentes nas duas linhas ao sugerir processo de pré-caducidade; a diretoria da agência não deu seguimento e pediu mais informações. Fonte secundária de menor porte."
+  },
+  {
+    "id": "brasildefato-intercorrencias-linha-9-jun-jul-2026",
+    "periodo_inicio": "2026-06-20",
+    "periodo_fim": "2026-07-20",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "intercorrências operacionais que impactaram a circulação na Linha 9-Esmeralda (registros diários da operadora)",
+    "valor": 17,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.brasildefato.com.br/2026/07/21/concessoes-de-tarcisio-entregam-trens-de-sp-a-empresas-privadas-sob-onda-de-falhas-e-deixam-cptm-com-apenas-uma-linha/",
+    "veiculo": "Brasil de Fato",
+    "nota": "Contagem feita pelo Brasil de Fato a partir dos registros diários de status da Motiva (ViaMobilidade) em 31 dias. A empresa não informou contagem própria e disse que 'operação regular' indica viagens dentro dos parâmetros previstos."
+  },
+  {
+    "id": "brasildefato-intercorrencias-linha-8-jun-jul-2026",
+    "periodo_inicio": "2026-06-20",
+    "periodo_fim": "2026-07-20",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "intercorrências operacionais na Linha 8-Diamante (registros diários da operadora)",
+    "valor": 4,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://www.brasildefato.com.br/2026/07/21/concessoes-de-tarcisio-entregam-trens-de-sp-a-empresas-privadas-sob-onda-de-falhas-e-deixam-cptm-com-apenas-uma-linha/",
+    "veiculo": "Brasil de Fato",
+    "nota": "Contagem feita pelo Brasil de Fato a partir dos registros diários de status da Motiva (ViaMobilidade) em 31 dias."
+  },
+  {
+    "id": "tictrens-reclamacoes-linha-7-2025",
+    "periodo_inicio": "2025-11-26",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "7"
+    ],
+    "metrica": "reclamações registradas pela TIC Trens na Linha 7-Rubi (de 1.946 contatos de clientes)",
+    "valor": 837,
+    "unidade": "reclamações",
+    "comparacao": null,
+    "fonte_url": "https://www.brasildefato.com.br/2026/07/21/concessoes-de-tarcisio-entregam-trens-de-sp-a-empresas-privadas-sob-onda-de-falhas-e-deixam-cptm-com-apenas-uma-linha/",
+    "veiculo": "Brasil de Fato (citando relatório da administração 2025 da TIC Trens)",
+    "nota": "Segundo o relatório da concessionária citado pela reportagem, as reclamações foram 43% dos 1.946 contatos no período."
+  },
+  {
+    "id": "tvt-participacao-linha-3-falhas-1sem-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "3"
+    ],
+    "metrica": "participação da Linha 3-Vermelha no total de falhas registradas nas planilhas operacionais do Metrô (levantamento da TVT)",
+    "valor": 35.4,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://tvtnews.com.br/orcamento-do-metro-modernizacao-queda-tarcisio/",
+    "veiculo": "TVT News",
+    "nota": "Levantamento da TVT a partir de planilhas operacionais; o veículo ressalva que o percentual reflete a parcela de registros com anormalidade, não o tempo de linha parada, porque as planilhas não registram continuamente."
+  },
+  {
+    "id": "metro-km-entre-falhas-impacto-operacional-2026",
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-06-30",
+    "linhas": [
+      "1",
+      "2",
+      "3",
+      "15"
+    ],
+    "metrica": "variação da quilometragem entre falhas com impacto operacional na rede do Metrô, 2025 para 2026 (dado do próprio Metrô)",
+    "valor": 20,
+    "unidade": "%",
+    "comparacao": null,
+    "fonte_url": "https://ncnews.com.br/2026/07/10/ocorrencias-em-trens-e-metros-de-sp-crescem-27-em-2026-e-passam-de-uma-por-dia/",
+    "veiculo": "NC News (citando nota do Metrô)",
+    "nota": "Aumento informado pelo Metrô em nota (maior distância entre falhas indica melhora). Na mesma nota, a companhia disse que as restrições operacionais ligadas a sinalização e via permanente caíram 32%."
+  },
+  {
+    "id": "artesp-iqs-linha-4-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "4"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços (IQS) anual da Linha 4-Amarela (ViaQuatro)",
+    "valor": 1.0,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Índice de Qualidade dos Serviços (IQS) contratual, resultado anual publicado pela Artesp no Relatório Anual de Atividades 2025 (Tabela 36); escala até 1,00. A Artesp registra que as linhas 4 e 5 tiveram 1,00 em todos os meses e que a Linha 8 melhorou no 2º semestre."
+  },
+  {
+    "id": "artesp-iqs-linha-5-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "5"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços (IQS) anual da Linha 5-Lilás (ViaMobilidade)",
+    "valor": 1.0,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Índice de Qualidade dos Serviços (IQS) contratual, resultado anual publicado pela Artesp no Relatório Anual de Atividades 2025 (Tabela 36); escala até 1,00. A Artesp registra que as linhas 4 e 5 tiveram 1,00 em todos os meses e que a Linha 8 melhorou no 2º semestre."
+  },
+  {
+    "id": "artesp-iqs-linha-8-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços (IQS) anual da Linha 8-Diamante (ViaMobilidade)",
+    "valor": 0.69,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Índice de Qualidade dos Serviços (IQS) contratual, resultado anual publicado pela Artesp no Relatório Anual de Atividades 2025 (Tabela 36); escala até 1,00. A Artesp registra que as linhas 4 e 5 tiveram 1,00 em todos os meses e que a Linha 8 melhorou no 2º semestre."
+  },
+  {
+    "id": "artesp-iqs-linha-9-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços (IQS) anual da Linha 9-Esmeralda (ViaMobilidade)",
+    "valor": 0.82,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Índice de Qualidade dos Serviços (IQS) contratual, resultado anual publicado pela Artesp no Relatório Anual de Atividades 2025 (Tabela 36); escala até 1,00. A Artesp registra que as linhas 4 e 5 tiveram 1,00 em todos os meses e que a Linha 8 melhorou no 2º semestre."
+  },
+  {
+    "id": "artesp-iqm-linha-8-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "8"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços de Manutenção (IQM), média anual da Linha 8-Diamante (ViaMobilidade)",
+    "valor": 0.98,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Média anual informada no texto do relatório da Artesp (Tabela 37); as linhas 4 e 5 mantiveram IQM de 1,00 em praticamente todo o ano."
+  },
+  {
+    "id": "artesp-iqm-linha-9-2025",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "linhas": [
+      "9"
+    ],
+    "metrica": "Índice de Qualidade dos Serviços de Manutenção (IQM), média anual da Linha 9-Esmeralda (ViaMobilidade)",
+    "valor": 0.97,
+    "unidade": "índice (0 a 1)",
+    "comparacao": null,
+    "fonte_url": "https://www.artesp.sp.gov.br/dx/api/dam/v1/collections/260d4c04-c1f3-4a04-a567-ab7ca4a1520c/items/d8e091c3-02de-4a1e-8f7d-49b04e103cc5/renditions/f039cacd-89a1-4672-831d-9fe1a17e8f45?binary=true",
+    "veiculo": "Artesp (Relatório Anual de Atividades 2025)",
+    "nota": "Média anual informada no texto do relatório da Artesp (Tabela 37); as linhas 4 e 5 mantiveram IQM de 1,00 em praticamente todo o ano."
+  },
+  {
+    "id": "sbt-ocorrencias-trivia-nov-dez-2026",
+    "periodo_inicio": "2026-11-27",
+    "periodo_fim": "2026-12-04",
+    "linhas": [
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "ocorrências não preventivas com alteração na operação das linhas da Trivia Trens após a retomada da operação (levantamento do SBT News)",
+    "valor": 8,
+    "unidade": "ocorrências",
+    "comparacao": null,
+    "fonte_url": "https://sbtnews.sbt.com.br/noticia/policia/trivia-trens-soma-mais-de-15h-de-transtornos-apos-retomada",
+    "veiculo": "SBT News",
+    "nota": "Levantamento do SBT News: cerca de 15 horas e 17 minutos de alterações no serviço em oito dias; 6 das 8 envolveram trens, equipamentos ou sistemas da concessão e 2 foram atribuídas a fatores externos. A Trivia lamentou os transtornos e a Artesp exigiu um plano de ações imediato."
+  },
+  {
+    "id": "mpsp-falhas-graves-trivia-primeiros-dias-2026",
+    "periodo_inicio": "2026-07-21",
+    "periodo_fim": "2026-07-23",
+    "linhas": [
+      "11",
+      "12",
+      "13"
+    ],
+    "metrica": "falhas operacionais graves nos três primeiros dias de operação exclusiva da Trivia Trens, citadas pelo MP-SP",
+    "valor": 7,
+    "unidade": "falhas",
+    "comparacao": null,
+    "fonte_url": "https://apublica.org/2026/08/as-denuncias-por-tras-dos-acidentes-e-da-greve-de-trens-em-sao-paulo/",
+    "veiculo": "Agência Pública (citando a promotora Patrícia de Carvalho Leitão, MP-SP)",
+    "nota": "A promotora, ao instaurar inquérito civil em 28/07/2026, citou reportagem segundo a qual houve 'pelo menos sete falhas operacionais graves' em três dias. A Trivia assumiu as linhas em 21/07/2026, segundo o Brasil de Fato."
+  }
+]

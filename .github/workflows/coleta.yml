@@ -1,0 +1,140 @@
+name: Coleta e publicação
+
+# A cada 10 minutos: plantão (situação das linhas + notícias) e site republicado.
+# Uma vez por dia, às 6h30 em São Paulo: todas as fontes, transformação e cópia do estado.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "30 9 * * *"
+  push:
+    branches: [main]
+    paths: ["web/**", "observatorio/**", "data/curated/**", "requirements.txt", ".github/workflows/coleta.yml"]
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: "Rodar todas as fontes, não só o plantão"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # cópia diária do estado num release
+  actions: write    # reativar o agendamento (o GitHub desliga após 60 dias sem commits)
+  pages: write
+  id-token: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+  TZ: America/Sao_Paulo
+  GH_TOKEN: ${{ github.token }}
+  DIARIO: "30 9 * * *"
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      ok: ${{ steps.estado.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Restaurar estado (cache)
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: estado.tar.gz
+          key: estado-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: estado-
+
+      - name: Restaurar estado
+        id: estado
+        run: |
+          if [ ! -f estado.tar.gz ]; then
+            gh release download estado --pattern estado.tar.gz --clobber || true
+          fi
+          if [ ! -f estado.tar.gz ]; then
+            echo "::warning::Sem estado salvo (nem cache, nem release 'estado'). Nada foi coletado nem publicado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python -m observatorio estado restaurar estado.tar.gz
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Coletar
+        if: steps.estado.outputs.ok == 'true'
+        env:
+          EVENTO: ${{ github.event_name }}
+          AGENDA: ${{ github.event.schedule }}
+          COMPLETO: ${{ inputs.completo }}
+        run: |
+          if [ "$AGENDA" = "$DIARIO" ] || [ "$COMPLETO" = "true" ]; then
+            python -m observatorio tudo
+          elif [ "$EVENTO" = "push" ]; then
+            python -m observatorio transformar
+            python -m observatorio exportar
+          fi
+          python -m observatorio plantao
+
+      - name: Guardar estado
+        if: steps.estado.outputs.ok == 'true'
+        run: python -m observatorio estado empacotar estado.tar.gz
+
+      - uses: actions/cache/save@v6
+        if: steps.estado.outputs.ok == 'true'
+        with:
+          path: estado.tar.gz
+          key: estado-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Cópia diária do estado
+        if: steps.estado.outputs.ok == 'true' && (github.event.schedule == env.DIARIO || inputs.completo)
+        run: |
+          gh release view estado > /dev/null 2>&1 || gh release create estado --prerelease \
+            --title "Estado do pipeline" --notes "Cópia diária dos dados coletados. As Actions usam esta cópia quando o cache some."
+          gh release upload estado estado.tar.gz --clobber
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/coleta.yml/enable"
+
+      - id: pages
+        if: steps.estado.outputs.ok == 'true'
+        uses: actions/configure-pages@v6
+
+      - uses: actions/setup-node@v7
+        if: steps.estado.outputs.ok == 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Montar o site
+        if: steps.estado.outputs.ok == 'true'
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_SEM_API: "1"
+        run: |
+          npm ci --prefix web
+          npm --prefix web run build
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.estado.outputs.ok == 'true'
+        with:
+          path: web/dist
+
+  publicar:
+    needs: coletar
+    if: needs.coletar.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

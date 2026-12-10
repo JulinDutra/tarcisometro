@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "politica-seguranca-derrite-letalidade-policial",
+    "data": "2023-01-01",
+    "data_precisao": "mes",
+    "titulo": "Gestão de Guilherme Derrite na Secretaria da Segurança Pública e alta da letalidade policial",
+    "categoria": "seguranca",
+    "tipo": "politica_publica",
+    "resumo": "Tarcísio de Freitas nomeou Guilherme Derrite para a Secretaria da Segurança Pública no início do governo, em 2023; Derrite deixou o cargo em 1º de dezembro de 2025 para disputar o Senado. Em dezembro de 2024 o governador admitiu que seu discurso sobre segurança pode ter pesado na alta da violência policial e disse se arrepender de ter resistido às câmeras corporais.",
+    "impacto": "As mortes por intervenção policial no estado passaram de 504 em 2023 para 813 em 2024 (alta de 61,31%), enquanto o país registrou queda de 4,02%, segundo o Mapa da Segurança Pública citado pela CNN; em 2025 foram 834 casos, segundo dados da SSP. O Instituto Sou da Paz afirmou que a gestão foi marcada por aumento do uso da força e da letalidade.",
+    "numeros": [
+      {
+        "rotulo": "Mortes por intervenção policial em 2023",
+        "valor": 504,
+        "unidade": "mortes",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/"
+      },
+      {
+        "rotulo": "Mortes por intervenção policial em 2024",
+        "valor": 813,
+        "unidade": "mortes",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/"
+      },
+      {
+        "rotulo": "Alta de 2023 para 2024",
+        "valor": 61.31,
+        "unidade": "%",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/"
+      },
+      {
+        "rotulo": "Mortes por intervenção policial em 2025",
+        "valor": 834,
+        "unidade": "mortes",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/letalidade-policial-em-sp-cresce-em-2025-e-registra-834-casos/"
+      }
+    ],
+    "contraponto": "A SSP afirmou que todas as mortes são investigadas pelas polícias, corregedorias, MP e Judiciário, citou queda de 37,7% nesses casos no início de 2025 e disse que 463 PMs foram presos e 318 demitidos ou expulsos na gestão.",
+    "contraponto_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/",
+    "status": "concluido",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2022-12/tarcisio-anuncia-estrutura-de-secretarias-do-proximo-governo-de-sp",
+        "veiculo": "Agência Brasil",
+        "titulo": "Tarcísio anuncia estrutura de secretarias do próximo governo de SP",
+        "publicado": "2022-12-21"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Mapa da Violência: mortes por letalidade policial crescem 61% em SP",
+        "publicado": "2025-06-11"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/letalidade-policial-em-sp-cresce-em-2025-e-registra-834-casos/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Letalidade policial em SP cresce em 2025 e registra 834 casos",
+        "publicado": "2026-01-30"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2024-12/tarcisio-admite-peso-de-discurso-na-elevacao-da-violencia-policial",
+        "veiculo": "Agência Brasil",
+        "titulo": "Tarcísio admite 'peso' de discurso na elevação da violência policial",
+        "publicado": "2024-12-07"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2025/11/28/com-aumento-da-violencia-policial-derrite-deixa-governo-tarcisio-rumo-a-campanha-para-o-senado/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Com aumento da violência policial, Derrite deixa governo Tarcísio rumo à campanha para o Senado",
+        "publicado": "2025-11-28"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "vetos-projetos-alesp-2023-2025",
+    "data": "2023-01-01",
+    "data_precisao": "mes",
+    "titulo": "Vetos a projetos de lei aprovados pela Alesp",
+    "categoria": "outros",
+    "tipo": "veto",
+    "resumo": "Desde o início do mandato, Tarcísio de Freitas vetou total ou parcialmente uma parcela maior de projetos aprovados pela Alesp que seus antecessores, segundo levantamento da Folhapress sobre os dois primeiros anos. Até novembro de 2025, levantamento do O Globo contou 264 vetos entre 978 projetos aprovados, a maioria sobre saúde, autismo e educação.",
+    "impacto": "Entre os projetos vetados estão a distribuição gratuita de absorventes (PL 1177/2019), a isenção de tarifa de transporte para desempregados (PL 1641/2015) e a gratuidade no transporte intermunicipal para pessoas com deficiência (PL 171/2022), segundo o O Globo. Nos dois primeiros anos foram 200 vetos, ante 116 de Doria no mesmo período, segundo a Folhapress.",
+    "numeros": [
+      {
+        "rotulo": "Projetos vetados até novembro de 2025",
+        "valor": 264,
+        "unidade": "projetos",
+        "fonte_url": "https://www.infomoney.com.br/politica/maioria-dos-projetos-vetados-por-tarcisio-em-sp-sao-sobre-saude-autismo-e-educacao/"
+      },
+      {
+        "rotulo": "Projetos aprovados pela Alesp no período",
+        "valor": 978,
+        "unidade": "projetos",
+        "fonte_url": "https://www.infomoney.com.br/politica/maioria-dos-projetos-vetados-por-tarcisio-em-sp-sao-sobre-saude-autismo-e-educacao/"
+      },
+      {
+        "rotulo": "Percentual de projetos vetados",
+        "valor": 26.93,
+        "unidade": "%",
+        "fonte_url": "https://www.infomoney.com.br/politica/maioria-dos-projetos-vetados-por-tarcisio-em-sp-sao-sobre-saude-autismo-e-educacao/"
+      },
+      {
+        "rotulo": "Vetos nos dois primeiros anos (2023-2024)",
+        "valor": 200,
+        "unidade": "vetos",
+        "fonte_url": "https://iclnoticias.com.br/governo-tarcisio-tem-recorde-de-vetos/"
+      }
+    ],
+    "contraponto": "O Executivo afirmou que os vetos não significam rejeição ao mérito social dos projetos e que se baseiam em fundamentos técnicos e jurídicos, como conflito com normas constitucionais.",
+    "contraponto_url": "https://www.infomoney.com.br/politica/maioria-dos-projetos-vetados-por-tarcisio-em-sp-sao-sobre-saude-autismo-e-educacao/",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://www.infomoney.com.br/politica/maioria-dos-projetos-vetados-por-tarcisio-em-sp-sao-sobre-saude-autismo-e-educacao/",
+        "veiculo": "InfoMoney (Agência O Globo)",
+        "titulo": "Maioria dos projetos vetados por Tarcísio em SP são sobre saúde, autismo e educação",
+        "publicado": "2025-11-18"
+      },
+      {
+        "url": "https://iclnoticias.com.br/governo-tarcisio-tem-recorde-de-vetos/",
+        "veiculo": "ICL Notícias (Folhapress)",
+        "titulo": "Governo Tarcísio chega à metade do mandato com recorde de vetos na Assembleia",
+        "publicado": "2025-01-07"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "operacao-escudo-baixada-santista-2023",
+    "data": "2023-07-28",
+    "data_precisao": "dia",
+    "titulo": "Operação Escudo da PM na Baixada Santista",
+    "categoria": "seguranca",
+    "tipo": "operacao_policial",
+    "resumo": "A Polícia Militar de São Paulo iniciou a Operação Escudo na Baixada Santista após a morte do soldado da Rota Patrick Bastos Reis, em 27 de julho de 2023, no Guarujá. O secretário da Segurança Pública, Guilherme Derrite, anunciou o encerramento da operação em 5 de setembro de 2023, após cerca de 40 dias.",
+    "impacto": "A SSP contabilizou 28 mortos pela polícia durante a operação e 958 presos. Defensoria Pública e Conselho Nacional de Direitos Humanos relataram denúncias de tortura e indícios de execução; o MP-SP arquivou depois 17 das 22 investigações sobre as mortes. Relatório do Geni/UFF feito com a Defensoria Pública, divulgado em novembro de 2026, aponta que as mortes por intervenção policial em Santos, Guarujá e São Vicente passaram de 32 em 2022 para 110 em 2024, alta de 244%.",
+    "numeros": [
+      {
+        "rotulo": "Mortos durante a operação, segundo a SSP",
+        "valor": 28,
+        "unidade": "mortes",
+        "fonte_url": "https://www.metropoles.com/sao-paulo/apos-40-dias-tarcisio-encerra-operacao-que-matou-28-no-litoral-de-sp"
+      },
+      {
+        "rotulo": "Pessoas presas",
+        "valor": 958,
+        "unidade": "pessoas",
+        "fonte_url": "https://www.metropoles.com/sao-paulo/apos-40-dias-tarcisio-encerra-operacao-que-matou-28-no-litoral-de-sp"
+      },
+      {
+        "rotulo": "Investigações sobre mortes arquivadas pelo MP-SP",
+        "valor": 17,
+        "unidade": "investigações",
+        "fonte_url": "https://www.brasildefato.com.br/2025/01/07/mpsp-arquiva-17-das-22-investigacoes-sobre-mortes-na-operacao-escudo/"
+      },
+      {
+        "rotulo": "Total de investigações sobre mortes no MP-SP",
+        "valor": 22,
+        "unidade": "investigações",
+        "fonte_url": "https://www.brasildefato.com.br/2025/01/07/mpsp-arquiva-17-das-22-investigacoes-sobre-mortes-na-operacao-escudo/"
+      },
+      {
+        "rotulo": "Mortes por intervenção policial em Santos, Guarujá e São Vicente em 2024 (Geni/UFF e Defensoria)",
+        "valor": 110,
+        "unidade": "mortes",
+        "fonte_url": "https://www.brasildefato.com.br/2026/11/27/com-salto-de-244-nas-mortes-policiais-na-baixada-santista-politica-de-tarcisio-e-urbicida-e-antinegra-diz-pesquisadora/"
+      }
+    ],
+    "contraponto": "O governador Tarcísio de Freitas negou excessos e afirmou que a atuação policial foi profissional; Derrite disse que os laudos do IML não apontavam execução ou tortura.",
+    "contraponto_url": "https://www.cnnbrasil.com.br/nacional/operacao-pf-guaruja-mortos-e-presos/",
+    "status": "concluido",
+    "fontes": [
+      {
+        "url": "https://www.metropoles.com/sao-paulo/apos-40-dias-tarcisio-encerra-operacao-que-matou-28-no-litoral-de-sp",
+        "veiculo": "Metrópoles",
+        "titulo": "Após 40 dias, Tarcísio encerra operação que matou 28 no litoral de SP",
+        "publicado": "2023-09-05"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/nacional/operacao-pf-guaruja-mortos-e-presos/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Em 5 dias, operação após morte de policial em Guarujá soma 16 mortos e 58 presos",
+        "publicado": "2023-08-02"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2025/01/07/mpsp-arquiva-17-das-22-investigacoes-sobre-mortes-na-operacao-escudo/",
+        "veiculo": "Brasil de Fato (com Agência Brasil)",
+        "titulo": "MPSP arquiva 17 das 22 investigações sobre mortes na Operação Escudo",
+        "publicado": "2025-01-07"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/11/27/com-salto-de-244-nas-mortes-policiais-na-baixada-santista-politica-de-tarcisio-e-urbicida-e-antinegra-diz-pesquisadora/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Com salto de 244% nas mortes policiais na Baixada Santista, política de Tarcísio é 'urbicida e antinegra', diz pesquisadora",
+        "publicado": "2026-11-27"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "recusa-pnld-livros-didaticos-2023",
+    "data": "2023-08-01",
+    "data_precisao": "dia",
+    "titulo": "Recusa ao programa federal de livros didáticos (PNLD) e adoção de material só digital",
+    "categoria": "educacao",
+    "tipo": "politica_publica",
+    "resumo": "Em 1º de agosto de 2023 o governo paulista anunciou que deixaria de aderir ao Programa Nacional do Livro Didático (PNLD) para os anos finais do ensino fundamental e usaria material digital próprio a partir de 2024. Após liminar do juiz Antonio Augusto Galvão de França (TJ-SP) em ação popular de parlamentares do PSOL, a Secretaria da Educação recuou em 16 de agosto de 2023.",
+    "impacto": "A recusa envolvia cerca de 10 milhões de livros, avaliados em aproximadamente R$ 200 milhões, segundo o Brasil de Fato. Em setembro de 2023 a juíza Simone Casoretti deu 48 horas para o governo suspender a distribuição dos slides digitais até a correção de erros de conteúdo, sob multa diária de R$ 10 mil.",
+    "numeros": [
+      {
+        "rotulo": "Livros didáticos envolvidos",
+        "valor": 10000000,
+        "unidade": "livros",
+        "fonte_url": "https://www.brasildefato.com.br/2023/08/17/apos-decisao-da-justica-governo-de-tarcisio-de-freitas-recua-e-voltara-a-adotar-livros-distribuidos-pelo-ministerio-da-educacao"
+      },
+      {
+        "rotulo": "Valor aproximado dos livros",
+        "valor": 200,
+        "unidade": "R$ milhões",
+        "fonte_url": "https://www.brasildefato.com.br/2023/08/17/apos-decisao-da-justica-governo-de-tarcisio-de-freitas-recua-e-voltara-a-adotar-livros-distribuidos-pelo-ministerio-da-educacao"
+      },
+      {
+        "rotulo": "Multa diária fixada para suspensão dos slides",
+        "valor": 10000,
+        "unidade": "R$",
+        "fonte_url": "https://exame.com/brasil/juiza-aponta-erros-de-conteudo-e-da-48-h-para-tarcisio-suspender-slides-nas-escolas/amp"
+      }
+    ],
+    "contraponto": "A Secretaria da Educação afirmou que decidiu permanecer no programa após diálogo com a sociedade e que em 2024 os alunos receberiam o material federal e o estadual.",
+    "contraponto_url": "https://sbtnews.sbt.com.br/noticia/brasil/256893-governo-de-sp-recua-e-desiste-de-abandonar-programa-de-livros-fisicos-do-mec",
+    "status": "revogado",
+    "fontes": [
+      {
+        "url": "https://www.brasildefato.com.br/2023/08/17/apos-decisao-da-justica-governo-de-tarcisio-de-freitas-recua-e-voltara-a-adotar-livros-distribuidos-pelo-ministerio-da-educacao",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Após decisão da Justiça, governo de Tarcísio de Freitas recua e voltará a adotar livros distribuídos pelo Ministério da Educação",
+        "publicado": "2023-08-17"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/256893-governo-de-sp-recua-e-desiste-de-abandonar-programa-de-livros-fisicos-do-mec",
+        "veiculo": "SBT News",
+        "titulo": "Governo de SP recua e desiste de abandonar programa de livros físicos do MEC",
+        "publicado": "2023-08-17"
+      },
+      {
+        "url": "https://exame.com/brasil/juiza-aponta-erros-de-conteudo-e-da-48-h-para-tarcisio-suspender-slides-nas-escolas/amp",
+        "veiculo": "Exame (Estadão Conteúdo)",
+        "titulo": "Juíza aponta 'erros de conteúdo' e dá 48 h para Tarcísio suspender slides nas escolas",
+        "publicado": "2023-09-04"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "operacao-verao-baixada-santista-2024",
+    "data": "2023-12-01",
+    "data_precisao": "mes",
+    "titulo": "Operação Verão da PM na Baixada Santista (2023-2024)",
+    "categoria": "seguranca",
+    "tipo": "operacao_policial",
+    "resumo": "A Secretaria da Segurança Pública manteve a Operação Verão na Baixada Santista de dezembro de 2023 a 1º de abril de 2024, quando anunciou o fim de sua terceira fase. A operação foi substituída por um reforço permanente de 341 policiais militares na região.",
+    "impacto": "A SSP registrou 56 mortos na operação, além de 1.025 presos. Dados do GAESP do MP-SP citados pelo SBT News apontam 79 mortes causadas por PMs na Baixada no primeiro trimestre de 2024, alta de 427% sobre as 15 do mesmo período de 2023; em julho de 2025 o MP-SP manteve o arquivamento dos inquéritos sobre a conduta de PMs nas operações Escudo e Verão.",
+    "numeros": [
+      {
+        "rotulo": "Mortos na operação",
+        "valor": 56,
+        "unidade": "mortes",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/brasil/governo-tarcisio-anuncia-fim-da-operacao-verao-apos-56-mortes"
+      },
+      {
+        "rotulo": "Presos",
+        "valor": 1025,
+        "unidade": "pessoas",
+        "fonte_url": "https://jovempan.com.br/brasil/operacao-verao-termina-em-sao-paulo-com-1-025-presos-47-menores-apreendidos-e-56-suspeitos-mortos/"
+      },
+      {
+        "rotulo": "Mortes causadas por PMs na Baixada Santista no 1º trimestre de 2024",
+        "valor": 79,
+        "unidade": "mortes",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/brasil/governo-tarcisio-anuncia-fim-da-operacao-verao-apos-56-mortes"
+      },
+      {
+        "rotulo": "Aumento sobre o 1º trimestre de 2023",
+        "valor": 427,
+        "unidade": "%",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/brasil/governo-tarcisio-anuncia-fim-da-operacao-verao-apos-56-mortes"
+      }
+    ],
+    "contraponto": "A SSP afirmou que a operação buscou asfixiar o crime organizado, que os roubos caíram 25,8% na região e que todas as mortes são investigadas pelas polícias, corregedorias, MP e Judiciário.",
+    "contraponto_url": "https://sbtnews.sbt.com.br/noticia/brasil/governo-tarcisio-anuncia-fim-da-operacao-verao-apos-56-mortes",
+    "status": "concluido",
+    "fontes": [
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/governo-tarcisio-anuncia-fim-da-operacao-verao-apos-56-mortes",
+        "veiculo": "SBT News",
+        "titulo": "Governo Tarcísio anuncia fim da Operação Verão após 56 mortes",
+        "publicado": "2024-04-01"
+      },
+      {
+        "url": "https://jovempan.com.br/brasil/operacao-verao-termina-em-sao-paulo-com-1-025-presos-47-menores-apreendidos-e-56-suspeitos-mortos/",
+        "veiculo": "Jovem Pan",
+        "titulo": "Operação Verão termina em São Paulo com 1.025 presos, 47 menores apreendidos e 56 suspeitos mortos",
+        "publicado": "2024-04-01"
+      },
+      {
+        "url": "https://www.correiobraziliense.com.br/brasil/2024/04/6830876-secretario-de-seguranca-diz-que-nem-sabia-de-56-mortos-em-operacao.html",
+        "veiculo": "Correio Braziliense",
+        "titulo": "Secretário de Segurança diz que 'nem sabia' de 56 mortos em operação",
+        "publicado": "2024-04-03"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/mpsp-arquiva-investigacao-operacoes-baixada",
+        "veiculo": "Metrópoles",
+        "titulo": "MPSP encerra investigação sobre ações da PM na Baixada que mataram 84",
+        "publicado": "2025-07-03"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "lei-desestatizacao-sabesp-2023",
+    "data": "2023-12-08",
+    "data_precisao": "dia",
+    "titulo": "Sanção da lei que autoriza a desestatização da Sabesp",
+    "categoria": "agua",
+    "tipo": "sancao",
+    "resumo": "O governador Tarcísio de Freitas sancionou em 8 de dezembro de 2023 a Lei 17.853, que autoriza o Executivo a privatizar a Sabesp. O projeto (PL 1.501/2023), enviado pelo governo, foi aprovado pela Alesp em 6 de dezembro por 62 votos a 1, em sessão extraordinária na qual as galerias foram esvaziadas após confronto entre manifestantes e a PM. O PT questiona a desestatização no STF; em março de 2026, após voto do relator Cristiano Zanin pela rejeição da ação, um pedido de destaque do ministro Luiz Fux levou o julgamento ao plenário físico, ainda sem data.",
+    "impacto": "A lei permitiu reduzir a participação do Estado na companhia, então de 50,3%, e transferir o controle a investidores privados. Deputados de oposição argumentaram que o subsídio tarifário com recursos da venda não seria sustentável e que a privatização de um monopólio de serviço essencial poderia prejudicar a população.",
+    "numeros": [
+      {
+        "rotulo": "Participação do Estado na Sabesp antes da lei",
+        "valor": 50.3,
+        "unidade": "%",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?id=466823"
+      },
+      {
+        "rotulo": "Votos favoráveis na Alesp",
+        "valor": 62,
+        "unidade": "votos",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?id=466823"
+      },
+      {
+        "rotulo": "Votos contrários na Alesp",
+        "valor": 1,
+        "unidade": "votos",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?id=466823"
+      }
+    ],
+    "contraponto": "O governo afirmou que o modelo antecipa a universalização do saneamento de 2033 para 2029 e busca reduzir a tarifa, com prioridade para a população vulnerável.",
+    "contraponto_url": "https://semil.sp.gov.br/2023/12/governador-sanciona-lei-que-viabiliza-desestatizacao-da-sabesp/",
+    "status": "contestado na Justica",
+    "fontes": [
+      {
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2023/lei-17853-08.12.2023.html",
+        "veiculo": "Alesp (legislação)",
+        "titulo": "Lei nº 17.853, de 8 de dezembro de 2023",
+        "publicado": "2023-12-08"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?id=466823",
+        "veiculo": "Alesp",
+        "titulo": "Assembleia Legislativa de São Paulo autoriza processo de desestatização da Sabesp",
+        "publicado": "2023-12-06"
+      },
+      {
+        "url": "https://semil.sp.gov.br/2023/12/governador-sanciona-lei-que-viabiliza-desestatizacao-da-sabesp/",
+        "veiculo": "Governo de SP (Semil)",
+        "titulo": "Governador sanciona lei que viabiliza desestatização da Sabesp",
+        "publicado": "2023-12-08"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2023-12/sob-protestos-deputados-paulistas-autorizam-venda-da-sabesp",
+        "veiculo": "Agência Brasil",
+        "titulo": "Sob protestos, deputados paulistas autorizam venda da Sabesp",
+        "publicado": "2023-12-07"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-03/pedido-de-destaque-de-fux-adia-julgamento-sobre-privatizacao-da-sabesp",
+        "veiculo": "Agência Brasil",
+        "titulo": "Pedido de destaque de Fux adia julgamento sobre privatização da Sabesp",
+        "publicado": "2026-03-20"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "declaracao-onu-nao-estou-nem-ai-2024",
+    "data": "2024-03-08",
+    "data_precisao": "dia",
+    "titulo": "Declaração de Tarcísio sobre denúncias à ONU contra a Operação Verão",
+    "categoria": "seguranca",
+    "tipo": "declaracao",
+    "resumo": "Em entrevista coletiva em 8 de março de 2024, o governador Tarcísio de Freitas disse que os críticos da Operação Verão poderiam recorrer à ONU ou à Liga da Justiça e que ele não estava 'nem aí'. A fala respondeu à denúncia da Conectas Direitos Humanos e da Comissão Arns ao Conselho de Direitos Humanos da ONU sobre a violência policial na Baixada Santista.",
+    "impacto": "Na data, a operação somava 39 mortos na Baixada Santista, segundo as reportagens. A Defensoria Pública havia pedido em 16 de fevereiro à ONU e à CIDH o fim da operação e o uso obrigatório de câmeras corporais.",
+    "numeros": [
+      {
+        "rotulo": "Mortos na Operação Verão até 1º de março de 2024",
+        "valor": 39,
+        "unidade": "mortes",
+        "fonte_url": "https://jovempan.com.br/brasil/pode-ir-na-onu-ou-na-liga-da-justica-nao-estou-nem-ai-diz-tarcisio-sobre-denuncias-de-abusos-da-policia/"
+      }
+    ],
+    "contraponto": "Tarcísio classificou a polícia como extremamente profissional, disse que eventuais excessos seriam punidos, e a SSP afirmou que todas as mortes são investigadas com acompanhamento do MP e do Judiciário.",
+    "contraponto_url": "https://sbtnews.sbt.com.br/noticia/policia/pode-ir-na-onu-no-raio-que-o-parta-diz-tarcisio-sobre-denuncias-de-execucoes-na-baixada-santista",
+    "status": "concluido",
+    "fontes": [
+      {
+        "url": "https://jovempan.com.br/brasil/pode-ir-na-onu-ou-na-liga-da-justica-nao-estou-nem-ai-diz-tarcisio-sobre-denuncias-de-abusos-da-policia/",
+        "veiculo": "Jovem Pan",
+        "titulo": "'Pode ir na ONU ou na Liga da Justiça, não estou nem aí', diz Tarcísio sobre denúncias de abusos da polícia",
+        "publicado": "2024-03-08"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/policia/pode-ir-na-onu-no-raio-que-o-parta-diz-tarcisio-sobre-denuncias-de-execucoes-na-baixada-santista",
+        "veiculo": "SBT News",
+        "titulo": "'Pode ir na ONU, no raio que o parta', diz Tarcísio sobre denúncias de execuções na Baixada Santista",
+        "publicado": "2024-03-08"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2024-03/tarcisio-e-denunciado-onu-por-operacoes-letais-em-sao-paulo",
+        "veiculo": "Agência Brasil",
+        "titulo": "Tarcísio é denunciado à ONU por operações letais em São Paulo",
+        "publicado": "2024-03-08"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "edital-cameras-corporais-acionamento-policial-2024",
+    "data": "2024-05-22",
+    "data_precisao": "dia",
+    "titulo": "Edital de novas câmeras corporais da PM com gravação acionada pelo policial",
+    "categoria": "seguranca",
+    "tipo": "contrato",
+    "resumo": "O governo de São Paulo publicou em 22 de maio de 2024 no Diário Oficial edital para contratar 12 mil câmeras corporais para a PM, prevendo que a gravação seja acionada pelo próprio policial ou pelo centro de operações, sem gravação ininterrupta. Em setembro de 2024 o governo anunciou contrato com a Motorola para as 12 mil câmeras.",
+    "impacto": "A Defensoria Pública acusou o governo no STF de descumprir compromissos, apontando a exclusão da gravação de rotina e a redução do armazenamento para 30 dias, ante 120 dias informados ao tribunal. Em dezembro de 2024 o presidente do STF determinou gravação ininterrupta e no mínimo 10.125 câmeras em operação; em 8 de maio de 2025 o STF homologou acordo entre governo e Defensoria que encerrou a gravação ininterrupta, com acionamento pelo policial, pelo Copom ou automático, e ampliação para 15 mil câmeras. Antes do edital, em outubro de 2023, o Decreto 67.998 remanejou R$ 15,2 milhões do programa de câmeras da PM para outras despesas da SSP, segundo a Ponte.",
+    "numeros": [
+      {
+        "rotulo": "Câmeras previstas no edital",
+        "valor": 12000,
+        "unidade": "câmeras",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/seguranca/audio/2024-05/sp-novas-cameras-corporais-serao-acionadas-criterio-dos-policiais"
+      },
+      {
+        "rotulo": "Prazo de armazenamento de imagens no edital",
+        "valor": 30,
+        "unidade": "dias",
+        "fonte_url": "https://www.folhape.com.br/politica/defensoria-tarcisio-descumpriu-compromissos-sobre-cameras/338501/"
+      },
+      {
+        "rotulo": "Mínimo de câmeras em operação determinado pelo STF",
+        "valor": 10125,
+        "unidade": "câmeras",
+        "fonte_url": "https://www.opovo.com.br/noticias/politica/2024/12/09/amp/barroso-determina-uso-obrigatorio-de-cameras-pela-pm-de-sao-paulo.html"
+      },
+      {
+        "rotulo": "Câmeras previstas no acordo homologado pelo STF em 2025",
+        "valor": 15000,
+        "unidade": "câmeras",
+        "fonte_url": "https://www.folhape.com.br/politica/stf-homologa-acordo-que-poe-fim-a-gravacao-ininterrupta-de-cameras/410003/"
+      },
+      {
+        "rotulo": "Valor remanejado do programa de câmeras pelo Decreto 67.998/2023",
+        "valor": 15.2,
+        "unidade": "R$ milhões",
+        "fonte_url": "https://ponte.org/tarcisio-corta-mais-r-15-milhoes-de-programa-de-cameras-da-pm-de-sp/"
+      }
+    ],
+    "contraponto": "A Secretaria da Segurança Pública afirmou que as câmeras de gravação contínua têm baixa resolução, pouca bateria e alto custo de armazenamento, e que os novos equipamentos têm funções extras, como identificar foragidos e placas de veículos roubados.",
+    "contraponto_url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/seguranca/audio/2024-05/sp-novas-cameras-corporais-serao-acionadas-criterio-dos-policiais",
+    "status": "em vigor",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/seguranca/audio/2024-05/sp-novas-cameras-corporais-serao-acionadas-criterio-dos-policiais",
+        "veiculo": "Agência Brasil (Radioagência Nacional)",
+        "titulo": "SP: novas câmeras corporais serão acionadas a critério dos policiais",
+        "publicado": "2024-05-23"
+      },
+      {
+        "url": "https://www.folhape.com.br/politica/defensoria-tarcisio-descumpriu-compromissos-sobre-cameras/338501/",
+        "veiculo": "Folha de Pernambuco (Estadão Conteúdo)",
+        "titulo": "Defensoria: Tarcísio 'descumpriu compromissos' sobre câmeras corporais em PM",
+        "publicado": "2024-05-27"
+      },
+      {
+        "url": "https://www.opovo.com.br/noticias/politica/2024/12/09/amp/barroso-determina-uso-obrigatorio-de-cameras-pela-pm-de-sao-paulo.html",
+        "veiculo": "O Povo (Agência Brasil)",
+        "titulo": "Barroso determina uso obrigatório de câmeras pela PM de São Paulo",
+        "publicado": "2024-12-09"
+      },
+      {
+        "url": "https://www.folhape.com.br/politica/stf-homologa-acordo-que-poe-fim-a-gravacao-ininterrupta-de-cameras/410003/",
+        "veiculo": "Folha de Pernambuco (Estadão Conteúdo)",
+        "titulo": "STF homologa acordo que põe fim à gravação ininterrupta de câmeras corporais na PM de São Paulo",
+        "publicado": "2025-05-08"
+      },
+      {
+        "url": "https://ponte.org/tarcisio-corta-mais-r-15-milhoes-de-programa-de-cameras-da-pm-de-sp/",
+        "veiculo": "Ponte Jornalismo",
+        "titulo": "Tarcísio corta mais R$ 15 milhões de programa de câmeras da PM de SP",
+        "publicado": "2023-10-04"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "lei-escolas-civico-militares-2024",
+    "data": "2024-05-28",
+    "data_precisao": "dia",
+    "titulo": "Lei que cria o Programa Escola Cívico-Militar na rede estadual",
+    "categoria": "educacao",
+    "tipo": "sancao",
+    "resumo": "A Lei Complementar 1.398, de 28 de maio de 2024, criou o Programa Escola Cívico-Militar, aprovado pela Alesp em 21 de maio por 54 votos a 21, com policiais militares da reserva atuando como monitores. O TJ-SP suspendeu a lei em agosto de 2024, mas o ministro Gilmar Mendes cassou a suspensão em novembro de 2024 e o plenário do STF manteve a liberação provisória em setembro de 2025.",
+    "impacto": "O programa chegou a cerca de 100 escolas estaduais em 89 municípios. PSOL e Apeoesp contestam a lei; em dezembro de 2026 o ministro Cristiano Zanin votou no STF pela inconstitucionalidade total, por invasão de competência federal e risco ao pluralismo, enquanto o relator votou pela validade com ressalvas. Em julho de 2025 o TJ-SP suspendeu, a pedido da Apeoesp, a contratação de 208 policiais militares como monitores sem concurso; a liminar foi revogada em agosto de 2025 e o processo seletivo retomado para 100 escolas.",
+    "numeros": [
+      {
+        "rotulo": "Votos favoráveis na Alesp",
+        "valor": 54,
+        "unidade": "votos",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/justica-suspende-programa-escola-civico-militar-em-sao-paulo/"
+      },
+      {
+        "rotulo": "Votos contrários na Alesp",
+        "valor": 21,
+        "unidade": "votos",
+        "fonte_url": "https://www.cnnbrasil.com.br/nacional/justica-suspende-programa-escola-civico-militar-em-sao-paulo/"
+      },
+      {
+        "rotulo": "Escolas estaduais no programa",
+        "valor": 100,
+        "unidade": "escolas",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?id=515328"
+      },
+      {
+        "rotulo": "PMs a serem contratados como monitores (julho de 2025)",
+        "valor": 208,
+        "unidade": "policiais",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-07/sp-governo-vai-recorrer-para-contratar-pms-como-monitores-de-escolas"
+      }
+    ],
+    "contraponto": "Defensores do programa na Alesp afirmam que o modelo melhora a aprendizagem e reduz violência e evasão, com gestão pedagógica mantida por diretores e professores civis.",
+    "contraponto_url": "https://www.al.sp.gov.br/noticia/?id=515328",
+    "status": "contestado na Justica",
+    "fontes": [
+      {
+        "url": "https://www.cnnbrasil.com.br/nacional/justica-suspende-programa-escola-civico-militar-em-sao-paulo/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Justiça suspende Programa Escola Cívico-Militar em São Paulo",
+        "publicado": "2024-08-07"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/stf-forma-maioria-para-liberar-escolas-civico-militares-em-sao-paulo-de-forma-provisoria",
+        "veiculo": "SBT News",
+        "titulo": "STF forma maioria para liberar escolas cívico-militares em São Paulo de forma provisória",
+        "publicado": "2025-09-12"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?id=515328",
+        "veiculo": "Alesp",
+        "titulo": "Idealizador de escolas cívico-militares critica voto de ministro do STF para derrubar programa em SP",
+        "publicado": "2026-12-07"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-07/sp-governo-vai-recorrer-para-contratar-pms-como-monitores-de-escolas",
+        "veiculo": "Agência Brasil",
+        "titulo": "SP: governo vai recorrer para contratar PMs como monitores de escolas",
+        "publicado": "2025-07-21"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-08/justica-libera-contratacao-de-pms-para-escolas-civico-militares-em-sp",
+        "veiculo": "Agência Brasil",
+        "titulo": "Justiça libera contratação de PMs para escolas cívico-militares em SP",
+        "publicado": "2025-08-14"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "oferta-acoes-privatizacao-sabesp-2024",
+    "data": "2024-07-01",
+    "data_precisao": "mes",
+    "titulo": "Venda de ações que concluiu a privatização da Sabesp a R$ 67 por ação",
+    "categoria": "agua",
+    "tipo": "privatizacao",
+    "resumo": "O governo de São Paulo precificou em julho de 2024 a oferta de ações que reduziu sua participação na Sabesp de 50,3% para cerca de 18%. A Equatorial, única proponente a investidor de referência, comprou cerca de 15% a R$ 67 por ação, mesmo preço da fatia vendida ao mercado.",
+    "impacto": "O preço de R$ 67 representou desconto de 18,3% sobre o fechamento da ação na quinta-feira anterior à divulgação, e os papéis passaram a ser negociados perto de R$ 87 dias depois. O PT questionou a privatização no STF e entidades sindicais acionaram o TCE-SP alegando venda abaixo do valor. Um ano após a privatização, o quadro de funcionários da Sabesp havia caído cerca de 10%, e o sindicato Sintaema afirmou que mais de 2.000 trabalhadores foram demitidos, segundo a Agência Brasil.",
+    "numeros": [
+      {
+        "rotulo": "Preço por ação",
+        "valor": 67,
+        "unidade": "R$",
+        "fonte_url": "https://www.infomoney.com.br/onde-investir/por-que-sp-vendeu-sabesp-por-r-67-e-acao-foi-a-r-87-entenda-privatizacao/"
+      },
+      {
+        "rotulo": "Total arrecadado na oferta",
+        "valor": 14.8,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://istoedinheiro.com.br/privatizacao-da-sabesp-governo-de-sp-levanta-r-148-bilhoes-com-oferta-de-acoes"
+      },
+      {
+        "rotulo": "Desconto sobre o fechamento da quinta-feira anterior",
+        "valor": 18.3,
+        "unidade": "%",
+        "fonte_url": "https://istoedinheiro.com.br/privatizacao-da-sabesp-governo-de-sp-levanta-r-148-bilhoes-com-oferta-de-acoes"
+      },
+      {
+        "rotulo": "Participação do Estado após a oferta",
+        "valor": 18,
+        "unidade": "%",
+        "fonte_url": "https://www.infomoney.com.br/onde-investir/por-que-sp-vendeu-sabesp-por-r-67-e-acao-foi-a-r-87-entenda-privatizacao/"
+      },
+      {
+        "rotulo": "Redução do quadro de funcionários um ano após a privatização",
+        "valor": 10,
+        "unidade": "%",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos"
+      }
+    ],
+    "contraponto": "Tarcísio afirmou que o preço ficou bem acima das cotações do início do processo e que o desconto se justifica pelos investimentos exigidos da Equatorial e pela trava de venda das ações até 2029.",
+    "contraponto_url": "https://mercadoeconsumo.com.br/24/07/2024/economia/tarcisio-diz-que-alto-investimento-justifica-preco-de-venda-da-sabesp/",
+    "status": "concluido",
+    "fontes": [
+      {
+        "url": "https://istoedinheiro.com.br/privatizacao-da-sabesp-governo-de-sp-levanta-r-148-bilhoes-com-oferta-de-acoes",
+        "veiculo": "IstoÉ Dinheiro",
+        "titulo": "Sabesp é privatizada: governo de SP levanta R$ 14,8 bi com oferta de ações; entenda o que muda",
+        "publicado": "2024-07-19"
+      },
+      {
+        "url": "https://www.infomoney.com.br/onde-investir/por-que-sp-vendeu-sabesp-por-r-67-e-acao-foi-a-r-87-entenda-privatizacao/",
+        "veiculo": "InfoMoney",
+        "titulo": "Por que SP vendeu Sabesp por R$ 67 e ação foi a R$ 87? Entenda privatização",
+        "publicado": "2024-07-24"
+      },
+      {
+        "url": "https://mercadoeconsumo.com.br/24/07/2024/economia/tarcisio-diz-que-alto-investimento-justifica-preco-de-venda-da-sabesp/",
+        "veiculo": "Mercado&Consumo (Estadão Conteúdo)",
+        "titulo": "Tarcísio diz que alto investimento justifica preço de venda da Sabesp",
+        "publicado": "2024-07-24"
+      },
+      {
+        "url": "https://jovempan.com.br/programas/jornal-da-manha/sindicato-aciona-tce-sp-contra-privatizacao-da-sabesp.html",
+        "veiculo": "Jovem Pan",
+        "titulo": "Sindicato aciona TCE-SP contra privatização da Sabesp",
+        "publicado": "2024-07-03"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+        "veiculo": "Agência Brasil",
+        "titulo": "Após privatização, Sabesp registra mais receita, demissão e vazamentos",
+        "publicado": "2025-07-26"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "pec-reducao-piso-educacao-30-25-2024",
+    "data": "2024-11-27",
+    "data_precisao": "dia",
+    "titulo": "Emenda constitucional que reduz o piso estadual da educação de 30% para 25%",
+    "categoria": "educacao",
+    "tipo": "emenda_constitucional",
+    "resumo": "A Alesp aprovou em 27 de novembro de 2024, em dois turnos (60 a 24 e 59 a 19), a PEC 9/2023, enviada pelo governador Tarcísio de Freitas. A Emenda Constitucional 55/2024 fixou o mínimo de 25% da receita de impostos para a educação no artigo 255 e criou o artigo 217-A, que destina ao menos 5% a educação, saúde ou ambas.",
+    "impacto": "Pelo cálculo da oposição, até R$ 11,3 bilhões por ano poderiam deixar de ir para a educação. Professores, estudantes e a Apeoesp protestaram contra a mudança.",
+    "numeros": [
+      {
+        "rotulo": "Piso anterior da educação na Constituição paulista",
+        "valor": 30,
+        "unidade": "%",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?id=487424"
+      },
+      {
+        "rotulo": "Novo piso da educação",
+        "valor": 25,
+        "unidade": "%",
+        "fonte_url": "https://www.al.sp.gov.br/repositorio/legislacao/emenda.constitucional/2024/emenda.constitucional-55-27.11.2024.html"
+      },
+      {
+        "rotulo": "Valor que poderia sair da educação, segundo a oposição",
+        "valor": 11.3,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://www.brasildefato.com.br/2024/11/27/assembleia-legislativa-aprova-proposta-de-tarcisio-que-corta-ate-r-11-bi-da-educacao-publica-em-sao-paulo"
+      }
+    ],
+    "contraponto": "O governo afirmou que a mudança alinha o Estado ao mínimo federal e responde ao aumento dos gastos com saúde causado pelo envelhecimento da população, sem representar corte.",
+    "contraponto_url": "https://www.cnnbrasil.com.br/politica/assembleia-sp-pec-gastos-educacao-saude/",
+    "status": "em vigor",
+    "fontes": [
+      {
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/emenda.constitucional/2024/emenda.constitucional-55-27.11.2024.html",
+        "veiculo": "Alesp (legislação)",
+        "titulo": "Emenda Constitucional nº 55, de 27 de novembro de 2024",
+        "publicado": "2024-11-27"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?id=487424",
+        "veiculo": "Alesp",
+        "titulo": "Alesp aprova PEC que flexibiliza aplicação de parte do Orçamento estadual",
+        "publicado": "2024-11-27"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/politica/assembleia-sp-pec-gastos-educacao-saude/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Deputados de SP aprovam em 1º turno PEC que transfere verba da educação para saúde",
+        "publicado": "2024-11-13"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2024/11/27/assembleia-legislativa-aprova-proposta-de-tarcisio-que-corta-ate-r-11-bi-da-educacao-publica-em-sao-paulo",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Assembleia Legislativa aprova proposta de Tarcísio que corta até R$ 11 bi da educação pública em São Paulo",
+        "publicado": "2024-11-27"
+      },
+      {
+        "url": "https://istoe.com.br/entenda-a-flexibilizacao-do-orcamento-da-educacao-aprovada-em-sao-paulo",
+        "veiculo": "IstoÉ",
+        "titulo": "Entenda a flexibilização do orçamento da Educação aprovada em São Paulo",
+        "publicado": "2024-12-03"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "leilao-linhas-11-12-13-cptm-2025",
+    "data": "2025-03-28",
+    "data_precisao": "dia",
+    "titulo": "Leilão de concessão das linhas 11-Coral, 12-Safira e 13-Jade da CPTM",
+    "categoria": "trilhos",
+    "tipo": "concessao",
+    "resumo": "O governo de São Paulo leiloou em 28 de março de 2025, na B3, a concessão por 25 anos das linhas 11-Coral, 12-Safira e 13-Jade da CPTM (Lote Alto Tietê). A Comporte Participações venceu com desconto de 2,57% sobre as contraprestações pagas pelo Estado, contra 1,45% oferecido pela CCR.",
+    "impacto": "O contrato prevê R$ 14,3 bilhões em investimentos, dos quais cerca de R$ 10 bilhões em recursos públicos, e contraprestações que podem chegar a cerca de R$ 1,5 bilhão por ano. Ferroviários e familiares protestaram contra a privatização citando falhas recorrentes nas linhas 8 e 9, já concedidas; a PM reprimiu o ato na Secretaria de Transportes Metropolitanos com feridos e três detidos.",
+    "numeros": [
+      {
+        "rotulo": "Desconto vencedor sobre as contraprestações",
+        "valor": 2.57,
+        "unidade": "%",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/governo-de-sao-paulo-privatiza-tres-linhas-de-trens-da-cptm/"
+      },
+      {
+        "rotulo": "Investimentos previstos em 25 anos",
+        "valor": 14.3,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/governo-de-sao-paulo-privatiza-tres-linhas-de-trens-da-cptm/"
+      },
+      {
+        "rotulo": "Recursos públicos para as obras",
+        "valor": 10,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/governo-de-sao-paulo-privatiza-tres-linhas-de-trens-da-cptm/"
+      },
+      {
+        "rotulo": "Extensão das três linhas",
+        "valor": 124,
+        "unidade": "km",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/brasil/concessionaria-comporte-vence-leilao-e-assume-3-linhas-da-cptm-em-sp"
+      }
+    ],
+    "contraponto": "Tarcísio afirmou que o governo aplica lições de concessões anteriores, com transição de 24 meses com participação da CPTM, e que a concessão vai reduzir intervalos e estender as linhas.",
+    "contraponto_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/governo-de-sao-paulo-privatiza-tres-linhas-de-trens-da-cptm/",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/governo-de-sao-paulo-privatiza-tres-linhas-de-trens-da-cptm/",
+        "veiculo": "Agência Brasil",
+        "titulo": "Governo de São Paulo privatiza três linhas de trens da CPTM",
+        "publicado": "2025-03-28"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/concessionaria-comporte-vence-leilao-e-assume-3-linhas-da-cptm-em-sp",
+        "veiculo": "SBT News",
+        "titulo": "Concessionária Comporte vence leilão e assume três linhas da CPTM em SP",
+        "publicado": "2025-03-28"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "remocao-favela-do-moinho-2025",
+    "data": "2025-04-22",
+    "data_precisao": "dia",
+    "titulo": "Remoção de moradores da Favela do Moinho pela CDHU",
+    "categoria": "moradia",
+    "tipo": "politica_publica",
+    "resumo": "O governo de São Paulo iniciou em 22 de abril de 2025, por meio da CDHU e com presença policial, a remoção de famílias da Favela do Moinho, no centro da capital, em terreno da União onde planeja um parque. Em 12 de maio de 2025 a CDHU começou a demolir casas; em outubro de 2025 a Justiça Federal (TRF3), a pedido das Defensorias estadual e da União, proibiu temporariamente novas demolições.",
+    "impacto": "Viviam no local cerca de 821 famílias, segundo o Estadão; moradores relataram pressão policial para aderir à proposta e acusaram a CDHU de descumprir acordo ao demolir casas, o que levou a protestos com bloqueio de linhas da CPTM. Até outubro de 2025, 632 famílias haviam deixado a comunidade e 122 casas tinham sido demolidas.",
+    "numeros": [
+      {
+        "rotulo": "Famílias moradoras no início da remoção",
+        "valor": 821,
+        "unidade": "famílias",
+        "fonte_url": "https://istoe.com.br/governo-de-sp-inicia-remocao-da-favela-do-moinho-saimos-por-medo-de-ficar-sem-nada"
+      },
+      {
+        "rotulo": "Auxílio-aluguel mensal oferecido",
+        "valor": 800,
+        "unidade": "R$",
+        "fonte_url": "https://istoe.com.br/governo-de-sp-inicia-remocao-da-favela-do-moinho-saimos-por-medo-de-ficar-sem-nada"
+      },
+      {
+        "rotulo": "Famílias que deixaram a comunidade até outubro de 2025",
+        "valor": 632,
+        "unidade": "famílias",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2025-10/governo-de-sp-esta-impedido-de-demolir-imoveis-na-favela-do-moinho"
+      },
+      {
+        "rotulo": "Casas demolidas até outubro de 2025",
+        "valor": 122,
+        "unidade": "casas",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2025-10/governo-de-sp-esta-impedido-de-demolir-imoveis-na-favela-do-moinho"
+      }
+    ],
+    "contraponto": "A CDHU afirmou que todas as casas foram cadastradas, que a adesão é voluntária e que a presença policial serve para garantir o direito das famílias que optaram por sair; disse ainda que as demolições seguem critérios técnicos.",
+    "contraponto_url": "https://istoe.com.br/governo-de-sp-inicia-remocao-da-favela-do-moinho-saimos-por-medo-de-ficar-sem-nada",
+    "status": "contestado na Justica",
+    "fontes": [
+      {
+        "url": "https://istoe.com.br/governo-de-sp-inicia-remocao-da-favela-do-moinho-saimos-por-medo-de-ficar-sem-nada",
+        "veiculo": "IstoÉ (Estadão Conteúdo)",
+        "titulo": "Governo de SP inicia remoção da Favela do Moinho: 'Saímos por medo de ficar sem nada'",
+        "publicado": "2025-04-22"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2025/05/12/governo-tarcisio-descumpre-acordo-derrub-casas-na-favela-do-moinho-em-sp-e-moradores-travam-linha-do-trem/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Governo Tarcísio descumpre acordo, derruba casas na favela do Moinho, em SP, e moradores travam linha do trem",
+        "publicado": "2025-05-12"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2025-10/governo-de-sp-esta-impedido-de-demolir-imoveis-na-favela-do-moinho",
+        "veiculo": "Agência Brasil",
+        "titulo": "Justiça impede governo de SP de demolir imóveis na Favela do Moinho",
+        "publicado": "2025-10-23"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "reducao-noturna-pressao-agua-grande-sp-2025",
+    "data": "2025-08-25",
+    "data_precisao": "dia",
+    "titulo": "Redução noturna da pressão da água na Grande São Paulo",
+    "categoria": "agua",
+    "tipo": "politica_publica",
+    "resumo": "Por deliberação da Arsesp anunciada pelo governo estadual em 25 de agosto de 2025, a Sabesp passou a reduzir a pressão da água por oito horas durante a madrugada na Região Metropolitana a partir de 27 de agosto, sem data para terminar. Em setembro de 2025 a Arsesp ampliou a medida para dez horas, das 19h às 5h, e determinou também gerenciamento de pressão diurno.",
+    "impacto": "Moradores de áreas altas sem caixa d'água podem ficar sem abastecimento à noite, segundo especialistas ouvidos pelo Metrópoles, que lembraram falta de água em bairros como Jardim Ângela e Brasilândia na crise de 2014-2015. Os mananciais estavam em 39,2% quando a medida foi anunciada e caíram para 32,8% em setembro de 2025.",
+    "numeros": [
+      {
+        "rotulo": "Volume útil dos mananciais no anúncio da medida",
+        "valor": 39.2,
+        "unidade": "%",
+        "fonte_url": "https://www.metropoles.com/sao-paulo/secura-governo-de-sp-autoriza-reduzir-pressao-da-agua-nas-madrugadas"
+      },
+      {
+        "rotulo": "Volume útil do Sistema Integrado Metropolitano em setembro de 2025",
+        "valor": 32.8,
+        "unidade": "%",
+        "fonte_url": "https://semil.sp.gov.br/2025/09/governo-de-sao-paulo-adota-novas-medidas-para-preservar-niveis-dos-reservatorios/"
+      },
+      {
+        "rotulo": "Duração diária da redução após ampliação",
+        "valor": 10,
+        "unidade": "horas",
+        "fonte_url": "https://semil.sp.gov.br/2025/09/governo-de-sao-paulo-adota-novas-medidas-para-preservar-niveis-dos-reservatorios/"
+      }
+    ],
+    "contraponto": "A Arsesp atribuiu a medida a uma sequência de anos com chuvas abaixo da média, e o governo afirmou que imóveis com caixa d'água não deveriam sentir efeitos.",
+    "contraponto_url": "https://www.metropoles.com/sao-paulo/crise-hidrica-entenda-cenario-que-fez-sabesp-reduzir-pressao-da-agua",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://www.metropoles.com/sao-paulo/secura-governo-de-sp-autoriza-reduzir-pressao-da-agua-nas-madrugadas",
+        "veiculo": "Metrópoles",
+        "titulo": "Secura: governo de SP autoriza reduzir pressão da água nas madrugadas",
+        "publicado": "2025-08-25"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/crise-hidrica-entenda-cenario-que-fez-sabesp-reduzir-pressao-da-agua",
+        "veiculo": "Metrópoles",
+        "titulo": "Crise hídrica? Entenda cenário que fez Sabesp reduzir pressão da água",
+        "publicado": "2025-08-27"
+      },
+      {
+        "url": "https://semil.sp.gov.br/2025/09/governo-de-sao-paulo-adota-novas-medidas-para-preservar-niveis-dos-reservatorios/",
+        "veiculo": "Governo de SP (Semil)",
+        "titulo": "Governo de São Paulo adota novas medidas para preservar níveis dos reservatórios",
+        "publicado": "2025-09-19"
+      },
+      {
+        "url": "https://www.dgabc.com.br/Noticia/4255522/reservatorios-tem-pior-nivel-desde-o-inicio-do-racionamento-noturno",
+        "veiculo": "Diário do Grande ABC",
+        "titulo": "Reservatórios têm pior nível desde o início do racionamento noturno",
+        "publicado": "2025-09-05"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "fechamento-turmas-noturnas-eja-rede-estadual",
+    "data": "2025-10-01",
+    "data_precisao": "mes",
+    "titulo": "Fechamento de turmas do período noturno e da EJA na rede estadual",
+    "categoria": "educacao",
+    "tipo": "politica_publica",
+    "resumo": "Professores, alunos e a deputada Professora Bebel (PT) denunciaram em outubro de 2025 o fechamento de turmas do ensino noturno em escolas estaduais da capital, como a EE Barro Branco 2 e a EE João Solimeo, onde o noturno seria substituído pelo ensino integral. A promotora Fernanda Peixoto Cassiano, do MP-SP, cobrou da Seduc um levantamento real da demanda.",
+    "impacto": "Segundo a promotora do MP-SP, cerca de 150 turmas de ensino noturno e EJA foram fechadas desde 2023, e a Seduc reconheceu ao MP-SP uma demanda reprimida de 3.847 alunos. Críticos afirmam que a medida afeta estudantes que trabalham durante o dia; o tema voltou a ser citado por deputados da oposição na Alesp em dezembro de 2026.",
+    "numeros": [
+      {
+        "rotulo": "Turmas de ensino noturno e EJA fechadas desde 2023, segundo a promotora do MP-SP",
+        "valor": 150,
+        "unidade": "turmas",
+        "fonte_url": "https://www.brasildefato.com.br/2025/10/28/professores-e-alunos-denunciam-fechamento-de-turmas-noturnas-na-rede-estadual-de-ensino-de-sp/"
+      },
+      {
+        "rotulo": "Demanda reprimida reconhecida pela Seduc ao MP-SP",
+        "valor": 3847,
+        "unidade": "alunos",
+        "fonte_url": "https://www.brasildefato.com.br/2025/10/28/professores-e-alunos-denunciam-fechamento-de-turmas-noturnas-na-rede-estadual-de-ensino-de-sp/"
+      }
+    ],
+    "contraponto": "A Seduc afirmou que o remanejamento de alunos entre turmas é rotina prevista na Resolução SE 02/2016, que novas turmas podem ser abertas quando houver demanda e que nenhum aluno fica sem vaga.",
+    "contraponto_url": "https://www.brasildefato.com.br/2025/10/28/professores-e-alunos-denunciam-fechamento-de-turmas-noturnas-na-rede-estadual-de-ensino-de-sp/",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://www.brasildefato.com.br/2025/10/28/professores-e-alunos-denunciam-fechamento-de-turmas-noturnas-na-rede-estadual-de-ensino-de-sp/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Professores e alunos denunciam fechamento de turmas noturnas na rede estadual de ensino de SP",
+        "publicado": "2025-10-28"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-04/professores-da-rede-de-sp-fazem-paralisacao-nesta-quinta-e-sexta-feira",
+        "veiculo": "Agência Brasil",
+        "titulo": "Professores da rede de SP fazem paralisação nesta quinta e sexta-feira",
+        "publicado": "2026-04-08"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025",
+        "veiculo": "Alesp",
+        "titulo": "Comissão de Finanças da Alesp dá aval às contas estaduais de 2025",
+        "publicado": "2026-12-08"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "avaliacao-desempenho-professores-pl-1316-2025",
+    "data": "2025-12-01",
+    "data_precisao": "mes",
+    "titulo": "Avaliação de desempenho de professores e PL 1316/2025 da carreira docente",
+    "categoria": "educacao",
+    "tipo": "projeto_de_lei",
+    "resumo": "A Seduc instituiu uma avaliação de desempenho no Programa Ensino Integral cujo resultado final serve para decidir a permanência de profissionais nas escolas; em dezembro de 2025 a Justiça de São Paulo suspendeu a avaliação em liminar pedida pela Apeoesp, por entender que ela não pode ter caráter punitivo. O governador enviou à Alesp o PL 1316/2025, que liga progressão na carreira e bônus a avaliações de desempenho e prevê o desligamento de professores que não atinjam a produtividade exigida.",
+    "impacto": "Professores da rede estadual fizeram paralisações em abril de 2026 contra o PL 1316/2025, que o sindicato diz punir docentes e permitir remoções obrigatórias. Cerca de 8.000 pessoas protestaram em frente à Seduc em dezembro de 2025, segundo a Apeoesp.",
+    "numeros": [
+      {
+        "rotulo": "Participantes de protesto em frente à Seduc, segundo a Apeoesp",
+        "valor": 8000,
+        "unidade": "pessoas",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-12/liminar-suspende-avaliacao-de-desempenho-dos-professores-em-sao-paulo"
+      }
+    ],
+    "contraponto": "A Seduc afirmou que a avaliação é um processo padrão baseado em questionários, com critérios próprios para cada função.",
+    "contraponto_url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-12/liminar-suspende-avaliacao-de-desempenho-dos-professores-em-sao-paulo",
+    "status": "contestado na Justica",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-12/liminar-suspende-avaliacao-de-desempenho-dos-professores-em-sao-paulo",
+        "veiculo": "Agência Brasil",
+        "titulo": "Liminar suspende avaliação de desempenho dos professores em São Paulo",
+        "publicado": "2025-12-18"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-04/professores-da-rede-de-sp-fazem-paralisacao-nesta-quinta-e-sexta-feira",
+        "veiculo": "Agência Brasil",
+        "titulo": "Professores da rede de SP fazem paralisação nesta quinta e sexta-feira",
+        "publicado": "2026-04-08"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/04/27/contra-politicas-de-tarcisio-e-nunes-professores-estaduais-e-municipais-de-sao-paulo-fazem-greve-na-terca-feira-28/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Contra políticas de Tarcísio e Nunes, professores estaduais e municipais de São Paulo fazem greve na terça-feira (28)",
+        "publicado": "2026-04-27"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "reajuste-tarifa-metro-cptm-2026",
+    "data": "2025-12-29",
+    "data_precisao": "dia",
+    "titulo": "Reajuste da tarifa de metrô e trens de R$ 5,20 para R$ 5,40",
+    "categoria": "trilhos",
+    "tipo": "reajuste_tarifa",
+    "resumo": "O governo Tarcísio de Freitas anunciou no fim de dezembro de 2025 o reajuste da tarifa básica do sistema metroferroviário da Região Metropolitana, que inclui Metrô, CPTM e linhas da ViaMobilidade, de R$ 5,20 para R$ 5,40. A nova tarifa entrou em vigor em 6 de janeiro de 2026.",
+    "impacto": "Alta de 3,85% na passagem para os usuários de metrô e trens; o Estado informou que aportaria cerca de R$ 5,1 bilhões no sistema para sustentar a tarifa.",
+    "numeros": [
+      {
+        "rotulo": "Tarifa anterior",
+        "valor": 5.2,
+        "unidade": "R$",
+        "fonte_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro"
+      },
+      {
+        "rotulo": "Nova tarifa",
+        "valor": 5.4,
+        "unidade": "R$",
+        "fonte_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro"
+      },
+      {
+        "rotulo": "Percentual de reajuste",
+        "valor": 3.85,
+        "unidade": "%",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/brasil/passageiros-enfrenta-tarifas-mais-caras-a-partir-desta-terca-6-em-sao-paulo"
+      },
+      {
+        "rotulo": "Aporte estadual previsto no sistema",
+        "valor": 5.1,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro"
+      }
+    ],
+    "contraponto": "O governo afirmou que o reajuste decorre do aumento das despesas operacionais e é necessário para garantir eficiência, segurança e qualidade do serviço, ficando abaixo da inflação do período.",
+    "contraponto_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro",
+    "status": "em vigor",
+    "fontes": [
+      {
+        "url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro",
+        "veiculo": "Diário do Grande ABC",
+        "titulo": "Governo do Estado reajusta passagens de trens e Metrô",
+        "publicado": "2025-12-29"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/passageiros-enfrenta-tarifas-mais-caras-a-partir-desta-terca-6-em-sao-paulo",
+        "veiculo": "SBT News",
+        "titulo": "Passageiros enfrentam tarifas mais caras a partir desta terça (6) em São Paulo",
+        "publicado": "2026-01-06"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "ppp-novo-centro-administrativo-campos-eliseos-2026",
+    "data": "2026-02-26",
+    "data_precisao": "dia",
+    "titulo": "Leilão da PPP do novo Centro Administrativo nos Campos Elíseos",
+    "categoria": "moradia",
+    "tipo": "concessao",
+    "resumo": "O governo de São Paulo leiloou em 26 de fevereiro de 2026, na B3, a parceria público-privada de 30 anos para construir e operar o novo centro administrativo estadual nos Campos Elíseos, no centro da capital. O consórcio MEZ-RZK Novo Centro venceu com desconto de 9,62% sobre a contraprestação mensal máxima de R$ 76,6 milhões.",
+    "impacto": "Movimentos de moradia protestaram contra desapropriações e remoção de famílias de baixa renda da área. Em agosto de 2026 a Justiça suspendeu uma tentativa de esvaziar imóveis da Alameda Barão de Piracicaba onde viviam cerca de 50 famílias, segundo o Brasil de Fato.",
+    "numeros": [
+      {
+        "rotulo": "Investimento estimado",
+        "valor": 6,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-02/consorcio-mez-rzk-vence-leilao-para-novo-centro-administrativo-de-sp"
+      },
+      {
+        "rotulo": "Contraprestação pública mensal máxima",
+        "valor": 76.6,
+        "unidade": "R$ milhões",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-02/consorcio-mez-rzk-vence-leilao-para-novo-centro-administrativo-de-sp"
+      },
+      {
+        "rotulo": "Famílias atingidas pela tentativa de despejo suspensa em agosto de 2026",
+        "valor": 50,
+        "unidade": "famílias",
+        "fonte_url": "https://www.brasildefato.com.br/2026/08/17/justica-suspende-despejo-de-familias-pelo-governo-tarcisio-para-construcao-de-nova-sede-da-administracao-estadual/"
+      }
+    ],
+    "contraponto": "O governo argumentou que o projeto reúne secretarias hoje espalhadas por mais de 40 endereços e revitaliza o centro; Tarcísio afirmou que ninguém será desassistido e que as desapropriações terão indenização prévia e justa.",
+    "contraponto_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-02/consorcio-mez-rzk-vence-leilao-para-novo-centro-administrativo-de-sp",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-02/consorcio-mez-rzk-vence-leilao-para-novo-centro-administrativo-de-sp",
+        "veiculo": "Agência Brasil",
+        "titulo": "Consórcio MEZ-RZK vence leilão para novo centro administrativo de SP",
+        "publicado": "2026-02-26"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/08/17/justica-suspende-despejo-de-familias-pelo-governo-tarcisio-para-construcao-de-nova-sede-da-administracao-estadual/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Justiça suspende despejo de famílias pelo governo Tarcísio para construção de nova sede da administração estadual",
+        "publicado": "2026-08-17"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "contas-2025-ressalvas-tce-renuncias-receita",
+    "data": "2026-06-17",
+    "data_precisao": "dia",
+    "titulo": "Contas de 2025 do governo aprovadas com ressalvas pelo TCE-SP",
+    "categoria": "transparencia",
+    "tipo": "outro",
+    "resumo": "O Tribunal de Contas do Estado aprovou por unanimidade, em 17 de junho de 2026, as contas de 2025 do governador Tarcísio de Freitas com ressalvas sobre demonstrações contábeis, gestão previdenciária, alto volume de renúncias de receita e falhas na fiscalização de rodovias concedidas e de hospitais geridos por organizações sociais. O relator, conselheiro Marco Bertaiolli, criticou a Secretaria da Fazenda por manter sob sigilo dados sobre as renúncias.",
+    "impacto": "As contas de 2023 e 2024 também tiveram ressalvas sobre renúncias de receita e previdência. Na Comissão de Finanças da Alesp, que aprovou o parecer por 7 votos a 2 em dezembro de 2026, deputados do PT apontaram crescimento da dívida e da renúncia fiscal e metas não cumpridas, como 60% na Segurança Pública e 52% na Educação.",
+    "numeros": [
+      {
+        "rotulo": "Votos favoráveis ao parecer na Comissão de Finanças da Alesp",
+        "valor": 7,
+        "unidade": "votos",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025"
+      },
+      {
+        "rotulo": "Metas não cumpridas na Segurança Pública, segundo o deputado Enio Tatto (PT)",
+        "valor": 60,
+        "unidade": "%",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025"
+      },
+      {
+        "rotulo": "Metas não cumpridas na Educação, segundo o deputado Enio Tatto (PT)",
+        "valor": 52,
+        "unidade": "%",
+        "fonte_url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025"
+      }
+    ],
+    "contraponto": "O relator na Comissão de Finanças, deputado Fábio Faria de Sá (Podemos), defendeu a aprovação das contas, seguindo o parecer do TCE-SP que recomendou aprová-las.",
+    "contraponto_url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-06/sp-tce-aprova-com-ressalvas-contas-do-governo-de-tarcisio-de-2025",
+        "veiculo": "Agência Brasil",
+        "titulo": "SP: TCE aprova com ressalvas as contas do governo de Tarcísio de 2025",
+        "publicado": "2026-06-17"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?08/12/2026/comissao-de-financas-da-alesp-da-aval-as-contas-estaduais-de-2025",
+        "veiculo": "Alesp",
+        "titulo": "Comissão de Finanças da Alesp dá aval às contas estaduais de 2025",
+        "publicado": "2026-12-08"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "transferencia-linhas-11-12-13-trivia-trens-2026",
+    "data": "2026-07-21",
+    "data_precisao": "dia",
+    "titulo": "Início da operação privada das linhas 11, 12 e 13 pela Trivia Trens",
+    "categoria": "trilhos",
+    "tipo": "concessao",
+    "resumo": "A Trivia Trens, do Grupo Comporte, assumiu em 21 de julho de 2026 a operação direta das linhas 11-Coral, 12-Safira e 13-Jade, após 60 dias de operação assistida com a CPTM. Em 23 de julho, depois de falhas e de um incêndio em trem da Linha 12, a Artesp determinou que a CPTM voltasse a operar as três linhas por ao menos 90 dias. A Trivia retomou a operação das linhas 11 e 12 em 26 de novembro de 2026, com plano aprovado pela Artesp.",
+    "impacto": "Passageiros tiveram de caminhar pelos trilhos após o curto-circuito e o incêndio de 23 de julho; o MP-SP abriu inquérito e citou alta de 275% nas ocorrências da Linha 11 durante a operação assistida. Ferroviários fizeram greve em 4 e 5 de agosto de 2026 pedindo revisão da privatização e garantia de emprego para 4 mil trabalhadores.",
+    "numeros": [
+      {
+        "rotulo": "Prazo de retorno da operação à CPTM determinado pela Artesp",
+        "valor": 90,
+        "unidade": "dias",
+        "fonte_url": "https://www.brasildefato.com.br/2026/07/23/apos-incendio-e-paralisacao-artesp-determina-que-cptm-retome-linhas-privatizadas-por-tarcisio/"
+      },
+      {
+        "rotulo": "Alta de ocorrências na Linha 11 durante a operação assistida, segundo o MP-SP",
+        "valor": 275,
+        "unidade": "%",
+        "fonte_url": "https://www.brasildefato.com.br/2026/07/29/mp-abre-inquerito-para-apurar-problemas-nas-linhas-ds-cptm-concedidas-a-trivia-trens/"
+      },
+      {
+        "rotulo": "Trabalhadores cuja garantia de emprego foi reivindicada na greve",
+        "valor": 4000,
+        "unidade": "pessoas",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-08/Trabalhadores-das-linhas-11-12-13-da-CPTM-entram-em-greve"
+      }
+    ],
+    "contraponto": "O governador Tarcísio de Freitas considera a concessão essencial para expandir e modernizar o atendimento na região metropolitana e a apresenta como modelo para futuras concessões.",
+    "contraponto_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-08/Trabalhadores-das-linhas-11-12-13-da-CPTM-entram-em-greve",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://www.brasildefato.com.br/2026/07/23/apos-incendio-e-paralisacao-artesp-determina-que-cptm-retome-linhas-privatizadas-por-tarcisio/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Após incêndio e paralisação, Artesp determina que CPTM retome linhas privatizadas por Tarcísio em SP",
+        "publicado": "2026-07-23"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/07/29/mp-abre-inquerito-para-apurar-problemas-nas-linhas-ds-cptm-concedidas-a-trivia-trens/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "MP abre inquérito para apurar problemas nas linhas da CPTM concedidas à Trivia Trens",
+        "publicado": "2026-07-29"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-08/Trabalhadores-das-linhas-11-12-13-da-CPTM-entram-em-greve",
+        "veiculo": "Agência Brasil",
+        "titulo": "Trabalhadores das linhas 11, 12 e 13 da CPTM entram em greve",
+        "publicado": "2026-08-03"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/08/05/ferroviarios-conseguem-vitoria-contra-o-governo-tarcisio-e-encerram-greve-nas-linhas-11-12-e-13/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Ferroviários conseguem vitória contra o governo Tarcísio e encerram greve nas Linhas 11, 12 e 13",
+        "publicado": "2026-08-05"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-11/trivia-trens-retoma-operacao-das-linhas-11-coral-e-12-safira",
+        "veiculo": "Agência Brasil",
+        "titulo": "Trivia Trens retoma operação das linhas 11-Coral e 12-Safira",
+        "publicado": "2026-11-26"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "pl-928-2026-extincao-fundos-institutos-pesquisa",
+    "data": "2026-11-16",
+    "data_precisao": "dia",
+    "titulo": "Projeto de lei que extingue 43 fundos estaduais, incluindo fundos de institutos de pesquisa",
+    "categoria": "orcamento",
+    "tipo": "projeto_de_lei",
+    "resumo": "O governador Tarcísio de Freitas enviou à Alesp em 16 de novembro de 2026, com pedido de urgência, o PL 928/2026, que extingue 43 fundos de despesa do Estado. Quinze deles estão ligados a institutos de pesquisa em saúde, meio ambiente e agricultura, como Butantan, Adolfo Lutz e Pasteur, e os superávits iriam para o pagamento de aposentadorias e pensões.",
+    "impacto": "A Academia Brasileira de Ciências e a SBPC, com outras 37 sociedades científicas, pediram a retirada do projeto, citando risco à autonomia financeira e à continuidade das pesquisas; segundo a APqC, os fundos ligados à pesquisa movimentaram R$ 205,2 milhões desde 2020. O saldo dos 43 fundos era de R$ 76,8 milhões em novembro de 2026.",
+    "numeros": [
+      {
+        "rotulo": "Fundos a extinguir",
+        "valor": 43,
+        "unidade": "fundos",
+        "fonte_url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-defende-extincao-de-fundos-em-meio-a-criticas-de-cientistas/"
+      },
+      {
+        "rotulo": "Fundos ligados a institutos de pesquisa",
+        "valor": 15,
+        "unidade": "fundos",
+        "fonte_url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-defende-extincao-de-fundos-em-meio-a-criticas-de-cientistas/"
+      },
+      {
+        "rotulo": "Saldo dos 43 fundos (posição de 19/11/2026)",
+        "valor": 76.8,
+        "unidade": "R$ milhões",
+        "fonte_url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-propoe-extinguir-fundos-do-butantan-e-de-outros-institutos/"
+      },
+      {
+        "rotulo": "Valor movimentado pelos fundos de pesquisa desde 2020, segundo a APqC",
+        "valor": 205.2,
+        "unidade": "R$ milhões",
+        "fonte_url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-defende-extincao-de-fundos-em-meio-a-criticas-de-cientistas/"
+      }
+    ],
+    "contraponto": "O secretário da Casa Civil, Nerylson Lima, afirmou que o projeto busca simplificar a gestão de fundos inativos ou de baixa movimentação, sem reduzir o investimento nos institutos, e o governo disse que a medida não corta recursos da pesquisa científica.",
+    "contraponto_url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-defende-extincao-de-fundos-em-meio-a-criticas-de-cientistas/",
+    "status": "em andamento",
+    "fontes": [
+      {
+        "url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-propoe-extinguir-fundos-do-butantan-e-de-outros-institutos/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Governo de SP propõe extinguir fundos do Butantan e de outros institutos",
+        "publicado": "2026-12-02"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/blogs/adriana-de-luca/politica/governo-de-sp-defende-extincao-de-fundos-em-meio-a-criticas-de-cientistas/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Governo de SP defende extinção de fundos em meio a críticas de cientistas",
+        "publicado": "2026-12-04"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/noticia/?09/12/2026/proposta-que-extingue-fundos-de-institutos-de-pesquisa-repercute-no-plenario-da-alesp",
+        "veiculo": "Alesp",
+        "titulo": "Proposta que extingue fundos de institutos de pesquisa repercute no Plenário da Alesp",
+        "publicado": "2026-12-09"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/12/09/fim-de-fundos-de-pesquisa-proposto-por-tarcisio-pode-paralisar-estudos-no-butantan-e-prevencao-de-riscos-climaticos-em-sp/",
+        "veiculo": "Brasil de Fato",
+        "titulo": "Fim de fundos de pesquisa proposto por Tarcísio pode paralisar estudos no Butantan e prevenção de riscos climáticos em SP",
+        "publicado": "2026-12-09"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "reajuste-tarifa-sabesp-2027",
+    "data": "2026-12-01",
+    "data_precisao": "dia",
+    "titulo": "Reajuste médio de 6,2% nas tarifas da Sabesp a partir de 2027",
+    "categoria": "agua",
+    "tipo": "reajuste_tarifa",
+    "resumo": "A Arsesp publicou no Diário Oficial de 1º de dezembro de 2026 a Deliberação 1.874/2026, que autoriza reajuste médio de 6,2% nas contas de água e esgoto da Sabesp a partir de 1º de janeiro de 2027. O índice soma a reposição da inflação (IPCA de 4,6284%) e um aumento real de 1,5%.",
+    "impacto": "A conta de uma família com consumo de até 10 m³ por mês passa de R$ 75,39 para R$ 80,05, e a tarifa social de R$ 21,37 para R$ 22,70. Para limitar o aumento, o governo usou R$ 4 bilhões do Fausp, fundo formado com recursos públicos da venda da companhia. Segundo a CNN Brasil, as reclamações da população sobre a Sabesp aumentaram nos dois anos após a privatização.",
+    "numeros": [
+      {
+        "rotulo": "Reajuste médio",
+        "valor": 6.2,
+        "unidade": "%",
+        "fonte_url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/339833-sabesp-tera-reajuste-medio-de-62-nas-contas-a-partir-de-janeiro-de-2027.html"
+      },
+      {
+        "rotulo": "Aumento real acima do IPCA",
+        "valor": 1.5,
+        "unidade": "%",
+        "fonte_url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/339833-sabesp-tera-reajuste-medio-de-62-nas-contas-a-partir-de-janeiro-de-2027.html"
+      },
+      {
+        "rotulo": "Conta mensal até 10 m³ após o reajuste",
+        "valor": 80.05,
+        "unidade": "R$",
+        "fonte_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/"
+      },
+      {
+        "rotulo": "Recursos do Fausp usados para conter o reajuste",
+        "valor": 4,
+        "unidade": "R$ bilhões",
+        "fonte_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/"
+      }
+    ],
+    "contraponto": "O governo afirmou que, sem a privatização e o uso do fundo, o aumento necessário para cobrir os investimentos seria de 20,84% e que a tarifa da Sabesp privada fica abaixo do que seria cobrado pela estatal.",
+    "contraponto_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/",
+    "status": "em vigor",
+    "fontes": [
+      {
+        "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/339833-sabesp-tera-reajuste-medio-de-62-nas-contas-a-partir-de-janeiro-de-2027.html",
+        "veiculo": "Correio da Manhã",
+        "titulo": "Sabesp terá reajuste médio de 6,2% nas contas a partir de janeiro de 2027",
+        "publicado": "2026-12-01"
+      },
+      {
+        "url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/",
+        "veiculo": "Investidor10",
+        "titulo": "Conta de água mais cara: Sabesp (SBSP3) vai aplicar reajuste médio de 6,2% em 2027",
+        "publicado": "2026-12-01"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/%20governo-de-sp-utiliza-4-bi-para-conter-reajuste-nas-tarifas-de-agua",
+        "veiculo": "Agência Brasil",
+        "titulo": "Governo de SP usa R$ 4 bi para conter reajuste nas tarifas de água",
+        "publicado": "2026-12-01"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/politica/tarcisio-rebate-criticas-a-sabesp-e-cita-resultados-extraordinarios/",
+        "veiculo": "CNN Brasil",
+        "titulo": "Tarcísio rebate críticas à Sabesp e cita resultados \"extraordinários\"",
+        "publicado": "2026-12-07"
+      }
+    ],
+    "confianca": "alta"
+  }
+]
