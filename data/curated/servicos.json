@@ -9,13 +9,56 @@
         "cor": "laranja",
         "foto": "saudeFila",
         "pre": "No SUS de Tarcísio, a fila por consulta médica cresceu",
-        "num": ["28,4%", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado, auditoria de dezembro de 2026"}],
+        "num": [
+          "28,4%",
+          {
+            "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+            "nome": "Tribunal de Contas do Estado, auditoria de dezembro de 2026"
+          }
+        ],
         "pos": "em um ano e meio",
         "legenda": [
-          "Eram ", ["1,28 milhão", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
-          " de pedidos em janeiro de 2025 e ", ["1,65 milhão", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
-          " em junho de 2026, na rede regulada pela Secretaria da Saúde de Tarcísio. Só na oftalmologia, ", ["166,3 mil", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
-          " pessoas esperavam, em média, no 1º semestre de 2026. A Secretaria da Saúde diz que, de 2023 a 2026, a espera média caiu ", ["74,2%", {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "nome": "SBT News, resposta da Secretaria da Saúde"}], " nas consultas e ", ["59,6%", {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "nome": "SBT News, resposta da Secretaria da Saúde"}], " nos exames."
+          "Eram ",
+          [
+            "1,28 milhão",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          " de pedidos em janeiro de 2025 e ",
+          [
+            "1,65 milhão",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          " em junho de 2026, na rede regulada pela Secretaria da Saúde de Tarcísio. Só na oftalmologia, ",
+          [
+            "166,3 mil",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          " pessoas esperavam, em média, no 1º semestre de 2026. A Secretaria da Saúde diz que, de 2023 a 2026, a espera média caiu ",
+          [
+            "74,2%",
+            {
+              "url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto",
+              "nome": "SBT News, resposta da Secretaria da Saúde"
+            }
+          ],
+          " nas consultas e ",
+          [
+            "59,6%",
+            {
+              "url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto",
+              "nome": "SBT News, resposta da Secretaria da Saúde"
+            }
+          ],
+          " nos exames."
         ]
       }
     ],
@@ -23,19 +66,62 @@
       {
         "id": "urgencia",
         "cor": "laranja",
-        "num": ["2,4 horas", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
+        "num": [
+          "2,4 horas",
+          {
+            "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+            "nome": "Tribunal de Contas do Estado"
+          }
+        ],
         "rotulo": "de espera média na regulação de urgência, no 1º semestre de 2026, em casos graves que deviam ser resolvidos em até 30 minutos",
-        "legenda": ["Quando o prazo era de até 3 horas, a espera média foi de ", ["15,3 horas", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}], "."]
+        "legenda": [
+          "Quando o prazo era de até 3 horas, a espera média foi de ",
+          [
+            "15,3 horas",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          "."
+        ]
       },
       {
         "id": "oss",
         "cor": "laranja",
-        "num": ["62 de 102", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
+        "num": [
+          "62 de 102",
+          {
+            "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+            "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"
+          }
+        ],
         "rotulo": "hospitais do estado geridos por entidades privadas, as organizações sociais de saúde",
         "legenda": [
-          "Em 2025, entidades do terceiro setor receberam ", ["R$ 19 bilhões", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
-          ", ", ["52%", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
-          " do orçamento da Secretaria da Saúde. No mesmo ano, Tarcísio abriu chamada para entregar a entidades também os hospitais ", ["Heliópolis, Ipiranga e Darcy Vargas", {"url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos", "nome": "Metrópoles"}],
+          "Em 2025, entidades do terceiro setor receberam ",
+          [
+            "R$ 19 bilhões",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+              "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"
+            }
+          ],
+          ", ",
+          [
+            "52%",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+              "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"
+            }
+          ],
+          " do orçamento da Secretaria da Saúde. No mesmo ano, Tarcísio abriu chamada para entregar a entidades também os hospitais ",
+          [
+            "Heliópolis, Ipiranga e Darcy Vargas",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos",
+              "nome": "Metrópoles"
+            }
+          ],
           "."
         ]
       }
@@ -45,11 +131,343 @@
       "As organizações sociais de saúde foram criadas em São Paulo em 1998, no governo Mário Covas (PSDB), pela Lei Complementar 846. Tarcísio amplia o modelo."
     ],
     "fontes": [
-      {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "veiculo": "Tribunal de Contas do Estado, auditoria da regulação do SUS (3 dez. 2026)"},
-      {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "veiculo": "SBT News, resposta da Secretaria da Saúde"},
-      {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "veiculo": "Metrópoles, contas de 2025 no Tribunal de Contas"},
-      {"url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos", "veiculo": "Metrópoles, três hospitais para organizações sociais"},
-      {"url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1998/lei.complementar-846-04.06.1998.html", "veiculo": "Alesp, Lei Complementar 846, de 1998"}
+      {
+        "url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce",
+        "veiculo": "Tribunal de Contas do Estado, auditoria da regulação do SUS (3 dez. 2026)"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto",
+        "veiculo": "SBT News, resposta da Secretaria da Saúde"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+        "veiculo": "Metrópoles, contas de 2025 no Tribunal de Contas"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos",
+        "veiculo": "Metrópoles, três hospitais para organizações sociais"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1998/lei.complementar-846-04.06.1998.html",
+        "veiculo": "Alesp, Lei Complementar 846, de 1998"
+      }
+    ]
+  },
+  {
+    "id": "agua-luz",
+    "titulo": "Água e luz",
+    "sub": "Tarcísio vendeu o controle da Sabesp em 2024. A conta de água sobe em 2027, e a bactéria das fezes aparece na rede de mais cidades do que antes dele.",
+    "papel": "",
+    "contas": [
+      {
+        "id": "luz",
+        "rotulo": "Conta de luz da Enel",
+        "recorte": "Casa que gasta 200 kWh por mês. Só a tarifa, sem impostos nem bandeira.",
+        "antes": {
+          "valor": 127.25,
+          "quando": "jul. 2024 a jul. 2025",
+          "fonte": {
+            "url": "https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica",
+            "nome": "ANEEL, tarifa residencial B1 da Enel SP"
+          }
+        },
+        "depois": {
+          "valor": 157.88,
+          "quando": "jul. 2026 a jul. 2027",
+          "fonte": {
+            "url": "https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica",
+            "nome": "ANEEL, tarifa residencial B1 da Enel SP"
+          }
+        },
+        "legenda": [
+          "A tarifa dessa casa subiu ",
+          [
+            "14%",
+            {
+              "url": "https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica",
+              "nome": "ANEEL, tarifa residencial B1 da Enel SP"
+            }
+          ],
+          " em julho de 2025 e mais ",
+          [
+            "8,9%",
+            {
+              "url": "https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica",
+              "nome": "ANEEL, tarifa residencial B1 da Enel SP"
+            }
+          ],
+          " em julho de 2026, com aprovação da ANEEL, agência do governo federal."
+        ]
+      },
+      {
+        "id": "agua",
+        "rotulo": "Conta de água e esgoto da Sabesp",
+        "recorte": "Família que gasta até 10 m³ por mês, tarifa residencial.",
+        "antes": {
+          "valor": 75.39,
+          "quando": "em 2026",
+          "fonte": {
+            "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+            "nome": "Secretaria de Meio Ambiente do governo Tarcísio"
+          }
+        },
+        "depois": {
+          "valor": 80.05,
+          "quando": "a partir de janeiro de 2027",
+          "fonte": {
+            "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+            "nome": "Secretaria de Meio Ambiente do governo Tarcísio"
+          }
+        },
+        "legenda": [
+          "O governo Tarcísio diz que, com a Sabesp estatal, a conta seria de ",
+          [
+            "R$ 96,72",
+            {
+              "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+              "nome": "Secretaria de Meio Ambiente do governo Tarcísio"
+            }
+          ],
+          ". Para segurar a alta da Sabesp privada, pôs ",
+          [
+            "R$ 4 bilhões",
+            {
+              "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+              "nome": "Secretaria de Meio Ambiente do governo Tarcísio"
+            }
+          ],
+          " de dinheiro público, de um fundo feito com a venda das ações e com o lucro do estado na empresa. Sem eles, admite o próprio governo, o reajuste chegaria a ",
+          [
+            "20,84%",
+            {
+              "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+              "nome": "Secretaria de Meio Ambiente do governo Tarcísio"
+            }
+          ],
+          "."
+        ]
+      }
+    ],
+    "cartazes": [
+      {
+        "cor": "azul",
+        "foto": "torneira",
+        "pre": "Na rede da Sabesp, a E. coli, bactéria das fezes, apareceu em",
+        "num": [
+          "137",
+          {
+            "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sabesp-diz-ser-vitima-de-fake-news-ministerio-aponta-presenca-de-bacteria/",
+            "nome": "CNN Brasil, com o Ministério da Saúde e a resposta da Sabesp"
+          }
+        ],
+        "pos": "amostras de água de janeiro a setembro de 2026, em 68 cidades",
+        "legenda": [
+          "Nos mesmos meses dos quatro anos antes de Tarcísio, de 2019 a 2022, foram de ",
+          [
+            "19",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " a ",
+          [
+            "51",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " por ano, em no máximo ",
+          [
+            "31",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " cidades. Só na capital, ",
+          [
+            "21",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " em 2026, contra no máximo ",
+          [
+            "5",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " por ano antes. Em 2026, a Sabesp analisou ",
+          [
+            "124 mil",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " amostras, quase as mesmas ",
+          [
+            "123 mil",
+            {
+              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
+            }
+          ],
+          " de 2022. A empresa diz que é alvo de ",
+          [
+            "notícia falsa",
+            {
+              "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sabesp-diz-ser-vitima-de-fake-news-ministerio-aponta-presenca-de-bacteria/",
+              "nome": "CNN Brasil, com o Ministério da Saúde e a resposta da Sabesp"
+            }
+          ],
+          ", que coletou de novo onde deu positivo e que a água está própria para consumo."
+        ]
+      }
+    ],
+    "fatos": [
+      {
+        "id": "apagao",
+        "cor": "azul",
+        "num": [
+          "4,4 milhões",
+          {
+            "url": "https://www.dgabc.com.br/Noticia/4279330/enel-diz-que-apagao-em-sp-afetou-4-4-milhoes-de-clientes-o-dobro-do-divulgado-anteriormente",
+            "nome": "Diário do Grande ABC, com o Estadão"
+          }
+        ],
+        "rotulo": "de clientes da Enel ficaram sem luz em 10 dez. 2025, pelas contas que a própria empresa entregou à ANEEL",
+        "legenda": [
+          "No dia, a Enel falava em ",
+          [
+            "metade disso",
+            {
+              "url": "https://www.dgabc.com.br/Noticia/4279330/enel-diz-que-apagao-em-sp-afetou-4-4-milhoes-de-clientes-o-dobro-do-divulgado-anteriormente",
+              "nome": "Diário do Grande ABC, com o Estadão"
+            }
+          ],
+          ". Em outubro de 2024, um temporal tinha deixado sem luz ",
+          [
+            "3,1 milhões",
+            {
+              "url": "https://www.cnnbrasil.com.br/infra/aneel-tem-maioria-pela-caducidade-da-enel-mas-diretor-geral-adia-decisao/",
+              "nome": "CNN Brasil"
+            }
+          ],
+          " de clientes."
+        ]
+      },
+      {
+        "id": "multas",
+        "cor": "azul",
+        "num": [
+          "R$ 374 milhões",
+          {
+            "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
+            "nome": "Metrópoles, com números da ANEEL"
+          }
+        ],
+        "rotulo": "em cinco multas da ANEEL contra a Enel em São Paulo, de 2019 a 2024",
+        "legenda": [
+          "A Enel pagou cerca de ",
+          [
+            "R$ 29 milhões",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
+              "nome": "Metrópoles, com números da ANEEL"
+            }
+          ],
+          ". Em dez. 2025, duas multas estavam na Justiça e uma, em recurso."
+        ]
+      },
+      {
+        "id": "dividendos",
+        "cor": "azul",
+        "pre": "Até",
+        "num": [
+          "100%",
+          {
+            "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+            "nome": "Agência Brasil, com o Instituto Água e Saneamento"
+          }
+        ],
+        "rotulo": "do lucro da Sabesp poderá ir para os acionistas a partir de 2030",
+        "legenda": [
+          "Antes da venda, eram ",
+          [
+            "25%",
+            {
+              "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+              "nome": "Agência Brasil, com o Instituto Água e Saneamento"
+            }
+          ],
+          ". Em 2026 e 2027, o teto é de ",
+          [
+            "50%",
+            {
+              "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+              "nome": "Agência Brasil, com o Instituto Água e Saneamento"
+            }
+          ],
+          "."
+        ]
+      }
+    ],
+    "notas": [
+      "A E. coli vive no intestino de pessoas e animais. A portaria do Ministério da Saúde sobre água potável a trata como indicador de contaminação por fezes e não admite a bactéria em nenhuma amostra de 100 mL da rede de distribuição. As amostras contadas são as análises de rotina que a própria Sabesp faz e entrega todo mês ao Ministério da Saúde, de janeiro a setembro de cada ano. Em 2019 e 2020, a Sabesp entregou menos análises. Mesmo na proporção de amostras positivas, 2026 é o pior ano desde 2019. A vigilância cabe às prefeituras e à Secretaria da Saúde de Tarcísio. Quem regula a Sabesp é a Arsesp, agência do governo Tarcísio.",
+      "A tarifa de luz é aprovada pela ANEEL, do governo federal, e o contrato da Enel também é federal. A Eletropaulo foi vendida em 1998, no governo Mário Covas (PSDB).",
+      "Em novembro de 2023, no meio de um apagão da Enel, Tarcísio defendeu a venda da Sabesp dizendo que o contrato dela não seria frouxo. Em 16 dez. 2025, anunciou com o ministro de Minas e Energia e o prefeito Ricardo Nunes o pedido de fim do contrato da Enel. Em 17 nov., quatro dos cinco diretores da ANEEL votaram por recomendar esse fim, mas o diretor-geral adiou a decisão, que cabe ao governo federal."
+    ],
+    "fontes": [
+      {
+        "url": "https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica",
+        "veiculo": "ANEEL, tarifas homologadas da Enel SP"
+      },
+      {
+        "url": "https://semil.sp.gov.br/2026/12/tarifa-da-sabesp-fica-1724-abaixo-do-valor-projetado-para-o-modelo-estatal/",
+        "veiculo": "Secretaria de Meio Ambiente, tarifa da Sabesp em 2027"
+      },
+      {
+        "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
+        "veiculo": "Ministério da Saúde, Sisagua, controle mensal da qualidade da água"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sabesp-diz-ser-vitima-de-fake-news-ministerio-aponta-presenca-de-bacteria/",
+        "veiculo": "CNN Brasil, E. coli em 68 cidades e a resposta da Sabesp"
+      },
+      {
+        "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2021/prt0888_07_05_2021.html",
+        "veiculo": "Ministério da Saúde, Portaria 888 de 2021, padrão da água potável"
+      },
+      {
+        "url": "https://www.dgabc.com.br/Noticia/4279330/enel-diz-que-apagao-em-sp-afetou-4-4-milhoes-de-clientes-o-dobro-do-divulgado-anteriormente",
+        "veiculo": "Diário do Grande ABC, apagão de dezembro de 2025"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/infra/aneel-tem-maioria-pela-caducidade-da-enel-mas-diretor-geral-adia-decisao/",
+        "veiculo": "CNN Brasil, voto da ANEEL sobre a Enel"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
+        "veiculo": "Metrópoles, multas da Enel"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/264948-tarcisio-defende-privatizacao-da-sabesp-em-meio-a-criticas-por-apagao",
+        "veiculo": "SBT News, Tarcísio sobre a Sabesp e a Enel"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/aneel-vai-romper-contrato-com-enel-afirmam-silveira-tarcisio-e-nunes-em-sp",
+        "veiculo": "SBT News, pedido de fim do contrato da Enel"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+        "veiculo": "Agência Brasil, um ano da Sabesp privada"
+      }
     ]
   }
 ]

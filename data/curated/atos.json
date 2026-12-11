@@ -1267,7 +1267,7 @@
     "categoria": "agua",
     "tipo": "reajuste_tarifa",
     "resumo": "A Arsesp publicou no Diário Oficial de 1º de dezembro de 2026 a Deliberação 1.874/2026, que autoriza reajuste médio de 6,2% nas contas de água e esgoto da Sabesp a partir de 1º de janeiro de 2027. O índice soma a reposição da inflação (IPCA de 4,6284%) e um aumento real de 1,5%.",
-    "impacto": "A conta de uma família com consumo de até 10 m³ por mês passa de R$ 75,39 para R$ 80,05, e a tarifa social de R$ 21,37 para R$ 22,70. Para limitar o aumento, o governo usou R$ 4 bilhões do Fausp, fundo formado com recursos públicos da venda da companhia. Segundo a CNN Brasil, as reclamações da população sobre a Sabesp aumentaram nos dois anos após a privatização.",
+    "impacto": "A tarifa social passa de R$ 21,37 para R$ 22,70. Segundo a CNN Brasil, as reclamações da população sobre a Sabesp aumentaram nos dois anos após a privatização.",
     "numeros": [
       {
         "rotulo": "Reajuste médio",
@@ -1280,21 +1280,9 @@
         "valor": 1.5,
         "unidade": "%",
         "fonte_url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/339833-sabesp-tera-reajuste-medio-de-62-nas-contas-a-partir-de-janeiro-de-2027.html"
-      },
-      {
-        "rotulo": "Conta mensal até 10 m³ após o reajuste",
-        "valor": 80.05,
-        "unidade": "R$",
-        "fonte_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/"
-      },
-      {
-        "rotulo": "Recursos do Fausp usados para conter o reajuste",
-        "valor": 4,
-        "unidade": "R$ bilhões",
-        "fonte_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/"
       }
     ],
-    "contraponto": "O governo afirmou que, sem os R$ 4 bilhões do Fausp, a tarifa teria de subir 20,84% para cobrir os investimentos da empresa, e que a alta seria maior se a Sabesp não tivesse sido privatizada.",
+    "contraponto": "O governo afirmou que a alta seria maior se a Sabesp não tivesse sido privatizada.",
     "contraponto_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/",
     "status": "em vigor",
     "fontes": [

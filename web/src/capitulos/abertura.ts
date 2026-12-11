@@ -47,11 +47,10 @@ function cartazesDeAtos(atos: Atos): Cartaz[] {
   });
 
   const ag = ato("reajuste-tarifa-sabesp-2027");
-  const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/), agFundo = ag && numDe(ag, /Fausp/);
-  if (ag && ag62 && agReal && agConta) cartazes.push({
+  const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/);
+  if (ag && ag62 && agReal) cartazes.push({
     id: "cartaz-agua", nome: "Conta de água", etiqueta: "Água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro de 2027",
-    legenda: ["Inclui aumento real de ", ["1,5%", agReal], ", acima da inflação. Até 10 m³ por mês, a conta vai de ", ["R$ 75,39", agConta], " para ", ["R$ 80,05", agConta], ".",
-      ...(ag.contraponto_url && agFundo ? [" Para segurar a alta da empresa privada, o governo Tarcísio pôs ", ["R$ 4 bilhões", agFundo] as Trecho, " de dinheiro público. Sem eles, admite o próprio governo, a conta subiria ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
+    legenda: ["A Arsesp, agência do governo Tarcísio, aprovou aumento real de ", ["1,5%", agReal], ", acima da inflação."],
     carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
   });
 
