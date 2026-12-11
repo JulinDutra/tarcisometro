@@ -72,6 +72,17 @@ gh workflow run coleta.yml -f completo=false
 
 Sem o release `estado`, o workflow avisa e não publica nada.
 
+O site da SSP-SP não responde aos servidores do GitHub. Por isso a resposta bruta das três fontes
+da SSP fica em `data/semente`, no próprio repositório, e cada execução na nuvem a copia para o
+bronze quando ela é mais nova. Quando a SSP publicar um mês ou um trimestre novo, num computador
+no Brasil:
+
+```powershell
+.\.venv\Scripts\python -m observatorio coletar-fontes
+.\.venv\Scripts\python -m observatorio estado semente
+git add data/semente; git commit -m "Dados novos da SSP"; git push
+```
+
 Para rodar tudo localmente: `npm --prefix web run build` gera `web/dist`, com os dados em
 `web/dist/data/*.json`. A API (`uvicorn api.app:app`) também serve `web/dist` se a pasta existir.
 

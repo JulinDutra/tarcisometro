@@ -12,6 +12,10 @@ BRONZE = DATA / "bronze"    # resposta bruta de cada fonte, byte a byte, com met
 SILVER = DATA / "silver"    # tabelas limpas e tipadas, uma por fonte
 GOLD = DATA / "gold"        # métricas e capítulos prontos para o site
 CURATED = DATA / "curated"  # bases curadas à mão, cada linha com fonte
+# A SSP-SP não responde aos servidores do GitHub. A cópia do bronze dessas fontes vai no repositório
+# e entra no bronze da nuvem a cada execução (python -m observatorio estado semear).
+SEMENTE = DATA / "semente"
+SEMENTE_FONTES = ("ssp_trimestral", "ssp_mensal", "ssp_mulher")
 WAREHOUSE = DATA / "warehouse.duckdb"
 SITE_DATA = ROOT / "web" / "public" / "data"
 

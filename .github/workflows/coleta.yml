@@ -11,7 +11,7 @@ on:
     - cron: "30 9 * * *"
   push:
     branches: [main]
-    paths: ["web/**", "observatorio/**", "data/curated/**", "requirements.txt", ".github/workflows/coleta.yml"]
+    paths: ["web/**", "observatorio/**", "data/curated/**", "data/semente/**", "requirements.txt", ".github/workflows/coleta.yml"]
   workflow_dispatch:
     inputs:
       completo:
@@ -70,6 +70,8 @@ jobs:
             exit 0
           fi
           python -m observatorio estado restaurar estado.tar.gz
+          # a SSP-SP não responde ao GitHub: o bronze dela vem da cópia que está no repositório
+          python -m observatorio estado semear
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
       - name: Coletar

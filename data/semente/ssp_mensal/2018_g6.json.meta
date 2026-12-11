@@ -1,0 +1,9 @@
+{
+  "url": "https://www.ssp.sp.gov.br/v1/OcorrenciasMensais/RecuperaDadosMensaisAgrupados?ano=2018&grupoDelito=6&tipoGrupo=ESTADO&idGrupo=0",
+  "requested_url": "https://www.ssp.sp.gov.br/v1/OcorrenciasMensais/RecuperaDadosMensaisAgrupados",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "fetched_at": "2026-12-10T17:06:51.779459+00:00",
+  "sha256": "46b2f3d9ff4b26066d08808da96c5abca8d82ba8bba0da86a99e514f9d714757",
+  "bytes": 8014
+}

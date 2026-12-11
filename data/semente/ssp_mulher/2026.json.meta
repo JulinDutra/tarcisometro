@@ -1,0 +1,9 @@
+{
+  "url": "https://www.ssp.sp.gov.br/v1/ViolenciaMulher/RecuperaDadosPorAno?ano=2026",
+  "requested_url": "https://www.ssp.sp.gov.br/v1/ViolenciaMulher/RecuperaDadosPorAno",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "fetched_at": "2026-12-11T19:36:06.557143+00:00",
+  "sha256": "54118584286e4ea0d39916882394616693aea9a7629c85caaa39d80a47b866bd",
+  "bytes": 32100
+}

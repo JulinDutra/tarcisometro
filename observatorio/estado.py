@@ -6,10 +6,18 @@ O bronze do plantão fica de fora: muda a cada ciclo e o pipeline não o lê de 
 
     python -m observatorio estado empacotar estado.tar.gz
     python -m observatorio estado restaurar estado.tar.gz
+
+A SSP-SP não responde aos servidores do GitHub. Uma cópia do bronze dessas fontes fica no
+repositório (data/semente) e entra no bronze da nuvem a cada execução:
+
+    python -m observatorio estado semente   # no computador: bronze da SSP -> data/semente
+    python -m observatorio estado semear    # na nuvem: data/semente -> bronze, se for mais nova
 """
 
 from __future__ import annotations
 
+import json
+import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
 
@@ -63,3 +71,42 @@ def restaurar(origem: Path) -> int:
         membros = [m for m in tar.getmembers() if m.isfile() and _permitido(m.name)]
         tar.extractall(config.ROOT, members=membros, filter="data")
     return len(membros)
+
+
+def _lido_em(meta: Path) -> str:
+    try:
+        return json.loads(meta.read_text(encoding="utf-8")).get("fetched_at") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+def _copiar(de: Path, para: Path, so_mais_novo: bool) -> int:
+    """Copia cada arquivo bruto com o seu .meta. Com so_mais_novo, só onde a leitura de `de` é mais recente."""
+    n = 0
+    for fonte in config.SEMENTE_FONTES:
+        origem = de / fonte
+        if not origem.is_dir():
+            continue
+        for meta in sorted(origem.glob("*.meta")):
+            bruto = meta.with_suffix("")
+            if not bruto.is_file():
+                continue
+            alvo = para / fonte / bruto.name
+            alvo_meta = para / fonte / meta.name
+            if so_mais_novo and alvo.is_file() and _lido_em(meta) <= _lido_em(alvo_meta):
+                continue
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(bruto, alvo)
+            shutil.copy2(meta, alvo_meta)
+            n += 1
+    return n
+
+
+def semear() -> int:
+    """data/semente -> bronze, arquivo a arquivo, só onde a cópia do repositório é mais nova."""
+    return _copiar(config.SEMENTE, config.BRONZE, so_mais_novo=True)
+
+
+def semente() -> int:
+    """Bronze das fontes da SSP -> data/semente, para ir junto com o código."""
+    return _copiar(config.BRONZE, config.SEMENTE, so_mais_novo=False)

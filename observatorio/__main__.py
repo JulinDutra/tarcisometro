@@ -9,6 +9,7 @@
     python -m observatorio vigiar --intervalo 300    # plantão a cada 5 min, sem parar
     python -m observatorio cge-historico --dias 400  # alagamentos antigos do CGE, devagar
     python -m observatorio estado empacotar|restaurar ARQUIVO   # estado entre execuções na nuvem
+    python -m observatorio estado semente|semear     # cópia do bronze da SSP, que não responde ao GitHub
 """
 
 from __future__ import annotations
@@ -77,8 +78,8 @@ def main(argv: list[str] | None = None) -> None:
     v = sub.add_parser("vigiar")
     v.add_argument("--intervalo", type=int, default=config.PLANTAO_INTERVALO_S)
     e = sub.add_parser("estado")
-    e.add_argument("acao", choices=["empacotar", "restaurar"])
-    e.add_argument("arquivo", type=Path)
+    e.add_argument("acao", choices=["empacotar", "restaurar", "semente", "semear"])
+    e.add_argument("arquivo", type=Path, nargs="?")
     a = p.parse_args(argv)
 
     config.ensure_dirs()
@@ -106,10 +107,16 @@ def main(argv: list[str] | None = None) -> None:
             print("plantão encerrado")
     elif a.cmd == "estado":
         from . import estado
+        if a.acao in ("empacotar", "restaurar") and a.arquivo is None:
+            p.error(f"estado {a.acao} pede o ARQUIVO")
         if a.acao == "empacotar":
             n = estado.empacotar(a.arquivo)
-        else:
+        elif a.acao == "restaurar":
             n = estado.restaurar(a.arquivo)
+        elif a.acao == "semente":
+            n = estado.semente()
+        else:
+            n = estado.semear()
         print(f"estado: {n} arquivos ({a.acao})")
 
 

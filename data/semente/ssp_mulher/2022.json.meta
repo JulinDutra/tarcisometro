@@ -1,0 +1,9 @@
+{
+  "url": "https://www.ssp.sp.gov.br/v1/ViolenciaMulher/RecuperaDadosPorAno?ano=2022",
+  "requested_url": "https://www.ssp.sp.gov.br/v1/ViolenciaMulher/RecuperaDadosPorAno",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "fetched_at": "2026-12-11T19:36:00.549182+00:00",
+  "sha256": "5d7b3bdf264a6ce67b00a4ea1fc53f9c13861fd920e290eb66cec56f3ce218fb",
+  "bytes": 31807
+}

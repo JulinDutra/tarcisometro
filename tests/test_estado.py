@@ -19,6 +19,7 @@ def raiz(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "GOLD", dados / "gold")
     monkeypatch.setattr(config, "WAREHOUSE", dados / "warehouse.duckdb")
     monkeypatch.setattr(config, "SITE_DATA", tmp_path / "web" / "public" / "data")
+    monkeypatch.setattr(config, "SEMENTE", dados / "semente")
     return tmp_path
 
 
@@ -53,3 +54,29 @@ def test_restaurar_ignora_caminhos_de_fora(raiz, tmp_path_factory):
     assert estado.restaurar(arq) == 1
     assert (raiz / "data/silver/ok.parquet").exists()
     assert not (raiz / "observatorio/config.py").exists()
+
+
+def _bruto(raiz, rel: str, texto: str, lido_em: str) -> None:
+    _gravar(raiz, rel, texto)
+    _gravar(raiz, rel + ".meta", '{"fetched_at": "%s"}' % lido_em)
+
+
+def test_semear_so_troca_o_que_a_copia_do_repositorio_tem_de_mais_novo(raiz):
+    _bruto(raiz, "data/semente/ssp_mulher/2025.json", "nova", "2026-12-11T19:00:00+00:00")
+    _bruto(raiz, "data/semente/ssp_mulher/2024.json", "velha", "2026-01-01T00:00:00+00:00")
+    _bruto(raiz, "data/bronze/ssp_mulher/2025.json", "antiga", "2026-11-01T00:00:00+00:00")
+    _bruto(raiz, "data/bronze/ssp_mulher/2024.json", "recente", "2026-12-01T00:00:00+00:00")
+    _bruto(raiz, "data/semente/outra_fonte/x.json", "fora", "2026-12-11T19:00:00+00:00")
+    assert estado.semear() == 1
+    assert (raiz / "data/bronze/ssp_mulher/2025.json").read_text(encoding="utf-8") == "nova"
+    assert (raiz / "data/bronze/ssp_mulher/2024.json").read_text(encoding="utf-8") == "recente"
+    assert not (raiz / "data/bronze/outra_fonte").exists()
+
+
+def test_semente_copia_o_bronze_da_ssp_com_os_metadados(raiz):
+    _bruto(raiz, "data/bronze/ssp_mensal/2026_g6.json", "dados", "2026-12-11T19:00:00+00:00")
+    _bruto(raiz, "data/bronze/plantao/x.json", "fora", "2026-12-11T19:00:00+00:00")
+    assert estado.semente() == 1
+    assert (raiz / "data/semente/ssp_mensal/2026_g6.json").read_text(encoding="utf-8") == "dados"
+    assert (raiz / "data/semente/ssp_mensal/2026_g6.json.meta").is_file()
+    assert not (raiz / "data/semente/plantao").exists()
