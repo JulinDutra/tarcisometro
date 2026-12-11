@@ -78,14 +78,6 @@ def build() -> dict:
     razoes = v.loc[anos_completos, "mortos_por_100_homicidios"]
     recorde_razao = int(razoes.idxmax())
 
-    # Baixada Santista (Deinter 6): pico em operações e participação no total do estado.
-    bx = tri[tri.regiao == "deinter_6"][["periodo", "ano", "trimestre", "mortos_total"]].merge(
-        est[["periodo", "mortos_total"]].rename(columns={"mortos_total": "estado"}), on="periodo")
-    bx["participacao_pct"] = (bx.mortos_total / bx.estado * 100).round(1)
-    bx_base = bx[(bx.ano >= 2019) & (bx.ano <= 2022)]
-    part_base = round(bx_base.mortos_total.sum() / bx_base.estado.sum() * 100, 1)
-    pico = bx.loc[bx.mortos_total.idxmax()]
-
     manchete = (
         f"Em {ultimo_ano}, a polícia paulista matou {fmt.n(vult.mortos_total)} pessoas. "
         f"Uma a cada {fmt.horas(h_por_morte)}."
@@ -101,7 +93,7 @@ def build() -> dict:
         f"{'acima' if var_hom_base >= 0 else 'abaixo'} da média de 2019 a 2022.",
         f"Para cada 100 pessoas assassinadas, a polícia matou {fmt.n(base_razao, 1)} de 2019 a 2022 "
         f"e {fmt.n(vult.mortos_por_100_homicidios, 1)} em {ultimo_ano}"
-        + (f", a maior proporção desde {min(anos_completos)}." if recorde_razao == ultimo_ano else "."),
+        + (f", a maior de {min(anos_completos)} para cá." if recorde_razao == ultimo_ano else "."),
     ]
     if cmp_base.veredito == "aumento":
         comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
@@ -148,15 +140,6 @@ def build() -> dict:
              "pm_servico": int(r.mortos_pm_servico), "governo": r.governo}
             for r in est.itertuples()
         ],
-        "baixada": {
-            "texto": (f"No {int(pico.trimestre)}º trimestre de {int(pico.ano)}, o pior da região, {fmt.n(pico.mortos_total)} das "
-                      f"{fmt.n(pico.estado)} mortes pela polícia no estado aconteceram na Baixada Santista "
-                      f"({fmt.pct(pico.participacao_pct, 0)}). De 2019 a 2022, a região respondia por "
-                      f"{fmt.pct(part_base, 0)}."),
-            "participacao_base_pct": part_base,
-            "serie": [{"periodo": r.periodo, "mortos": int(r.mortos_total), "estado": int(r.estado),
-                       "participacao_pct": float(r.participacao_pct)} for r in bx.itertuples()],
-        },
         "fontes": [
             {"nome": "SSP-SP, estatísticas trimestrais",
              "url": "https://www.ssp.sp.gov.br/estatistica/dados-trimestrais"},

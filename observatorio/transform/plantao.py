@@ -15,7 +15,7 @@ Regras (todas aqui, todas testadas em tests/test_plantao.py):
    as notícias viram fontes do episódio. Grupo solto é "confirmada" com 2+ veículos distintos.
    Alagamento é confirmado com 2+ veículos ou com ponto do CGE no mesmo dia.
 4. Contador (só trilhos): eventos = episódios oficiais + grupos de notícias confirmados, com
-   linha citada e não ligados a episódio. dias_sem_falha = dias inteiros (horário de SP) desde o evento mais
+   linha citada e não ligados a episódio. dias_desde_a_ultima = dias inteiros (horário de SP) desde o evento mais
    recente; 0 se foi hoje. "7 dias" = hoje e os 6 dias anteriores.
 """
 
@@ -387,7 +387,7 @@ def contador(eventos: list[dict], hoje: date) -> dict:
                   "linhas": ultimo["linhas"], "titulo": ultimo["titulo"], "fonte": ultimo["fonte"],
                   "url": ultimo["url"], "origem": ultimo["origem"]}
     return {
-        "dias_sem_falha": (hoje - ultimo["momento"].date()).days if ultimo else None,
+        "dias_desde_a_ultima": (hoje - ultimo["momento"].date()).days if ultimo else None,
         "ultima": ultima,
         "falhas_hoje": sum(1 for e in na_janela if e["momento"].date() == hoje),
         "falhas_7d": len(na_janela),

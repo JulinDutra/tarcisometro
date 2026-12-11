@@ -32,7 +32,7 @@ def build() -> dict:
     vendidos = [a for a in atos if a["tipo"] in ("privatizacao", "concessao")]
     contestados = [a for a in atos if "Justi" in a.get("status", "") or a.get("status") == "suspenso"]
     n = len(atos)
-    manchete = f"{fmt.n(n)} decisões do governo desde 2023." if n else ""
+    manchete = f"Pelo menos {fmt.n(n)} canetadas e atos do governo Tarcísio e da sua base desde 2023." if n else ""
     sub = (f"{fmt.n(len(vendidos))} privatizações ou concessões. {fmt.n(len(contestados))} contestadas na Justiça ou suspensas."
            if n else "")
     return {

@@ -339,7 +339,7 @@ def test_alagamento_confirmado_pelo_cge_e_fora_do_contador():
     tp.vincular(gs, [], {date(2026, 12, 9)})
     assert gs[0]["confirmada"]
     c = tp.contador(tp.eventos_contados([], gs), date(2026, 12, 10))
-    assert c["dias_sem_falha"] is None and c["falhas_7d"] == 0
+    assert c["dias_desde_a_ultima"] is None and c["falhas_7d"] == 0
 
 
 def test_contador():
@@ -353,13 +353,13 @@ def test_contador():
           {"momento": datetime(2026, 12, 3, 23, 0), "hora_conhecida": True, "linhas": ["12"], "titulo": "fora da janela",
            "fonte": "G1", "url": "u", "origem": "noticia"}]
     c = tp.contador(ev, hoje)
-    assert c["dias_sem_falha"] == 0 and c["falhas_hoje"] == 1 and c["falhas_7d"] == 3
+    assert c["dias_desde_a_ultima"] == 0 and c["falhas_hoje"] == 1 and c["falhas_7d"] == 3
     assert c["ultima"]["momento"] == "2026-12-10T06:00:00-03:00" and c["ultima"]["linhas"] == ["9"]
     por = {p["linha"]: p["falhas"] for p in c["por_linha_7d"]}
     assert por["9"] == 1 and por["11"] == 1 and por["12"] == 1 and por["1"] == 0
     assert [p["linha"] for p in c["por_linha_7d"]] == sorted(config.LINHAS, key=int)
     c = tp.contador(ev[1:], hoje)
-    assert c["dias_sem_falha"] == 2 and c["falhas_hoje"] == 0 and c["ultima"]["momento"] == "2026-12-08"
+    assert c["dias_desde_a_ultima"] == 2 and c["falhas_hoje"] == 0 and c["ultima"]["momento"] == "2026-12-08"
 
 
 def test_status_atual_prefere_a_fonte_principal():
@@ -406,7 +406,7 @@ def test_silver_e_payload_sem_rede(tmp_path, monkeypatch):
     assert p["placar"]["alagamentos"]["completo"] is False  # nenhum dia antigo do CGE lido
     assert [s["linha"] for s in p["status"]] == ["7", "10"]
     c = p["contador"]
-    assert c["dias_sem_falha"] == (agora.date() - t.date()).days
+    assert c["dias_desde_a_ultima"] == (agora.date() - t.date()).days
     assert c["ultima"]["origem"] == "status" and c["ultima"]["linhas"] == ["7"]
     assert c["falhas_7d"] == 1  # notícias da mesma falha não contam de novo
     (oc,) = [o for o in p["ocorrencias"] if o["linhas"] == ["7"] and o["origem"] == "status"]
@@ -427,7 +427,7 @@ def test_api_plantao(tmp_path, monkeypatch):
     client = TestClient(app)
     assert client.get("/api/plantao").status_code == 503
     (tmp_path / "plantao.json").write_text(json.dumps({"atualizado": "2026-12-10T14:05:00-03:00",
-                                                       "contador": {"dias_sem_falha": 0}}), encoding="utf-8")
+                                                       "contador": {"dias_desde_a_ultima": 0}}), encoding="utf-8")
     r = client.get("/api/plantao")
-    assert r.status_code == 200 and r.json()["contador"]["dias_sem_falha"] == 0
+    assert r.status_code == 200 and r.json()["contador"]["dias_desde_a_ultima"] == 0
     assert r.headers["cache-control"] == "public, max-age=60"

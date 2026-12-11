@@ -1,0 +1,69 @@
+"""Texto do site: barra afirmação de ausência e frase de bastidor (ver ROTINA_DE_PUBLICACAO.md).
+
+Lê as strings que viram texto na página: as do front (main.ts, index.html) e as que o
+pipeline escreve (analysis/, transform/plantao.py, export.py). Docstring e comentário não contam.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+# fontes só registram o que foi publicado, com atraso: o site nunca afirma que algo não aconteceu
+AUSENCIA = [r"\bsem falhas?\b", r"\bdias? sem\b", r"\bnenhuma ocorr", r"\bsem acidentes?\b", r"\bsem ocorr[êe]ncias?\b",
+            r"\bzero falhas?\b"]
+# o texto fala do mundo, não de como o site foi feito
+BASTIDOR = [r"tracejad", r"s[ée]rie hist[óo]rica", r"\bepis[óo]dios?\b", r"\bpipeline\b", r"\bpor isso a (coluna|linha|barra)",
+            r"\bnossos dados\b", r"\bcoletamos\b", r"\braspag"]
+PADROES = [re.compile(p, re.I) for p in AUSENCIA + BASTIDOR]
+
+
+def _strings_py(caminho: Path) -> list[str]:
+    arvore = ast.parse(caminho.read_text(encoding="utf-8"))
+    docs = set()
+    for no in ast.walk(arvore):
+        if isinstance(no, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and no.body:
+            primeiro = no.body[0]
+            if isinstance(primeiro, ast.Expr) and isinstance(primeiro.value, ast.Constant):
+                docs.add(id(primeiro.value))
+    return [n.value for n in ast.walk(arvore)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and " " in n.value]
+
+
+def _strings_ts(texto: str) -> list[str]:
+    texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.S)
+    texto = re.sub(r"(?m)^\s*//.*$", "", texto)
+    texto = re.sub(r"\s//[^\"'`\n]*$", "", texto, flags=re.M)
+    texto = re.sub(r"\$\{[^{}]*(\{[^{}]*\}[^{}]*)*\}", " ", texto)  # ${expressão} não é texto
+    lits = re.findall(r'"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`|\'((?:[^\'\\\n]|\\.)*)\'', texto)
+    return [s for t in lits for s in t if s and " " in s]
+
+
+def _strings_html(texto: str) -> list[str]:
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    return [s.strip() for s in re.findall(r">([^<>]+)<", texto) if s.strip()] + re.findall(r'(?:content|aria-label|title|alt)="([^"]+)"', texto)
+
+
+def _textos() -> list[tuple[str, str]]:
+    out = []
+    for p in [*(RAIZ / "observatorio" / "analysis").glob("*.py"), RAIZ / "observatorio" / "transform" / "plantao.py",
+              RAIZ / "observatorio" / "export.py"]:
+        out += [(p.name, s) for s in _strings_py(p)]
+    out += [("main.ts", s) for s in _strings_ts((RAIZ / "web" / "src" / "main.ts").read_text(encoding="utf-8"))]
+    out += [("index.html", s) for s in _strings_html((RAIZ / "web" / "index.html").read_text(encoding="utf-8"))]
+    return out
+
+
+def test_ha_texto_para_ler():
+    assert len(_textos()) > 200
+
+
+@pytest.mark.parametrize("padrao", PADROES, ids=[p.pattern for p in PADROES])
+def test_texto_do_site_sem_ausencia_nem_bastidor(padrao):
+    achados = [f"{arq}: {s[:120]}" for arq, s in _textos() if padrao.search(s)]
+    assert not achados, "\n".join(achados)

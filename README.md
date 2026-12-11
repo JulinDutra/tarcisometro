@@ -3,7 +3,7 @@
 Site que mede o governo de São Paulo (desde 1º de janeiro de 2023) com dados públicos:
 falhas nas linhas de trem, mortes pela polícia e decisões do governo.
 
-Todo texto do site segue a [linha editorial](LINHA_EDITORIAL.md).
+O site segue a [linha editorial](LINHA_EDITORIAL.md), escreve pelo [manual de redação](MANUAL_DE_REDACAO.md) e só publica depois da [rotina de publicação](ROTINA_DE_PUBLICACAO.md).
 
 ## Como rodar
 

@@ -604,7 +604,7 @@ def calcular(con) -> dict:
     if cont["ultima"] is None:  # nada em 10 dias: procura mais longe só para o "dias sem falha"
         _, ev90, gr90, _ = _eventos(con, agora - timedelta(days=90))
         longe = tp.contador(tp.eventos_contados(ev90, gr90), hoje)
-        cont["dias_sem_falha"], cont["ultima"] = longe["dias_sem_falha"], longe["ultima"]
+        cont["dias_desde_a_ultima"], cont["ultima"] = longe["dias_desde_a_ultima"], longe["ultima"]
     return {
         "atualizado": horario.iso(agora),
         "contador": cont,
@@ -681,7 +681,7 @@ def resumo_linha(r: dict) -> str:
     aceitas = sum(1 for o in p["ocorrencias"] if o["origem"] == "noticia")
     txt = (f"{horario.agora():%H:%M:%S} status {r['status_fontes_ok']}/{r['status_fontes']} fontes, "
            f"{len(p['status'])} linhas | notícias {r['itens_lidos']} lidas, {r['noticias_novas']} novas | "
-           f"ocorrências {len(p['ocorrencias'])} ({aceitas} só de notícia) | dias_sem_falha={c['dias_sem_falha']} "
+           f"ocorrências {len(p['ocorrencias'])} ({aceitas} só de notícia) | dias_desde_a_ultima={c['dias_desde_a_ultima']} "
            f"hoje={c['falhas_hoje']} 7d={c['falhas_7d']}")
     if r["erros"]:
         txt += f" | falharam: {', '.join(r['erros'])}"

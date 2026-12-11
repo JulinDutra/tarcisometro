@@ -1,5 +1,5 @@
 import "./styles.css";
-import { barrasH, chaveLegenda, colunas, el, figura, linhas, type Coluna } from "./charts";
+import { barrasH, chaveLegenda, colunas, el, figura, linhas } from "./charts";
 
 /* ------------------------------------------------------------------ tipos dos JSON */
 interface Contador { id: string; valor: number | null; rotulo: string; detalhe: string }
@@ -28,9 +28,9 @@ interface Incidente {
 }
 interface CptmAno { ano: number; total: number; internas: number | null; obs: string | null; linhas: string[]; completo: boolean; ate: string; fonte_url: string }
 interface Operador {
-  recorde_dias_sem_falha: { dias: number; de: string; ate: string } | null;
+  maior_intervalo_entre_registros: { dias: number; de: string; ate: string } | null;
   fonte: string; linhas_cobertas: string[]; periodo: [string, string]; dias_cobertos: number; episodios: number;
-  a_cada_dias: number; dias_desde_ultima_falha: number | null;
+  a_cada_dias: number; dias_desde_a_ultima_registrada: number | null;
   ultima_falha: { momento: string; linha: string; descricao: string } | null;
   duracao_mediana_min: number; horas_afetadas: number; pct_hora_pico: number;
   por_linha: PorLinha[]; mensal: Mensal[]; causas: { causa: string; rotulo: string; episodios: number }[];
@@ -42,6 +42,7 @@ interface Trilhos {
   curados: {
     itens: Incidente[];
     cptm_oficial?: { anos: CptmAno[]; texto: string[] } | null;
+    estatisticas?: { id: string; valor: number; fonte_url: string; veiculo: string; comparacao: { valor: number } | null }[];
     artesp_iqs?: { linhas: { linha: string; valor: number; ano: number }[]; fonte_url: string; melhora: string | null } | null;
   };
 }
@@ -51,7 +52,6 @@ interface Seguranca {
   comparacao_baseline: { texto: string; ic95: [number, number]; veredito: string; razao: number; periodo_a: string; periodo_b: string };
   kpis: { ultimo_ano_completo: number; mortos_ultimo_ano: number; horas_por_morte: number; variacao_vs_base_pct: number; mortos_mandato: number; ultimo_trimestre: string };
   serie_anual: Ano[];
-  baixada: { texto: string; participacao_base_pct: number; serie: { periodo: string; mortos: number; estado: number; participacao_pct: number }[] };
 }
 interface Numero { rotulo: string; valor: number; unidade: string; fonte_url: string }
 interface Ato {
@@ -66,7 +66,7 @@ interface StatusLinha { linha: string; nome: string; operador: string; situacao:
 interface Plantao {
   atualizado: string;
   contador: {
-    dias_sem_falha: number | null;
+    dias_desde_a_ultima: number | null;
     ultima: { momento: string; linhas: string[]; titulo: string; fonte: string; url: string; origem: string } | null;
     falhas_hoje: number; falhas_7d: number; por_linha_7d: { linha: string; falhas: number }[];
   };
@@ -80,7 +80,6 @@ interface Plantao {
 const nf = (v: number, casas = 0) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const SEMANA = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
 const ANO_SP = Number(new Intl.DateTimeFormat("en", { timeZone: "America/Sao_Paulo", year: "numeric" }).format(new Date()));
 function dataBR(iso: string, comHora = false): string {
@@ -101,13 +100,6 @@ const mesBR = (iso: string, precisao: string) => {
   const [a, m] = iso.split("-").map(Number);
   return a === ANO_SP ? MESES[m - 1] : `${MESES[m - 1]} ${a}`;
 };
-const mesCurto = (ym: string) => { const [a, m] = ym.split("-"); return `${MESES_CURTOS[Number(m) - 1]}/${a.slice(2)}`; };
-function duracao(min: number): string {
-  if (min < 60) return `${Math.round(min)} min`;
-  const h = Math.floor(min / 60), m = Math.round(min % 60);
-  return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
-}
-const tri = (p: string) => p.replace("Q", " T");
 const plural = (n: number, um: string, varios: string) => `${nf(n)} ${n === 1 ? um : varios}`;
 
 /* datas no fuso de São Paulo, qualquer que seja o fuso de quem lê */
@@ -221,7 +213,7 @@ function comDados(parent: Element, texto: string, ref: Ref | ((token: string) =>
     const ini = m.index ?? 0, fim = ini + m[0].length;
     const antes = texto.slice(Math.max(0, ini - 16), ini), depois = texto.slice(fim, fim + 16);
     if (/^(19|20)\d\d$/.test(m[0]) || (m[0] === "100" && /cada $/.test(antes)) || depois.startsWith("º") || new RegExp(`^\\s?de (${MESES_EXT})`, "i").test(depois)
-      || /linhas?\s[\d,\se]*$/i.test(antes)) continue;
+      || /linhas?\s\(?[\d,\se]*$/i.test(texto.slice(Math.max(0, ini - 40), ini))) continue;
     const r = typeof ref === "function" ? ref(m[0]) : ref;
     if (!r) continue;
     parent.append(texto.slice(i, ini));
@@ -232,13 +224,6 @@ function comDados(parent: Element, texto: string, ref: Ref | ((token: string) =>
   return parent;
 }
 const hostDe = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
-/* re-escreve um texto já na página com os números ligados à fonte */
-function ligarNumeros(alvo: Element | null, ref: Ref): void {
-  if (!alvo) return;
-  const t = alvo.textContent ?? "";
-  alvo.replaceChildren();
-  comDados(alvo, t, ref);
-}
 const refAto = (i: Ato, url: string): Ref => ({ url, nome: i.fontes.find((f) => f.url === url)?.veiculo ?? hostDe(url) });
 const valorDe = (t: string) => {
   const m = t.replace(/R\$\s?/, "").match(/\d+(?:[.,]\d+)*/);
@@ -412,16 +397,16 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
     id: "cartaz-trivia", nome: "Trens privatizados", cor: "laranja", foto: FOTOS.trivia, pre: "Linha 11 privatizada:", num: ["+275%", tr275], pos: "de ocorrências",
     legenda: ["Alta registrada pelo MP-SP enquanto a Trivia Trens dividia a operação com a CPTM. Dois dias depois de a Trivia assumir sozinha, um incêndio na Linha 12 levou a Artesp a devolver as linhas 11, 12 e 13 à CPTM por ", ["90 dias", tr90], ".",
       ...(trVolta ? [" A Trivia voltou às linhas 11 e 12 em ", ["26 de novembro", trVolta] as Trecho, "."] : []),
-      " O governo chama a concessão de essencial para modernizar o serviço."],
+      ...(tr.contraponto_url ? [" Tarcísio chamou a concessão de ", ["essencial para modernizar", refAto(tr, tr.contraponto_url)] as Trecho, " o serviço."] : [])],
     carimbo: "Devolvida em 2 dias", mais: ["Mais sobre a concessão", `#ato-${tr.id}`],
   });
 
   const ag = ato("reajuste-tarifa-sabesp-2027");
-  const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/);
+  const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/), agFundo = ag && numDe(ag, /Fausp/);
   if (ag && ag62 && agReal && agConta) cartazes.push({
     id: "cartaz-agua", nome: "Conta de água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro",
     legenda: ["Inclui aumento real de ", ["1,5%", agReal], ", acima da inflação. Até 10 m³ por mês, a conta vai de ", ["R$ 75,39", agConta], " para ", ["R$ 80,05", agConta], ".",
-      ...(ag.contraponto_url ? [" O governo diz que, sem a privatização, a alta seria de ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
+      ...(ag.contraponto_url && agFundo ? [" Para segurar a alta da empresa privada, o governo pôs ", ["R$ 4 bilhões", agFundo] as Trecho, " de um fundo público. Sem eles, diz o governo, a conta subiria ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
   });
 
@@ -429,7 +414,7 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const ed25 = ed && numDe(ed, /^Novo piso/), ed30 = ed && numDe(ed, /^Piso anterior/), ed11 = ed && numDe(ed, /oposição/);
   if (ed && ed25 && ed30 && ed11) cartazes.push({
     id: "cartaz-educacao", nome: "Educação", cor: "papel", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
-    legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " por ano podem sair da educação.",
+    legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " podem sair da educação.",
       ...(ed.contraponto_url ? [" ", ["O governo diz que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],
   });
@@ -442,47 +427,37 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
 const VIA_STATUS = "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/";
 
 /** Até 1 dia, o tempo vai em horas (ou minutos): "1 dia" diz pouco quando a falha foi ontem à noite. */
-function tempoDesde(dias: number, momento: string): [string, string] {
-  const ms = Date.now() - Date.parse(momento);
-  if (dias > 1 || !(ms >= 0)) return [nf(dias), dias === 1 ? "dia" : "dias"];
-  const h = Math.floor(ms / 3_600_000);
-  if (h >= 1) return [nf(h), h === 1 ? "hora" : "horas"];
-  const m = Math.max(1, Math.floor(ms / 60_000));
-  return [nf(m), m === 1 ? "minuto" : "minutos"];
-}
-
+/* Só se afirma o que foi registrado: dia sem registro não é dia sem falha
+   (as declarações oficiais e as notícias chegam com atraso). */
 let chaveContador = "";
 function desenharContador(p: Plantao | null, op: Operador | null): void {
   const c = p?.contador;
-  const tempo = c && c.dias_sem_falha !== null && c.ultima ? tempoDesde(c.dias_sem_falha, c.ultima.momento)
-    : op && op.dias_desde_ultima_falha !== null && op.ultima_falha ? tempoDesde(op.dias_desde_ultima_falha, op.ultima_falha.momento)
-    : null;
-  const chave = JSON.stringify([tempo, c?.ultima?.url, c?.falhas_7d, op?.ultima_falha?.momento]);
+  const chave = JSON.stringify([c?.falhas_7d, c?.ultima?.url, op?.episodios]);
   if (chave === chaveContador) return;
   chaveContador = chave;
   const num = secao("placa-numero"), pos = secao("placa-pos"), leg = secao("placa-legenda"), car = secao("placa-carimbo");
   leg.replaceChildren();
   car.hidden = true;
-  if (tempo && c && c.dias_sem_falha !== null && c.ultima) {
-    num.replaceChildren(dado(tempo[0], { url: c.ultima.url, nome: c.ultima.fonte }));
-    pos.textContent = `${tempo[1]} sem falha nos trilhos de São Paulo`;
+  if (c && c.falhas_7d > 0) {
+    const a = el("a", { class: "dado", href: "#semana" }, nf(c.falhas_7d)) as HTMLAnchorElement;
+    irPara("#semana", a);
+    num.replaceChildren(a);
+    pos.textContent = `${c.falhas_7d === 1 ? "falha" : "falhas"} nos trens e no metrô de São Paulo em 7 dias`;
     const u = c.ultima;
-    const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
-    // o título já traz o horário e o operador; o link leva ao documento
-    const dia = /\d+h\d+/.test(u.titulo) ? quando(u.momento).replace(/, \d+h\d+$/, "") : quando(u.momento);
-    leg.append(el("strong", {}, "Última falha: "), `${prefixo}${dia}. `);
-    link(u.url, u.titulo.replace(/\.$/, ""), leg);
-    leg.append(".");
-    if (c.falhas_7d > 0) { car.textContent = `${plural(c.falhas_7d, "falha", "falhas")} em 7 dias`; car.hidden = false; }
-  } else if (tempo && op && op.ultima_falha) {
-    num.replaceChildren(dado(tempo[0], { url: VIA_STATUS, nome: "ViaMobilidade" }));
-    pos.textContent = `${tempo[1]} sem falha nas linhas 8 e 9`;
-    leg.append(el("strong", {}, "Última falha: "), `${nomeLinha(op.ultima_falha.linha)}, ${quando(op.ultima_falha.momento)}, segundo a `);
-    link(VIA_STATUS, "ViaMobilidade", leg);
-    leg.append(".");
+    if (u) {
+      const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
+      const dia = /\d+h\d+/.test(u.titulo) ? quando(u.momento).replace(/, \d+h\d+$/, "") : quando(u.momento);
+      const quandoTxt = `${/^\d/.test(dia) ? "em " : ""}${dia}${dia.endsWith(".") ? "" : "."}`;
+      leg.append(el("strong", {}, `A mais recente registrada foi ${quandoTxt}`), ` ${prefixo}`);
+      link(u.url, u.titulo.replace(/\.$/, ""), leg);
+      leg.append(".");
+    }
+  } else if (op && op.episodios > 0) {
+    num.replaceChildren(dado(nf(op.episodios), { url: VIA_STATUS, nome: "ViaMobilidade" }));
+    pos.textContent = `falhas nas linhas 8 e 9 desde ${dataBR(op.periodo[0])}`;
   } else {
     num.textContent = "?";
-    leg.textContent = "Sem dados recentes.";
+    leg.textContent = "Os registros dos últimos dias não carregaram.";
   }
 }
 
@@ -548,7 +523,7 @@ const estreito = window.matchMedia("(max-width: 760px)");
 function capSemana(p: Plantao | null): void {
   const sec = secao("semana");
   if (!p) { sec.hidden = true; return; }
-  const corpo = capitulo("semana", "titulo-semana", "Os últimos 7 dias", "Falhas nos trens e no metrô, chuva e alagamentos.", "");
+  const corpo = capitulo("semana", "titulo-semana", "Os últimos 7 dias", "Trem, metrô e chuva na semana de quem trabalha.", "");
   sec.hidden = false;
   desenharSemana(el("div", { id: "semana-box" }, undefined, corpo), p);
 }
@@ -604,7 +579,8 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
       const [, m, d] = dia.split("-").map(Number);
       el("span", { class: "semana-data" }, hoje ? "Hoje" : `${SEMANA[wd]} ${d} ${MESES[m - 1]}`, cab);
       const n = el("span", {}, undefined, cab);
-      el("span", { class: "semana-n" }, nf(contadas), n);
+      // dia sem registro não é dia sem falha: nunca mostrar zero
+      el("span", { class: "semana-n" }, contadas ? nf(contadas) : "—", n);
       el("span", { class: "semana-rot" }, contaChuva ? (contadas === 1 ? "ocorrência" : "ocorrências") : (contadas === 1 ? "falha" : "falhas"), n);
       const ul = el("ul", {}, undefined, col);
       const LIMITE = 5;
@@ -628,7 +604,7 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
         const b = el("button", { type: "button", class: "oc-mais" }, `Mais ${resto}`, col);
         b.addEventListener("click", () => { ul.querySelectorAll("li[hidden]").forEach((x) => ((x as HTMLElement).hidden = false)); b.remove(); });
       }
-      if (!itens.length) el("p", { class: "semana-vazio" }, "Nenhuma ocorrência.", col);
+      if (!itens.length) el("p", { class: "semana-vazio" }, "Sem registro até agora.", col);
     }
   }
   grade();
@@ -637,71 +613,36 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
 
 /* ------------------------------------------------------------------ trilhos */
 function capTrilhos(t: Trilhos): void {
-  const corpo = capitulo("trilhos", "titulo-trilhos", "Trens e metrô", "Metrô, CPTM e as linhas concedidas a empresas privadas, desde 2019.", "amarelo");
+  const corpo = capitulo("trilhos", "titulo-trilhos", "Trens e metrô", "As linhas entregues a empresas privadas e as que ainda são públicas, desde 2019.", "amarelo");
 
   const op = t.operador;
   const via: Ref = { url: VIA_STATUS, nome: "ViaMobilidade, situação das linhas" };
-  if (op) {
-    const falhas = op.por_linha.reduce((acc, l) => acc + l.episodios, 0);
+  const est = (id: string) => t.curados.estatisticas?.find((e) => e.id === id);
+  const conc = est("tvglobo-falhas-linhas-concedidas-1sem-2026"), l7 = est("tvglobo-falhas-linha-7-1sem-2026"), rede = est("tvglobo-falhas-rede-1sem-2026");
+  if (conc?.comparacao && rede?.comparacao) {
+    const rc: Ref = { url: conc.fonte_url, nome: conc.veiculo }, rr: Ref = { url: rede.fonte_url, nome: rede.veiculo };
     manchete(corpo, {
-      cor: "laranja", pre: "Linhas 8 e 9:", num: [`${nf(op.horas_afetadas, 0)} h`, via], pos: "de circulação prejudicada",
+      cor: "laranja", pre: "Nas linhas entregues a empresas privadas,", num: [`+${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "de falhas em um ano",
       legenda: [
-        "São pelo menos ", [plural(falhas, "falha", "falhas"), via], ` desde ${dataBR(op.periodo[0])}, segundo a ViaMobilidade. A falha típica dura `,
-        [duracao(op.duracao_mediana_min), via], ", e ", [`${nf(op.pct_hora_pico, 0)}%`, via], " começaram na hora do rush.",
+        "Foram ", [nf(conc.valor), rc], " no 1º semestre de 2026, contra ", [nf(conc.comparacao.valor), rc], " um ano antes, pela contagem da TV Globo.",
+        ...(l7?.comparacao ? [" Na Linha 7, entregue à TIC Trens em novembro de 2025, foram de ", [nf(l7.comparacao.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, " para ", [nf(l7.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, "."] : []),
+        " Na rede inteira de trens e metrô, ", [nf(rede.valor), rr], ", contra ", [nf(rede.comparacao.valor), rr], ".",
       ],
     });
+  }
+  if (op) {
+    const falhas = op.por_linha.reduce((acc, l) => acc + l.episodios, 0);
 
-    const mb = bloco(corpo, 7);
-    el("h3", {}, "Falhas por mês", mb);
-    const legM = el("p", { class: "legenda legenda-solta" }, undefined, mb) as HTMLElement;
-    chaveLegenda(legM, "Mês incompleto, levado a 30 dias", "transparent", true);
-    legM.lastElementChild?.querySelector(".chave")?.classList.add("vazada");
-    el("span", {}, "Em branco: sem informação", legM);
-    // no celular, uma linha por vez
-    const abasL = el("div", { class: "abas-linhas", role: "group", "aria-label": "Escolher a linha" }, undefined, mb);
-    const mult = el("div", { class: "multiplos" }, undefined, mb);
-    const figsL: HTMLElement[] = [], botoesL: HTMLButtonElement[] = [];
-    const escolher = (k: number) => {
-      figsL.forEach((f, j) => f.classList.toggle("fora", j !== k));
-      botoesL.forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
-    };
-    const yComum = Math.max(...op.mensal.map((m) => m.por_30_dias ?? 0));
-    for (const pl of op.por_linha) {
-      const meses = op.mensal.filter((m) => m.linha === pl.linha);
-      const f = figura(mult, nomeLinha(pl.linha), `${pl.episodios} falhas, ${nf(pl.horas_afetadas, 0)} h prejudicadas, ${pl.interrupcoes} com circulação interrompida`, {
-        cabecalho: ["Mês", "Dias observados", "Falhas", "Por 30 dias"],
-        linhas: meses.map((m) => [mesCurto(m.mes), m.dias_cobertos, m.episodios, m.por_30_dias === null ? "sem dado" : nf(m.por_30_dias, 1)]),
-      });
-      f.legenda.remove();
-      ligarNumeros(f.fig.querySelector(".grafico-sub"), via);
-      const k = figsL.push(f.fig) - 1;
-      const bt = el("button", { type: "button" }, nomeLinha(pl.linha), abasL) as HTMLButtonElement;
-      bt.addEventListener("click", () => escolher(k));
-      botoesL.push(bt);
-      const s = selo(pl.linha, document.createElement("span"));
-      s.style.cssText += ";width:1.6rem;height:1.6rem;font-size:.8rem;float:left;margin:1px .5rem 0 0";
-      f.fig.querySelector("figcaption")!.prepend(s);
-      const dados: Coluna[] = meses.map((m) => ({
-        rotulo: mesCurto(m.mes), valor: m.por_30_dias, cor: cor("--marca-enfase"),
-        contorno: m.por_30_dias !== null && m.dias_cobertos < 20,
-        titulo: `${mesCurto(m.mes)}, linha ${pl.linha}`,
-        dica: m.por_30_dias === null
-          ? [{ rotulo: "", valor: m.dias_cobertos ? `só ${m.dias_cobertos} dias observados` : "sem informação" }]
-          : [{ rotulo: "Falhas", valor: String(m.episodios) }, { rotulo: "Por 30 dias", valor: nf(m.por_30_dias, 1) }, { rotulo: "Dias observados", valor: String(m.dias_cobertos) }],
-      }));
-      colunas(f.area, dados, { altura: 200, fmt: (v) => nf(v), maxRotulos: 6, yMax: yComum });
-    }
-    escolher(0);
-
-    const bc = bloco(corpo, 5);
-    el("h3", {}, "O que causou as falhas", bc);
+    const bc = bloco(corpo, 7);
+    el("h3", {}, "Linhas 8 e 9: o que falhou", bc);
+    trechos(el("p", { class: "texto" }, undefined, bc), ["Nos avisos da ViaMobilidade, pelo menos ", [plural(falhas, "falha", "falhas"), via], ` desde ${dataBR(op.periodo[0])}.`]);
     const fc = figura(bc, "Falhas por causa, linhas 8 e 9", "Causa dita pela ViaMobilidade. “Não informada”: a empresa não disse.", {
       cabecalho: ["Causa", "Falhas"], linhas: op.causas.map((c) => [c.rotulo, c.episodios]),
     });
     fc.legenda.remove();
     barrasH(fc.area, op.causas.map((c) => ({ rotulo: c.rotulo, valor: c.episodios, cor: cor("--marca-enfase") })));
 
-    const bl = bloco(corpo);
+    const bl = bloco(corpo, 5);
     el("h3", {}, "Todas as falhas", bl);
     const lista = [...op.episodios_lista].sort((a, b) => b.inicio.localeCompare(a.inicio));
     const abre = el("details", { class: "abre-lista" }, undefined, bl);
@@ -711,7 +652,7 @@ function capTrilhos(t: Trilhos): void {
       const li = el("li", {}, undefined, ul);
       li.style.setProperty("--cor-linha", COR_LINHA[e.linha] ?? "#000");
       el("span", { class: "log-titulo" }, `${nomeLinha(e.linha)}: ${ROTULO_GRAVIDADE[e.gravidade] ?? e.gravidade}`, li);
-      el("time", { datetime: e.inicio }, `${dataBR(e.inicio, true)}. Durou ${duracao(e.duracao_min)}${e.duracao_min >= 720 ? " ou mais" : ""}.${e.hora_pico ? " Hora do rush." : ""}`, li);
+      el("time", { datetime: e.inicio }, `${dataBR(e.inicio, true)}.`, li);
       el("p", {}, e.descricao, li);
     };
     lista.forEach(item);
@@ -728,10 +669,10 @@ function capTrilhos(t: Trilhos): void {
     const minus = (s: string) => s.replace(/^(As|A) /, (m) => m.toLowerCase());
     // o rodapé conta, em ordem, as linhas que a CPTM perdeu
     const mudancas: string[] = [`Em ${anos[0].ano}, a CPTM operava as ${linhasTxt(anos[0].linhas).replace(/^Linhas/, "linhas")}.`];
-    cptm.anos.forEach((a, i) => {
-      const antes = i ? cptm.anos[i - 1].linhas : a.linhas;
+    anos.forEach((a, i) => {
+      const antes = i ? anos[i - 1].linhas : a.linhas;
       const sairam = antes.filter((l) => !a.linhas.includes(l));
-      if (sairam.length && !cptm.anos[i - 1]?.obs) mudancas.push(`Em ${a.ano}, ${linhasTxt(sairam).replace(/^Linhas/, "as linhas")} ${sairam.length > 1 ? "deixaram" : "deixou"} a CPTM.`);
+      if (sairam.length && !anos[i - 1]?.obs) mudancas.push(`Em ${a.ano}, ${linhasTxt(sairam).replace(/^Linhas/, "as linhas")} ${sairam.length > 1 ? "deixaram" : "deixou"} a CPTM.`);
       if (a.obs) {
         const foram: string[] = a.obs.match(/\d+/g) ?? [];
         const ficou = a.linhas.filter((l) => !foram.includes(l));
@@ -776,11 +717,12 @@ function capTrilhos(t: Trilhos): void {
     pf.append(".");
   }
 
-  const incTrilhos = cur.itens.filter((i) => i.dominio === "trilhos");
+  // greve é luta de trabalhador e obra é programada: nenhuma das duas entra como incidente
+  const incTrilhos = cur.itens.filter((i) => i.dominio === "trilhos" && i.tipo !== "greve" && i.tipo !== "obra");
   if (incTrilhos.length) {
     const bi = bloco(corpo, iqs?.linhas.length ? 7 : undefined);
     bi.id = "incidentes-trilhos";
-    el("h3", {}, "Incidentes graves desde 2019", bi);
+    el("h3", {}, "Incidentes desde 2019", bi);
     el("p", { class: "nota" }, "Casos noticiados pela imprensa.", bi);
     const lst = el("ul", { class: "log" }, undefined, bi);
     const ordenados = [...incTrilhos].sort((a, b) => b.data.localeCompare(a.data));
@@ -809,7 +751,7 @@ function capTrilhos(t: Trilhos): void {
 
 /* ------------------------------------------------------------------ segurança */
 function capSeguranca(s: Seguranca): void {
-  const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Pessoas mortas por policiais em serviço e de folga, segundo a Secretaria da Segurança Pública.", "rosa");
+  const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Quem a polícia de São Paulo matou, em serviço e de folga, pelas contas da própria Secretaria da Segurança Pública.", "rosa");
   const sspTri: Ref = { url: s.fontes[0].url, nome: s.fontes[0].nome ?? "SSP-SP" };
   const sspMes: Ref = s.fontes[1] ? { url: s.fontes[1].url, nome: s.fontes[1].nome ?? "SSP-SP" } : sspTri;
   const antes = s.serie_anual.filter((a) => a.completo && a.ano >= 2019 && a.ano <= 2022);
@@ -828,8 +770,6 @@ function capSeguranca(s: Seguranca): void {
   const c = s.comparacao_baseline;
   const box = el("div", { class: "destaque" }, undefined, tx);
   comDados(el("p", {}, undefined, box), c.texto, sspTri);
-  const claro = c.veredito === "aumento" || c.veredito === "queda";
-  el("p", { class: "nota" }, claro ? "É pouco provável que essa diferença seja acaso." : "A diferença é pequena demais para descartar o acaso.", box);
 
   const anos = s.serie_anual;
   const ultimoCompleto = [...anos].reverse().find((a) => a.completo)!;
@@ -873,23 +813,6 @@ function capSeguranca(s: Seguranca): void {
     { id: "h", nome: "Assassinatos", cor: cor("--serie-azul"), valores: idxH, rotuloFinal: `Assassinatos: ${nf(idxH[idxH.length - 1], 0)}` },
   ], { fmt: (v) => nf(v, 0), referencia: { valor: 100, rotulo: "" }, faixa: i2023 >= 0 ? { de: i2023, ate: rot.length - 1, rotulo: "Governo Tarcísio" } : undefined, yMin: 0 });
 
-  const bb = bloco(corpo, 7);
-  el("h3", {}, "Baixada Santista", bb);
-  comDados(el("p", { class: "texto" }, undefined, bb), s.baixada.texto, sspTri);
-  const bs = s.baixada.serie;
-  const rotB = bs.map((b) => tri(b.periodo));
-  const iMax = bs.reduce((im, b, i) => (b.participacao_pct > bs[im].participacao_pct ? i : im), 0);
-  const iB23 = bs.findIndex((b) => b.periodo.startsWith("2023"));
-  const f3 = figura(bb, "Parcela das mortes pela polícia que aconteceu na Baixada Santista", "Por trimestre, em % das mortes pela polícia no estado",
-    { cabecalho: ["Trimestre", "Baixada", "Estado", "%"], linhas: bs.map((b) => [tri(b.periodo), b.mortos, b.estado, nf(b.participacao_pct, 1)]) });
-  f3.legenda.remove();
-  linhas(f3.area, rotB, [{ id: "b", nome: "Baixada Santista", cor: cor("--serie-vermelha"), valores: bs.map((b) => b.participacao_pct) }], {
-    fmt: (v) => `${nf(v, 0)}%`, yMin: 0, maxRotulos: 6,
-    referencia: { valor: s.baixada.participacao_base_pct, rotulo: `média 2019–2022: ${nf(s.baixada.participacao_base_pct, 1)}%`, noFim: true },
-    faixa: iB23 >= 0 ? { de: iB23, ate: bs.length - 1, rotulo: "Governo Tarcísio" } : undefined,
-    destaques: [{ serie: "b", i: iMax, texto: `${tri(bs[iMax].periodo)}: ${nf(bs[iMax].participacao_pct, 1)}%` }],
-  });
-
   notas(bloco(corpo), "Como contamos", s.notas, s.fontes.map((f) => ({ ...f, veiculo: f.veiculo ?? f.nome ?? f.url })));
 }
 
@@ -906,7 +829,7 @@ function carimbosDoAto(a: Ato): string[] {
 const situacao = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/Justica/g, "Justiça").replace(/concluido/g, "concluído");
 
 function capAtos(a: Atos): void {
-  const corpo = capitulo("atos", "titulo-atos", "Decisões", "Leis, decretos, concessões e reajustes que mexeram com a vida de quem mora em São Paulo.", "papel");
+  const corpo = capitulo("atos", "titulo-atos", "Canetadas", "Privatizações, operações policiais, despejos, cortes e reajustes do governo e da sua base desde 2023.", "papel");
 
   const filtros = el("div", { class: "filtros", role: "group", "aria-label": "Filtrar decisões" }, undefined, corpo);
   let categoria = "";
@@ -1083,7 +1006,7 @@ function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined)
   const sec = secao("placar");
   sec.replaceChildren();
   if (!P) { sec.hidden = true; return; }
-  el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Desde 1º de janeiro de ${P.desde.slice(0, 4)}`, sec);
+  el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Quem paga a conta desde 1º de janeiro de ${P.desde.slice(0, 4)}`, sec);
   const lista = el("ul", { class: "placar-lista" }, undefined, sec);
 
   placa(lista, { id: "policia", cor: "rosa", num: [nf(P.policia.total), P.policia.fonte],
@@ -1126,7 +1049,7 @@ function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined)
     const u = r.ultimo;
     const dia: Trecho = u.url ? [dataBR(u.data), { url: u.url, nome: u.veiculo ?? "imprensa" }] : dataBR(u.data);
     placa(lista, { id: "trilhos", cor: "amarelo", pre: "Pelo menos", num: [nf(r.total), "#incidentes-trilhos"],
-      rotulo: "acidentes graves em trens e metrô",
+      rotulo: "acidentes em trens e metrô",
       legenda: [`${tipos.charAt(0).toUpperCase()}${tipos.slice(1)}. O mais recente: `, dia,
         u.linhas.length ? `, ${u.linhas.length > 1 ? "nas" : "na"} ${linhasTxt(u.linhas)}.` : "."] });
   }

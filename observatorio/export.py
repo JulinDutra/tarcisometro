@@ -46,7 +46,7 @@ def _plantao_recente() -> dict | None:
         c = d["contador"]
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if datetime.now(atualizado.tzinfo) - atualizado > timedelta(hours=24) or c.get("dias_sem_falha") is None:
+    if datetime.now(atualizado.tzinfo) - atualizado > timedelta(hours=24) or c.get("falhas_7d") is None:
         return None
     return c
 
@@ -57,21 +57,22 @@ def run() -> dict:
     seg, tri = caps["seguranca"], caps["trilhos"]
     op = tri.get("operador") or {}
     plantao = _plantao_recente()
+    # só o que foi registrado: dia sem registro não é dia sem falha (ROTINA_DE_PUBLICACAO.md)
     if plantao:
-        sem_falha = {"id": "dias_sem_falha", "valor": plantao["dias_sem_falha"],
-                     "rotulo": "dias sem falha nos trens e no metrô da Grande SP",
-                     "detalhe": (plantao.get("ultima") or {}).get("titulo", "")}
+        falhas = {"id": "falhas_7d", "valor": plantao["falhas_7d"],
+                  "rotulo": "falhas nos trens e no metrô da Grande SP em 7 dias, pelo menos",
+                  "detalhe": (plantao.get("ultima") or {}).get("titulo", "")}
     else:
-        sem_falha = {"id": "dias_sem_falha", "valor": op.get("dias_desde_ultima_falha"),
-                     "rotulo": "dias sem falha nas linhas 8 e 9",
-                     "detalhe": (op.get("ultima_falha") or {}).get("descricao", "")}
+        falhas = {"id": "falhas_linhas_8_9", "valor": op.get("episodios"),
+                  "rotulo": "falhas nas linhas 8 e 9 desde " + str((op.get("periodo") or [""])[0]),
+                  "detalhe": (op.get("ultima_falha") or {}).get("descricao", "")}
     resumo = {
         "gerado_em": datetime.now().isoformat(timespec="seconds"),
         "governador": config.GOVERNADOR,
         "mandato_inicio": config.MANDATO_INICIO.isoformat(),
         "dias_de_mandato": (hoje - config.MANDATO_INICIO).days,
         "contadores": [
-            sem_falha,
+            falhas,
             {"id": "horas_por_morte", "valor": seg["kpis"]["horas_por_morte"],
              "rotulo": f"horas entre uma morte pela polícia e outra, em {seg['kpis']['ultimo_ano_completo']}",
              "detalhe": seg["manchete_sub"]},

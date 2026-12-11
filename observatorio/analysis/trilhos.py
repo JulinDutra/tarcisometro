@@ -99,7 +99,7 @@ def _camada_operador() -> dict | None:
             recorde = {"dias": len(meio), "de": str(d1), "ate": str(d2)}
 
     return {
-        "recorde_dias_sem_falha": recorde,
+        "maior_intervalo_entre_registros": recorde,
         "fonte": "Histórico de status publicado pela ViaMobilidade (Motiva) + cópias do Internet Archive",
         "linhas_cobertas": sorted(dias),
         "periodo": [str(min(min(d) for d in dias.values())), str(cobertura_ate)],
@@ -107,7 +107,7 @@ def _camada_operador() -> dict | None:
         "episodios": n_ep,
         # dias-linha por episódio: "uma falha a cada X dias, em cada linha"
         "a_cada_dias": round(sum(len(d) for d in dias.values()) / n_ep, 1) if n_ep else None,
-        "dias_desde_ultima_falha": dias_desde if cobertura_ate >= (hoje.date() - timedelta(days=2)) else None,
+        "dias_desde_a_ultima_registrada": dias_desde if cobertura_ate >= (hoje.date() - timedelta(days=2)) else None,
         "ultima_falha": {"momento": ultimo.isoformat(), "linha": ep.loc[ep.inicio.idxmax(), "linha"],
                          "descricao": ep.loc[ep.inicio.idxmax(), "descricao"]},
         "duracao_mediana_min": dur_med,
@@ -218,6 +218,8 @@ def _cptm_oficial(estat: list[dict]) -> dict | None:
             }.get(c.veredito, "A diferença é pequena demais para dizer que melhorou ou piorou."))
             comparacao = {"razao": c.razao, "ic95": c.ic95, "veredito": c.veredito}
     internas = [a for a in anos if a["internas"] is not None and a["completo"]]
+    # só anos com as mesmas linhas do último: 2019 tinha 7 linhas, 2025 tem 5
+    internas = [a for a in internas if internas and a["linhas"] == internas[-1]["linhas"]]
     if len(internas) >= 2:
         texto.append(f"Por falha da própria CPTM (sinalização, energia, trem, via), foram {internas[0]['internas']} "
                      f"em {internas[0]['ano']} e {internas[-1]['internas']} em {internas[-1]['ano']}. O resto vem de "
@@ -246,10 +248,11 @@ def build() -> dict:
     cur = _camada_curada()
 
     if op:
-        manchete = (f"Linhas 8 e 9: {fmt.n(op['episodios'])} falhas em {fmt.n(op['dias_cobertos'])} dias com registro. "
-                    f"Uma a cada {fmt.n(op['a_cada_dias'], 1)} dias, por linha.")
-        sub = (f"Somadas, {fmt.n(op['horas_afetadas'])} horas de circulação prejudicada. "
-               f"{fmt.pct(op['pct_hora_pico'])} começaram na hora do rush.")
+        # Os avisos guardados não cobrem todos os dias: a conta é um piso, nunca uma frequência.
+        ini = op["periodo"][0]
+        manchete = (f"Linhas 8 e 9: pelo menos {fmt.n(op['episodios'])} falhas desde "
+                    f"{ini[8:10]}/{ini[5:7]}/{ini[:4]}, segundo a ViaMobilidade.")
+        sub = ""
     else:
         manchete, sub = "Linhas 8 e 9: histórico ainda não coletado.", ""
 
@@ -266,6 +269,6 @@ def build() -> dict:
             "Falha: qualquer aviso da ViaMobilidade que não seja de operação normal, fim de operação, obra ou evento programado.",
             "Avisos seguidos sobre o mesmo problema contam como uma falha só, mesmo que a linha normalize e o problema volte em até 30 minutos.",
             "A duração vai até o aviso de operação normal, com teto de 12 horas.",
-            "Dias sem informação não contam como dias sem falha.",
+            "Só entram na conta os dias com os avisos da ViaMobilidade disponíveis.",
         ],
     }

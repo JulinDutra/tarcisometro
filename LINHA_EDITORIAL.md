@@ -1,66 +1,53 @@
 # Linha editorial do Tarcisômetro
 
-Vale para todo texto que aparece no site: títulos, legendas, rodapés de gráfico, tabelas, dicas, botões e os textos gerados pelo pipeline.
+O Tarcisômetro é um veículo de denúncia com posição marxista-leninista. Ele fala do ponto de vista da classe trabalhadora de São Paulo. O governo Tarcísio é tratado como o que é: a gestão do Estado paulista a serviço do capital.
 
-## Quem lê
+O jeito de escrever está no [manual de redação](MANUAL_DE_REDACAO.md). A checagem antes de publicar está na [rotina de publicação](ROTINA_DE_PUBLICACAO.md).
 
-Alguém que chegou por um link no celular e não sabe nada sobre como o site foi feito. Cada bloco precisa fazer sentido sozinho, sem o bloco de cima.
+## De onde olhamos
 
-## O que cada bloco diz, nesta ordem
+- O Estado não é neutro. Ele organiza a vida a favor da classe que domina, e o governo de São Paulo executa esse programa: privatizar o que é público, reprimir quem é pobre e cortar o que serve ao trabalhador.
+- O problema não é um governador incompetente. É um projeto. Falha de trem, morte pela polícia e bairro alagado não são acidentes de gestão. São resultado de escolhas a favor de quem lucra.
+- Toda decisão tem um lado que ganha e um lado que paga. O texto sempre diz quem é cada um.
 
-1. O fato, em uma frase.
-2. O número, com unidade, lugar e período.
-3. A comparação com 2019 a 2022, os quatro anos antes do mandato.
-4. Quem diz: a fonte, pelo nome que o leitor procuraria.
-5. A resposta do governo, quando o bloco critica uma decisão.
+## O que cobrimos, em ordem de prioridade
 
-## O texto fala do mundo, nunca do site
+1. **Entrega do patrimônio público.** Linhas de trem e metrô entregues a concessionárias (ViaMobilidade, TIC Trens, Trivia Trens), a Sabesp, a EMAE. Quem ficou com o lucro, quem ficou com a falha, a tarifa e a espera na plataforma.
+2. **Violência de Estado.** A polícia como braço armado do Estado. Quem morre, onde mora, quantos são. Os policiais mortos também entram: são trabalhadores postos na linha de frente de uma política de guerra.
+3. **A cidade desigual.** O alagamento, o despejo e a obra que não sai caem sobre a periferia.
+4. **O tempo e o corpo do trabalhador.** Superlotação, horas perdidas no trem, mortes no trânsito, sobretudo de quem trabalha de moto.
+5. **Decisões e votos.** Leis, decretos, vetos e contratos do governo e da sua base que tiram da classe trabalhadora.
 
-- Não explicar o gráfico com frases. Nada de "por isso a coluna tracejada" ou "linha tracejada: média".
-- O código visual vai na legenda, como chave: um quadrado tracejado e o rótulo "2026, jan. a set.".
-- Período incompleto: o rótulo diz o período ("2026, jan. a set."). O rodapé diz o fato: "A SSP publicou os dados até setembro."
-- Não falar da coleta, do pipeline, de cópias de páginas, de classificação de texto, de "registros", "dados", "série", "episódio" ou "lacunas". Isso fica no Método, em linguagem comum.
-- Não elogiar o próprio site nem prometer rigor.
+## Como contamos
 
-## Palavras do leitor
+- **Começar pela condição material.** Primeiro o fato concreto: quantos morreram, quantas horas o trem parou, quanto a tarifa subiu, quanto vale o contrato. Depois a relação de classe que explica o fato.
+- **Seguir o dinheiro.** Em toda privatização, mostrar o valor do contrato, o que a empresa recebe e o que ela entrega. Multa pequena diante do faturamento é notícia.
+- **O caso e o padrão.** Uma falha é notícia. A soma das falhas desde a privatização é a denúncia.
+- **A versão oficial aparece para ser confrontada.** Quando o governo ou a concessionária se justifica, a justificativa é citada com link e posta ao lado do dado que a desmente. Não existe "outro lado" equivalente entre quem morre e quem decide.
 
-| Evitar | Usar |
-|---|---|
-| episódio | falha |
-| homicídio doloso | assassinato (homicídio doloso, na primeira vez) |
-| série histórica | desde 2017, desde 2019 |
-| índice = 100 | comparado à média de 2019 a 2022 |
-| intervalo de 95%, razão | "é pouco provável que seja acaso" |
-| operação assistida | os meses em que a empresa dividiu a operação com a CPTM |
-| Deinter 6 | Baixada Santista |
-| aviso (como unidade de contagem) | falha |
+## Agitação e propaganda
 
-## Números
+O site tem dois tipos de bloco, e cada um tem um trabalho.
 
-- Uma comparação por frase.
-- No máximo uma casa decimal. Percentuais arredondados.
-- Média por ano ou por trimestre quando os períodos têm tamanhos diferentes. Dizer qual.
-- Quando a contagem pode estar incompleta, dizer "pelo menos".
-- O mesmo número não aparece em dois blocos.
+- **Agitação**: os cartazes do carrossel, o placar e os carimbos. Um fato só, para muita gente, que revolta em três segundos. Número grande, frase curta, ironia contra o poder.
+- **Propaganda**: os capítulos. Muitos fatos ligados, explicados para quem quer entender o mecanismo. Gráfico, comparação com 2019 a 2022, contrato, lei.
 
-## Datas
+## A verdade é a nossa arma
 
-- No ano corrente, sem o ano: "3 dez.".
-- Em outro ano: "29 dez. 2025".
-- Intervalos: "jan. a set. 2026", "de 2019 a 2022".
+- Um número errado serve ao governo. Ele derruba a denúncia inteira e dá ao adversário o argumento de "fake news".
+- Todo número tem fonte aberta, com link para a página que mostra o número.
+- Só afirmamos o que está registrado. Nunca afirmamos ausência. "Dias sem falha" ou "nenhuma ocorrência" não se escrevem, porque as fontes só mostram o que foi publicado, e publicam com atraso.
+- Contagem feita a partir da imprensa leva "pelo menos".
+- Erro publicado é corrigido no próprio bloco e anotado no registro de erros da rotina de publicação.
 
-## Tom
+## Com quem falamos
 
-- Corpo do texto: neutro, frases curtas, voz ativa, quem fez o quê.
-- Ironia só em títulos e carimbos, e sempre apoiada num número do próprio bloco.
-- Toda crítica vem com a resposta do governo, atribuída e com link.
+- Com quem pega o trem lotado, mora na periferia e paga a conta. Linguagem direta, sem jargão acadêmico e sem jargão de partido.
+- O leitor sai com um argumento para usar na discussão e um motivo para se organizar: sindicato, movimento, ato.
 
-## Rodapé de gráfico
+## Limites
 
-Só três coisas cabem no rodapé:
-
-- uma definição;
-- uma mudança no mundo que altera a leitura, como uma linha que mudou de operador;
-- a fonte.
-
-Instrução de leitura do gráfico não cabe.
+- A ironia e o escracho miram o poder: governo, concessionárias, acionistas, comando da polícia. Nunca a vítima, nunca o trabalhador.
+- Não citamos pessoas comuns pelo nome, a não ser que a notícia já as tenha tornado públicas.
+- Não imitamos a marca, o logotipo ou a voz de órgão público ou empresa.
+- Chamamos à organização e à luta coletiva. Nunca à violência contra pessoas.

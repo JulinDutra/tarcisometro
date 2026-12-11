@@ -7,7 +7,7 @@
     "categoria": "seguranca",
     "tipo": "politica_publica",
     "resumo": "Tarcísio de Freitas nomeou Guilherme Derrite para a Secretaria da Segurança Pública no início do governo, em 2023; Derrite deixou o cargo em 1º de dezembro de 2025 para disputar o Senado. Em dezembro de 2024 o governador admitiu que seu discurso sobre segurança pode ter pesado na alta da violência policial e disse se arrepender de ter resistido às câmeras corporais.",
-    "impacto": "As mortes por intervenção policial no estado passaram de 504 em 2023 para 813 em 2024 (alta de 61,31%), enquanto o país registrou queda de 4,02%, segundo o Mapa da Segurança Pública citado pela CNN; em 2025 foram 834 casos, segundo dados da SSP. O Instituto Sou da Paz afirmou que a gestão foi marcada por aumento do uso da força e da letalidade.",
+    "impacto": "As mortes por intervenção policial no estado passaram de 504 em 2023 para 813 em 2024 (alta de 61,31%), enquanto o país registrou queda de 4,02%, segundo o Mapa da Segurança Pública citado pela CNN. O Instituto Sou da Paz afirmou que a gestão foi marcada por aumento do uso da força e da letalidade.",
     "numeros": [
       {
         "rotulo": "Mortes por intervenção policial em 2023",
@@ -26,12 +26,6 @@
         "valor": 61.31,
         "unidade": "%",
         "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/mapa-da-violencia-mortes-por-letalidade-policial-crescem-61-em-sp/"
-      },
-      {
-        "rotulo": "Mortes por intervenção policial em 2025",
-        "valor": 834,
-        "unidade": "mortes",
-        "fonte_url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/letalidade-policial-em-sp-cresce-em-2025-e-registra-834-casos/"
       }
     ],
     "contraponto": "A SSP afirmou que todas as mortes são investigadas pelas polícias, corregedorias, MP e Judiciário, citou queda de 37,7% nesses casos no início de 2025 e disse que 463 PMs foram presos e 318 demitidos ou expulsos na gestão.",
@@ -1300,7 +1294,7 @@
         "fonte_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/"
       }
     ],
-    "contraponto": "O governo afirmou que, sem a privatização e o uso do fundo, o aumento necessário para cobrir os investimentos seria de 20,84% e que a tarifa da Sabesp privada fica abaixo do que seria cobrado pela estatal.",
+    "contraponto": "O governo afirmou que, sem os R$ 4 bilhões do Fausp, a tarifa teria de subir 20,84% para cobrir os investimentos da empresa, e que a alta seria maior se a Sabesp não tivesse sido privatizada.",
     "contraponto_url": "https://investidor10.com.br/noticias/conta-de-agua-mais-cara-sabesp-sbsp3-vai-aplicar-reajuste-medio-de-6-2-em-2027-124192/",
     "status": "em vigor",
     "fontes": [
