@@ -31,7 +31,7 @@ export function capMetodo(s: Seguranca, p: Plantao | null): void {
     "Só a CPTM publica uma contagem anual de paralisações desde 2019. O Metrô e as empresas privadas não publicam nada comparável.",
     "Alagamentos entram na lista dos últimos 7 dias, mas a drenagem urbana é, na maior parte, responsabilidade das prefeituras.",
     "Em janeiro de 2023, a SSP passou a contar os feminicídios por outro sistema. A comparação com os anos anteriores atravessa essa troca.",
-    "Nos crimes contra pessoas LGBT, a polícia raramente marca no boletim de ocorrência que o crime foi motivado por homofobia ou transfobia, segundo o Metrópoles.",
+    "A SSP não publica, mês a mês, os casos de racismo nem os crimes contra pessoas LGBT. Para pessoas LGBT, o número mais recente de 2026 é o das denúncias ao Disque 100, do governo federal, que não são boletins de ocorrência.",
   ], 4);
 }
 

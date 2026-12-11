@@ -289,6 +289,25 @@ main { overflow-x: clip; }
   .placa-num { font-size: 3.1rem; }
 }
 
+/* ------------------------------------------------------------------ contas antes e depois (água e luz)
+   O valor de antes fica pequeno e riscado de giz; o de depois, enorme, na cor do capítulo. */
+.contas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.conta { background: var(--tinta); color: #fff; padding: clamp(1.1rem, 2vw, 1.8rem) clamp(1.1rem, 2.4vw, 2.2rem); clip-path: var(--rasgo); }
+.conta:nth-child(odd) { rotate: -0.4deg; }
+.conta:nth-child(even) { rotate: 0.3deg; }
+.conta-rotulo { margin: 0; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 0.9; font-size: clamp(1.8rem, 3vw, 3rem); }
+.conta-recorte { margin: 0.35rem 0 1rem; font-size: 0.95rem; color: #cfcfcf; }
+.conta-valores { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem clamp(1rem, 2.5vw, 2.4rem); }
+.conta-valores p { margin: 0; display: flex; flex-direction: column; font-weight: 900; font-stretch: 62%; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.conta-quando { font-size: 1rem; font-weight: 800; font-stretch: 100%; line-height: 1.2; margin-bottom: 0.3rem; color: #cfcfcf; }
+.conta-antes { font-size: clamp(2.4rem, 4vw, 3.8rem); color: #a9a9a9; }
+.conta-antes .dado { text-decoration-line: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--carimbo); }
+.conta-depois { font-size: clamp(4rem, 8vw, 7.5rem); color: var(--azul); }
+.conta-depois .dado { color: inherit; }
+.conta-legenda { margin: 1rem 0 0; font-size: 0.98rem; line-height: 1.42; max-width: 52ch; }
+.conta .dado-fonte { color: var(--tinta); }
+.fatos { margin-top: clamp(1.4rem, 2.6vw, 2.4rem); }
+
 /* ------------------------------------------------------------------ abas das linhas (celular) */
 .abas-linhas { display: none; gap: 6px; margin: 0.2rem 0 0.8rem; }
 .abas-linhas button { flex: 1 1 0; background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); padding: 0.55rem 0.4rem; white-space: nowrap; min-height: 2.75rem; font: 800 0.95rem/1.2 var(--fonte); cursor: pointer; }
@@ -313,6 +332,8 @@ main { overflow-x: clip; }
 nav .ed-trilhos { --ed: var(--amarelo); }
 nav .ed-seguranca { --ed: var(--rosa); }
 nav .ed-atos { --ed: #fff; }
+nav .ed-saude { --ed: var(--laranja); }
+nav .ed-agua-luz { --ed: var(--azul); }
 .topo nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 @media (max-width: 760px) {
   .barra-marca { display: none; }
@@ -344,7 +365,7 @@ nav .ed-atos { --ed: #fff; }
 }
 .cap-faixa .credito { top: 0.7rem; bottom: auto; right: var(--borda); background: rgba(0, 0, 0, 0.7); color: #d6d6d6; }
 @media (max-width: 1100px) {
-  .slide .foto {
+  :is(.slide, .manchete) .foto {
     -webkit-mask-image: linear-gradient(200deg, #000 10%, rgba(0, 0, 0, 0.45) 40%, transparent 65%);
     mask-image: linear-gradient(200deg, #000 10%, rgba(0, 0, 0, 0.45) 40%, transparent 65%);
   }

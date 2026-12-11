@@ -25,7 +25,7 @@ export class Semana {
   desenhar(p: Plantao | null): void {
     const sec = secao("semana");
     if (!p) { sec.hidden = true; return; }
-    const corpo = capitulo("semana", "titulo-semana", "Os últimos 7 dias", "Trem, metrô e chuva na semana de quem trabalha.", "");
+    const corpo = capitulo("semana", "titulo-semana", "Os últimos 7 dias", "", "");
     sec.hidden = false;
     this.montar(el("div", { id: "semana-box" }, undefined, corpo), p);
   }

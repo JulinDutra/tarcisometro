@@ -48,7 +48,7 @@ export class PlantaoAoVivo {
     this.contador.desenhar(p, operador);
     if (p.atualizado === this.versao) return;
     this.versao = p.atualizado;
-    placar.desenhar(undefined, p.placar);
+    placar.desenhar(undefined, p.placar ? { ...p.placar, atualizado: p.atualizado } : undefined);
     if (p.status.length) desenharQuadro(p.status, p.atualizado); else void quadroSoMetro();
     semana.desenhar(p);
   }

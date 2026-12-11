@@ -4,6 +4,7 @@ import { comDados, trechos } from "../citacao";
 import { cor, el, link } from "../dom";
 import { dataBR, nf, plural, ponto } from "../formato";
 import { INTERNET_ARCHIVE, VIA_MOBILIDADE_8_9 } from "../fontes";
+import { FOTOS } from "../fotos";
 import { corDaLinha, linhasTxt, mesmaEmpresa, nomeLinha, ROTULO_GRAVIDADE } from "../linhas";
 import { bloco, capitulo, corDoGoverno, legendaGovernos, manchete, notas } from "../pecas";
 import type { Episodio, Incidente, Operador, Ref, Trecho, Trilhos } from "../tipos";
@@ -30,7 +31,7 @@ function mancheteFalhas(corpo: HTMLElement, t: Trilhos): void {
   if (!conc?.comparacao || !rede?.comparacao) return;
   const rc: Ref = { url: conc.fonte_url, nome: conc.veiculo }, rr: Ref = { url: rede.fonte_url, nome: rede.veiculo };
   manchete(corpo, {
-    cor: "amarelo", pre: "Sob Tarcísio, as falhas nas linhas privatizadas de trem e metrô cresceram", num: [`${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "em um ano",
+    cor: "amarelo", foto: FOTOS.trensFalhas, pre: "Sob Tarcísio, as falhas nas linhas privatizadas de trem e metrô cresceram", num: [`${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "em um ano",
     legenda: [
       "Foram ", [nf(conc.valor), rc], " no 1º semestre de 2026, contra ", [nf(conc.comparacao.valor), rc], " um ano antes, pela contagem da TV Globo.",
       ...(l7?.comparacao ? [" Na Linha 7, que Tarcísio entregou à TIC Trens em novembro de 2025, foram de ", [nf(l7.comparacao.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, " para ", [nf(l7.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, "."] : []),

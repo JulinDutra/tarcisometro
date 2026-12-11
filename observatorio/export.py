@@ -11,6 +11,7 @@ from datetime import date, datetime, timedelta
 from . import config, storage
 from .analysis import atos, placar, seguranca, trilhos
 from .arquivos import ler_json, publicar_json
+from .sources import curated
 
 
 def _qualidade() -> dict:
@@ -74,5 +75,6 @@ def run() -> dict:
     for nome, cap in caps.items():
         publicar_json(nome, cap)
     publicar_json("resumo", resumo)
+    publicar_json("servicos", {"capitulos": curated.load("servicos", registrar=False)})
     publicar_json("qualidade", _qualidade())
     return resumo

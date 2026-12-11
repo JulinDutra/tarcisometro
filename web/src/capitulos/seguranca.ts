@@ -1,23 +1,15 @@
-// Polícia: quem a polícia de Tarcísio matou, pelas contas da SSP do próprio governo.
+// Segurança pública: quem a polícia de Tarcísio matou, pelas contas da SSP do próprio governo.
 import { chaveLegenda, colunas, figura } from "../charts";
-import { comDados } from "../citacao";
-import { el } from "../dom";
+import { FOTOS } from "../fotos";
 import { MESES, MESES_LONGOS, nf } from "../formato";
 import { ANO_POSSE, bloco, capitulo, corDoGoverno, legendaGovernos, manchete, notas } from "../pecas";
 import type { Ano, Ref, Seguranca } from "../tipos";
 
 export function capSeguranca(s: Seguranca): void {
-  const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Quem a polícia de Tarcísio matou, em serviço e de folga, pelas contas da Secretaria da Segurança Pública do próprio governo.", "rosa");
+  const corpo = capitulo("seguranca", "titulo-seguranca", "Segurança pública", "Quem a polícia de Tarcísio matou, pelas contas da Secretaria da Segurança Pública do próprio governo.", "rosa");
   const sspTri: Ref = { url: s.fontes[0].url, nome: s.fontes[0].nome ?? "SSP-SP" };
-  const sspMes: Ref = s.fontes[1] ? { url: s.fontes[1].url, nome: s.fontes[1].nome ?? "SSP-SP" } : sspTri;
+  // o cartaz e, embaixo, os dois gráficos na mesma linha
   mancheteMortes(corpo, s, sspTri);
-
-  // três blocos curtos lado a lado; embaixo, os dois gráficos na mesma linha
-  const tx = el("div", { class: "texto texto-tres" }, undefined, corpo);
-  for (const p of s.texto) comDados(el("p", {}, undefined, tx), p, /homic/i.test(p) && !/polícia matou/i.test(p) ? sspMes : sspTri);
-  const box = el("div", { class: "destaque" }, undefined, tx);
-  comDados(el("p", {}, undefined, box), s.comparacao_baseline.texto, sspTri);
-
   mortesPorAno(corpo, s.serie_anual);
   mortesPorAssassinato(corpo, s.serie_anual.filter((a) => a.completo));
   notas(bloco(corpo), "Como contamos", s.notas, s.fontes.map((f) => ({ ...f, veiculo: f.veiculo ?? f.nome ?? f.url })));
@@ -30,7 +22,7 @@ function mancheteMortes(corpo: HTMLElement, s: Seguranca, ssp: Ref): void {
   const media = antes.reduce((acc, a) => acc + a.mortos, 0) / antes.length;
   const pct = Math.round((ult.mortos / media - 1) * 100);
   manchete(corpo, {
-    cor: "rosa", pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, ssp],
+    cor: "rosa", foto: FOTOS.choque, pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, ssp],
     pos: "em relação à média de antes do mandato",
     legenda: ["De 2019 a 2022, a média foi de ", [`${nf(Math.round(media))} mortes`, ssp], " por ano."],
   });
@@ -53,7 +45,7 @@ function mortesPorAno(corpo: HTMLElement, anos: Ano[]): void {
     valor: a.mortos,
     cor: corDoGoverno(a.ano),
     contorno: !a.completo,
-    rotuloDireto: a === menor || a === parcial ? nf(a.mortos) : undefined,
+    rotuloDireto: a === menor ? nf(a.mortos) : undefined,
     titulo: `${a.ano}${a.completo ? "" : `, ${periodoParcial}`}, ${a.governo}`,
     dica: [{ rotulo: "Mortos", valor: nf(a.mortos) }, { rotulo: "PM em serviço", valor: nf(a.pm_servico) }, { rotulo: "PM de folga", valor: nf(a.pm_folga) }, { rotulo: "Polícia Civil", valor: nf(a.pc) }],
   })), { altura: 300 });
@@ -72,7 +64,7 @@ function mortesPorAssassinato(corpo: HTMLElement, completos: Ano[]): void {
     rotulo: String(a.ano),
     valor: razao(a),
     cor: corDoGoverno(a.ano),
-    rotuloDireto: a === menorRazao ? nf(razao(a), 1) : undefined,
+    rotuloDireto: a === menorRazao || a === completos[completos.length - 1] ? nf(razao(a), 1) : undefined,
     titulo: `${a.ano}, ${a.governo}`,
     dica: [{ rotulo: "Para cada 100 assassinatos", valor: nf(razao(a), 1) }, { rotulo: "Mortes pela polícia", valor: nf(a.mortos) }, { rotulo: "Vítimas de assassinato", valor: nf(a.vitimas_homicidio) }],
   })), { altura: 300, fmt: (v) => nf(v, 0) });

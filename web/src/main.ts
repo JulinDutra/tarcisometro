@@ -5,6 +5,7 @@ import { capAtos } from "./capitulos/atos";
 import { capMetodo } from "./capitulos/metodo";
 import { PlacarDoMandato } from "./capitulos/placar";
 import { capSeguranca } from "./capitulos/seguranca";
+import { capServico, type Servico } from "./capitulos/servicos";
 import { Semana } from "./capitulos/semana";
 import { capTrilhos } from "./capitulos/trilhos";
 import { ligarAjusteDaFonte } from "./citacao";
@@ -18,18 +19,25 @@ import type { Atos, Resumo, Seguranca, Trilhos } from "./tipos";
 async function iniciar(): Promise<void> {
   ligarAjusteDaFonte();
   try {
-    const [resumo, trilhos, seg, atos, plantao] = await Promise.all([
+    const [resumo, trilhos, seg, atos, plantao, servicos] = await Promise.all([
       carregar<Resumo>("resumo"), carregar<Trilhos>("trilhos"), carregar<Seguranca>("seguranca"), carregar<Atos>("atos"), carregarPlantao(),
+      carregar<{ capitulos: Servico[] }>("servicos").catch(() => ({ capitulos: [] as Servico[] })),
     ]);
     const placar = new PlacarDoMandato();
     const semana = new Semana();
     abertura(resumo, atos, seg);
-    placar.desenhar(resumo.placar, plantao?.placar);
+    placar.desenhar(resumo.placar, plantao?.placar ? { ...plantao.placar, atualizado: plantao.atualizado } : undefined);
     semana.desenhar(plantao);
     capTrilhos(trilhos);
     capSeguranca(seg);
+    servicos.capitulos.forEach(capServico);
     capAtos(atos);
     capMetodo(seg, plantao);
+    // atalho só para capítulo que está na página
+    document.querySelectorAll<HTMLAnchorElement>(".topo nav a").forEach((a) => {
+      const alvo = document.getElementById(a.hash.slice(1));
+      a.hidden = !alvo || alvo.hidden;
+    });
     barraFixa();
     secao("gerado-em").textContent = `Dados atualizados em ${ponto(dataBR(resumo.gerado_em, true))}`;
     const vivo = new PlantaoAoVivo({ operador: trilhos.operador, placar, semana });

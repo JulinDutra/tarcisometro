@@ -105,7 +105,7 @@ Camadas no DuckDB (`data/warehouse.duckdb`) com cópia em Parquet:
 | ViaMobilidade (Motiva) + Internet Archive | avisos de status das linhas 8 e 9, maio de 2025 em diante | `observatorio/sources/operador_log.py` |
 | Metrô de SP, situação das linhas | status ao vivo das linhas 1, 2, 3, 4, 5, 15 e 17 | `observatorio/sources/metro_live.py` |
 | Direto dos Trens (opcional) | histórico de status de todas as linhas desde 2019 | `observatorio/sources/direto_dos_trens.py` |
-| Bases curadas | decisões do governo, incidentes noticiados, números oficiais (paralisações da CPTM, índice de qualidade da Artesp) e números sem série aberta que a imprensa publicou (racismo, crimes contra pessoas LGBT), com fontes | `data/curated/*.json` |
+| Bases curadas | decisões do governo, incidentes noticiados, números oficiais (paralisações da CPTM, índice de qualidade da Artesp) e números sem série aberta que a imprensa publicou (denúncias de violência contra pessoas LGBT ao Disque 100), com fontes | `data/curated/*.json` |
 
 ### Histórico de todas as linhas desde 2019
 

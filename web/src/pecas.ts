@@ -44,6 +44,24 @@ export function irPara(href: string, a: HTMLAnchorElement): void {
   });
 }
 
+/* ------------------------------------------------------------------ placa: número com rótulo e legenda */
+/** Número de uma placa: com fonte (Ref) ou link para um item da página (#id), com a fonte escrita no hover. */
+export interface Placa { id: string; cor: string; pre?: string; num: [string, Ref | string]; fonte?: string; rotulo: string; legenda: Trecho[] }
+
+export function placa(lista: Element, p: Placa): void {
+  const li = el("li", { class: `placa ${p.cor}`, id: `placa-${p.id}` }, undefined, lista);
+  const n = el("p", { class: "placa-num" }, undefined, li);
+  if (p.pre) el("span", { class: "placa-pre" }, `${p.pre} `, n);
+  const [valor, alvo] = p.num;
+  if (typeof alvo === "string") {
+    const a = el("a", { class: "dado", href: alvo }, valor, n);
+    if (p.fonte) el("span", { class: "dado-fonte" }, `Fonte: ${p.fonte}`, a);
+    irPara(alvo, a);
+  } else dado(valor, alvo, n);
+  el("p", { class: "placa-rotulo" }, p.rotulo, li);
+  if (p.legenda.length) trechos(el("p", { class: "placa-legenda" }, undefined, li), p.legenda);
+}
+
 /* ------------------------------------------------------------------ governos nos gráficos */
 /** Ano da posse de Tarcísio: dele em diante, a cor do governo dele. */
 export const ANO_POSSE = 2023;
@@ -59,7 +77,7 @@ export function legendaGovernos(legenda: HTMLElement): void {
 export type CorCartaz = "amarelo" | "rosa" | "papel" | "laranja" | "azul";
 
 /** Número grande com frase antes, frase depois e legenda. */
-export interface Manchete { cor: CorCartaz; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[] }
+export interface Manchete { cor: CorCartaz; foto?: Foto; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[] }
 
 /** Manchete que vira cartaz do carrossel, com foto, carimbo e link para o capítulo. */
 export interface Cartaz extends Manchete { id: string; nome: string; etiqueta: string; foto: Foto; carimbo: string; mais: [string, string] }
@@ -76,6 +94,7 @@ function numeroGrande(f: Element, m: Manchete): void {
 export function manchete(parent: Element, m: Manchete): HTMLElement {
   const f = el("div", { class: `cartaz manchete ${m.cor}` }, undefined, parent);
   numeroGrande(f, m);
+  if (m.foto) fotoFundo(f, m.foto);
   return f;
 }
 

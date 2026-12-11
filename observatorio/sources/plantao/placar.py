@@ -1,12 +1,12 @@
-"""Placar do mandato que muda a cada ciclo: alagamentos na capital e acidentes nos trilhos."""
+"""Placar do ano que muda a cada ciclo: alagamentos na capital e acidentes nos trilhos."""
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import date, timedelta
 
 import duckdb
 
-from ... import config
 from .. import curated
 from .. import status_linhas as sl
 from .agenda import cge_feitos
@@ -17,13 +17,13 @@ _POR_TIPO = {"descarrilamento": "descarrilamentos", "incendio": "incendios", "co
 
 
 def placar_alagamentos(con: duckdb.DuckDBPyConnection, hoje: date) -> dict:
-    """Pontos de alagamento na capital desde o início do mandato. Só sai completo: dia sem leitura
-    não é dia sem alagamento, então com algum dia faltando o número não é publicado."""
-    inicio = config.MANDATO_INICIO
+    """Pontos de alagamento na capital no ano, de 1º de janeiro até agora. Só sai completo: dia sem
+    leitura não é dia sem alagamento, então com algum dia faltando o número não é publicado."""
+    inicio = date(hoje.year, 1, 1)
     feitos = cge_feitos(con)
-    n_dias = (hoje - inicio).days  # de 1º jan. 2023 até ontem
+    n_dias = (hoje - inicio).days  # de 1º de janeiro até ontem
     lidos = sum((inicio + timedelta(days=k)).isoformat() in feitos for k in range(n_dias))
-    out = {"completo": lidos == n_dias, "cobertura": round(lidos / n_dias, 3) if n_dias else 1.0,
+    out = {"ano": hoje.year, "completo": lidos == n_dias, "cobertura": round(lidos / n_dias, 3) if n_dias else 1.0,
            "fonte": {"url": sl.CGE["url"], "nome": "CGE, Prefeitura de São Paulo"}}
     if not out["completo"] or not existe(con, "cge_alagamentos"):
         return out
@@ -90,21 +90,23 @@ def _descarrilamentos_noticiados(con: duckdb.DuckDBPyConnection, depois_de: date
     return novos
 
 
-def placar_trilhos(con: duckdb.DuckDBPyConnection) -> dict | None:
-    """Descarrilamentos, incêndios, colisões e casos com feridos ou mortos em trens e metrô desde 2023.
+def placar_trilhos(con: duckdb.DuckDBPyConnection, ano: int) -> dict | None:
+    """Descarrilamentos, incêndios, colisões e casos com feridos ou mortos em trens e metrô no ano.
 
     Base: a lista curada (cada caso com fonte). Depois da última data curada, entram os
     descarrilamentos do plantão com 2+ veículos na mesma linha, fora dos que a lista já tem
     (mesma linha, até 2 dias de diferença). É contagem de casos noticiados: "pelo menos".
     """
-    eventos, horizonte = _curados(config.MANDATO_INICIO)
+    eventos, horizonte = _curados(date(ano, 1, 1))
     if horizonte is None:
         return None
-    eventos += _descarrilamentos_noticiados(con, horizonte, eventos)
+    eventos = [e for e in eventos if e["data"].year == ano]
+    eventos += [e for e in _descarrilamentos_noticiados(con, horizonte, eventos) if e["data"].year == ano]
     if not eventos:
         return None
     ult = max(eventos, key=lambda e: e["data"])
     conta = {c: sum(e["cat"] == c for e in eventos) for c in CATEGORIAS}
-    return {"total": len(eventos), **conta,
+    veiculos = [v for v, _ in Counter(e["veiculo"] for e in eventos if e["veiculo"]).most_common()]
+    return {"ano": ano, "total": len(eventos), **conta, "veiculos": veiculos,
             "ultimo": {"data": ult["data"].isoformat(), "linhas": sorted(ult["linhas"], key=int), "url": ult["url"],
                        "veiculo": ult["veiculo"], "titulo": ult["titulo"]}}

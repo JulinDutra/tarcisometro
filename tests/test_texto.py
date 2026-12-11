@@ -64,6 +64,16 @@ def _textos() -> list[tuple[str, str]]:
     for nome, campos in (("atos.json", ("titulo", "resumo", "impacto")), ("incidentes_notaveis.json", ("titulo", "resumo", "afetados_descricao"))):
         for item in json.loads((RAIZ / "data" / "curated" / nome).read_text(encoding="utf-8")):
             out += [(nome, item[c]) for c in campos if isinstance(item.get(c), str)]
+    # capítulos curtos: todo texto, menos endereço, nome de fonte e chaves internas
+    def _todas(v, chave=""):
+        if isinstance(v, str):
+            return [] if chave in {"url", "nome", "veiculo", "id", "foto", "cor", "papel"} else [v]
+        if isinstance(v, dict):
+            return [s for k, x in v.items() for s in _todas(x, k)]
+        if isinstance(v, list):
+            return [s for x in v for s in _todas(x, chave)]
+        return []
+    out += [("servicos.json", s) for s in _todas(json.loads((RAIZ / "data" / "curated" / "servicos.json").read_text(encoding="utf-8")))]
     return out
 
 

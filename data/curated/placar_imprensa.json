@@ -1,24 +1,14 @@
 [
   {
-    "id": "racismo",
-    "valor": 9925,
-    "periodo_inicio": "2025-01-01",
-    "periodo_fim": "2025-12-31",
-    "dado_de": "do 20º Anuário Brasileiro de Segurança Pública",
-    "veiculo": "Alma Preta",
-    "fonte_url": "https://almapreta.com.br/sessao/cotidiano/brasil-aumento-casos-racismo-anuario-seguranca-publica/",
-    "publicado": "2026-07-23",
-    "extras": {"injuria_racial": 7868}
-  },
-  {
     "id": "lgbtfobia",
-    "valor": 9370,
-    "periodo_inicio": "2023-01-01",
-    "periodo_fim": "2024-12-31",
-    "dado_de": "da SSP-SP",
-    "veiculo": "Metrópoles",
-    "fonte_url": "https://www.metropoles.com/sao-paulo/sp-um-crime-contra-lgbts-a-cada-2h",
-    "publicado": "2025-08-19",
-    "extras": {"inqueritos_decradi": 127}
+    "valor": 1000,
+    "minimo": true,
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-04-30",
+    "dado_de": "do Disque 100",
+    "veiculo": "Agência Diadorim",
+    "fonte_url": "https://adiadorim.org/noticias/2026/09/sp-tarcisio-e-haddad-nao-apresentam-propostas-especificas-para-lgbtqia/",
+    "publicado": "2026-09-12",
+    "extras": {"anterior": 714}
   }
 ]

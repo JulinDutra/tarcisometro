@@ -1,0 +1,55 @@
+[
+  {
+    "id": "saude",
+    "titulo": "Saúde",
+    "sub": "A fila do SUS que Tarcísio administra cresce, e os hospitais do estado passam para entidades privadas.",
+    "papel": "",
+    "cartazes": [
+      {
+        "cor": "laranja",
+        "foto": "saudeFila",
+        "pre": "No SUS de Tarcísio, a fila por consulta médica cresceu",
+        "num": ["28,4%", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado, auditoria de dezembro de 2026"}],
+        "pos": "em um ano e meio",
+        "legenda": [
+          "Eram ", ["1,28 milhão", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
+          " de pedidos em janeiro de 2025 e ", ["1,65 milhão", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
+          " em junho de 2026, na rede regulada pela Secretaria da Saúde de Tarcísio. Só na oftalmologia, ", ["166,3 mil", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
+          " pessoas esperavam, em média, no 1º semestre de 2026. A Secretaria da Saúde diz que, de 2023 a 2026, a espera média caiu ", ["74,2%", {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "nome": "SBT News, resposta da Secretaria da Saúde"}], " nas consultas e ", ["59,6%", {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "nome": "SBT News, resposta da Secretaria da Saúde"}], " nos exames."
+        ]
+      }
+    ],
+    "fatos": [
+      {
+        "id": "urgencia",
+        "cor": "laranja",
+        "num": ["2,4 horas", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}],
+        "rotulo": "de espera média na regulação de urgência, no 1º semestre de 2026, em casos graves que deviam ser resolvidos em até 30 minutos",
+        "legenda": ["Quando o prazo era de até 3 horas, a espera média foi de ", ["15,3 horas", {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "nome": "Tribunal de Contas do Estado"}], "."]
+      },
+      {
+        "id": "oss",
+        "cor": "laranja",
+        "num": ["62 de 102", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
+        "rotulo": "hospitais do estado geridos por entidades privadas, as organizações sociais de saúde",
+        "legenda": [
+          "Em 2025, entidades do terceiro setor receberam ", ["R$ 19 bilhões", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
+          ", ", ["52%", {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "nome": "Metrópoles, com dados do Tribunal de Contas do Estado"}],
+          " do orçamento da Secretaria da Saúde. No mesmo ano, Tarcísio abriu chamada para entregar a entidades também os hospitais ", ["Heliópolis, Ipiranga e Darcy Vargas", {"url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos", "nome": "Metrópoles"}],
+          "."
+        ]
+      }
+    ],
+    "notas": [
+      "A fila e a urgência são as da rede regulada pela Secretaria Estadual da Saúde. A auditoria do Tribunal de Contas também aponta falhas das prefeituras na limpeza das filas e deu à Secretaria até 30 de abril de 2027 para apresentar um plano.",
+      "As organizações sociais de saúde foram criadas em São Paulo em 1998, no governo Mário Covas (PSDB), pela Lei Complementar 846. Tarcísio amplia o modelo."
+    ],
+    "fontes": [
+      {"url": "https://www.tce.sp.gov.br/6524-fila-por-consultas-sus-estadual-sobe-28-sp-e-chega-165-milhao-pedidos-aponta-tce", "veiculo": "Tribunal de Contas do Estado, auditoria da regulação do SUS (3 dez. 2026)"},
+      {"url": "https://sbtnews.sbt.com.br/noticia/saude/sus-de-sp-casos-criticos-esperam-quase-5-vezes-o-previsto", "veiculo": "SBT News, resposta da Secretaria da Saúde"},
+      {"url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio", "veiculo": "Metrópoles, contas de 2025 no Tribunal de Contas"},
+      {"url": "https://www.metropoles.com/sao-paulo/governo-repassa-hospitais-publicos", "veiculo": "Metrópoles, três hospitais para organizações sociais"},
+      {"url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1998/lei.complementar-846-04.06.1998.html", "veiculo": "Alesp, Lei Complementar 846, de 1998"}
+    ]
+  }
+]

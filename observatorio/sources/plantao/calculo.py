@@ -96,7 +96,7 @@ def calcular(con: duckdb.DuckDBPyConnection) -> dict:
         "status": tp.status_atual(leituras),
         "ocorrencias": tp.ocorrencias(eventos, grupos, cge, hoje),
         "fontes_ativas": _fontes_ativas(con),
-        "placar": {"alagamentos": placar_alagamentos(con, hoje), "trilhos": placar_trilhos(con)},
+        "placar": {"alagamentos": placar_alagamentos(con, hoje), "trilhos": placar_trilhos(con, hoje.year)},
     }
 
 

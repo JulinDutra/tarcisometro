@@ -10,17 +10,21 @@ export interface Fonte { url: string; veiculo: string; titulo?: string; publicad
 /* ------------------------------------------------------------------ resumo.json */
 export interface Contador { id: string; valor: number | null; rotulo: string; detalhe: string }
 export interface Resumo { gerado_em: string; mandato_inicio: string; dias_de_mandato: number; contadores: Contador[]; placar?: Placar }
+/** Um número do ano: do 1º de janeiro até o último mês publicado, a média do mesmo trecho de 2019 a 2022 e o do ano anterior. */
+export interface NoAno { ano: number; total: number; ate: string; anterior: number | null; antes_mandato: number | null; maior_desde: number | null; fonte: Ref }
 export interface Placar {
-  desde: string;
-  policia: { total: number; ate: string; fonte: Ref };
-  policiais: { total: number; ate: string; media_mandato: number | null; anos_mandato: [number, number] | null; media_base: number; base: [number, number]; fonte: Ref } | null;
-  transito: { total: number; ate: string; ultimo_ano: number; ultimo_ano_obitos: number; ref_ano: number; ref_obitos: number; fonte: Ref } | null;
-  feminicidios?: { total: number; ate: string; ultimo_ano: number; ultimo_ano_n: number; maior_da_serie: boolean; serie_desde: number; fonte: Ref } | null;
-  estupros?: { total: number; vulneravel: number; ate: string; fonte: Ref } | null;
-  roubos?: { total: number; ate: string; ultimo_ano: number; ultimo_ano_n: number; ref_ano: number; ref_n: number; fonte: Ref } | null;
+  ano: number;
+  policia: NoAno | null;
+  policiais: NoAno | null;
+  transito: { ano: number; total: number; ate: string; completo: boolean; ano_anterior_inteiro: number | null; fonte: Ref } | null;
+  feminicidios: NoAno | null;
+  estupros: (NoAno & { vulneravel: number }) | null;
+  homicidios: NoAno | null;
+  latrocinios: NoAno | null;
+  roubos: NoAno | null;
   imprensa?: Record<string, NumeroImprensa>;
 }
-export interface NumeroImprensa { valor: number; periodo_inicio: string; periodo_fim: string; publicado: string; extras: Record<string, number>; fonte: Ref }
+export interface NumeroImprensa { valor: number; minimo?: boolean; periodo_inicio: string; periodo_fim: string; publicado: string; extras: Record<string, number>; fonte: Ref }
 
 /* ------------------------------------------------------------------ trilhos.json */
 export interface Episodio { linha: string; inicio: string; duracao_min: number; gravidade: string; causa: string; hora_pico: boolean; descricao: string; fonte_url: string }
@@ -71,10 +75,12 @@ export interface Atos { titulo: string; manchete: string; manchete_sub: string; 
 
 /* ------------------------------------------------------------------ plantao.json (a cada 10 min) */
 export interface PlacarVivo {
-  alagamentos: { completo: boolean; cobertura: number; fonte: Ref; total?: number; dias?: number; hoje?: number; ate?: string;
+  alagamentos: { ano?: number; completo: boolean; cobertura: number; fonte: Ref; total?: number; dias?: number; hoje?: number; ate?: string;
     pior?: { data: string; pontos: number; url: string } | null };
-  trilhos: { total: number; descarrilamentos: number; incendios: number; colisoes: number; vitimas: number;
+  trilhos: { ano?: number; total: number; descarrilamentos: number; incendios: number; colisoes: number; vitimas: number; veiculos?: string[];
     ultimo: { data: string; linhas: string[]; url: string | null; veiculo: string | null; titulo: string } } | null;
+  /** Hora do plantão que trouxe o placar; o pipeline não grava, a página põe. */
+  atualizado?: string;
 }
 export interface FontePlantao { veiculo: string; url: string; publicado: string }
 export interface Ocorrencia { id: string; momento: string; dominio: string; linhas: string[]; operador: string | null; titulo: string; tipo: string; confirmada: boolean; conta?: boolean; origem: string; fontes: FontePlantao[] }

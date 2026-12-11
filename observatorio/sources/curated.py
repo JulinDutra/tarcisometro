@@ -98,6 +98,7 @@ class NumeroImprensa(BaseModel):
     """Número sem série oficial aberta: vem de veículo de imprensa que cita quem o produziu."""
     id: str
     valor: float
+    minimo: bool = False  # "mais de": a fonte dá só o piso
     periodo_inicio: date
     periodo_fim: date
     dado_de: str  # "do Anuário...", "da SSP-SP": vem depois de "com dados"
@@ -107,11 +108,68 @@ class NumeroImprensa(BaseModel):
     extras: dict[str, float] = Field(default_factory=dict)
 
 
+class Ref(BaseModel):
+    url: HttpUrl
+    nome: str
+
+
+Trecho = str | tuple[str, Ref]  # texto corrido, ou [número, fonte] que mostra a fonte ao passar o mouse
+
+
+class ValorConta(BaseModel):
+    valor: float
+    quando: str  # "em 2022", "em 2027"
+    fonte: Ref
+
+
+class Conta(BaseModel):
+    """Uma conta de serviço antes e depois: a mesma casa, o mesmo consumo, dois momentos."""
+    id: str
+    rotulo: str
+    recorte: str  # para quem vale: consumo, tarifa, com ou sem impostos
+    antes: ValorConta
+    depois: ValorConta
+    legenda: list[Trecho] = Field(default_factory=list)
+
+
+class CartazCapitulo(BaseModel):
+    cor: Literal["amarelo", "rosa", "papel", "laranja", "azul"]
+    foto: str = ""
+    pre: str
+    num: tuple[str, Ref]
+    pos: str
+    legenda: list[Trecho] = Field(default_factory=list)
+
+
+class Fato(BaseModel):
+    """Número grande com uma linha embaixo, como no placar."""
+    id: str
+    cor: Literal["amarelo", "rosa", "laranja", "azul", "tinta"] = "tinta"
+    pre: str = ""
+    num: tuple[str, Ref]
+    rotulo: str
+    legenda: list[Trecho] = Field(default_factory=list)
+
+
+class Servico(BaseModel):
+    """Capítulo curto montado à mão: contas antes e depois e cartazes, cada número com a sua fonte."""
+    id: str
+    titulo: str
+    sub: str
+    papel: Literal["amarelo", "rosa", "papel", ""] = ""
+    contas: list[Conta] = Field(default_factory=list)
+    cartazes: list[CartazCapitulo] = Field(default_factory=list)
+    fatos: list[Fato] = Field(default_factory=list)
+    notas: list[str] = Field(default_factory=list)
+    fontes: list[Fonte] = Field(min_length=1)
+
+
 ARQUIVOS = {
     "atos": ("atos.json", Ato),
     "incidentes_notaveis": ("incidentes_notaveis.json", Incidente),
     "estatisticas_trilhos": ("estatisticas_trilhos.json", Estatistica),
     "placar_imprensa": ("placar_imprensa.json", NumeroImprensa),
+    "servicos": ("servicos.json", Servico),
 }
 
 
