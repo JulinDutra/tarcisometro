@@ -4,7 +4,7 @@ name: Coleta e publicação
 # Uma vez por dia, às 6h30 em São Paulo: todas as fontes, transformação e cópia do estado.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "3-59/10 * * * *"   # fora da virada da hora, quando o GitHub atrasa mais
     - cron: "30 9 * * *"
   push:
     branches: [main]

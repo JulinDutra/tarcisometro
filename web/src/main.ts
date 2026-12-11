@@ -431,8 +431,13 @@ const VIA_STATUS = "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-
    (as declarações oficiais e as notícias chegam com atraso). */
 let chaveContador = "";
 function desenharContador(p: Plantao | null, op: Operador | null): void {
-  const c = p?.contador;
-  const chave = JSON.stringify([c?.falhas_7d, c?.ultima?.url, op?.episodios]);
+  // mais de 24 h sem atualizar: a fonte parou, e a contagem de 7 dias sai do cartaz (ROTINA_DE_PUBLICACAO.md)
+  const velho = !p?.atualizado || Date.now() - Date.parse(p.atualizado) > 86_400_000;
+  const c = velho ? undefined : p?.contador;
+  // dado de outro dia: a janela de 7 dias termina no dia do dado, e o cartaz diz qual é
+  const diaDado = p?.atualizado?.slice(0, 10) ?? "";
+  const atrasado = !!diaDado && diaDado !== diaSP();
+  const chave = JSON.stringify([c?.falhas_7d, c?.ultima?.url, op?.episodios, atrasado]);
   if (chave === chaveContador) return;
   chaveContador = chave;
   const num = secao("placa-numero"), pos = secao("placa-pos"), leg = secao("placa-legenda"), car = secao("placa-carimbo");
@@ -442,7 +447,7 @@ function desenharContador(p: Plantao | null, op: Operador | null): void {
     const a = el("a", { class: "dado", href: "#semana" }, nf(c.falhas_7d)) as HTMLAnchorElement;
     irPara("#semana", a);
     num.replaceChildren(a);
-    pos.textContent = `${c.falhas_7d === 1 ? "falha" : "falhas"} nos trens e no metrô de São Paulo em 7 dias`;
+    pos.textContent = `${c.falhas_7d === 1 ? "falha" : "falhas"} nos trens e no metrô de São Paulo ${atrasado ? `nos 7 dias até ${dataBR(diaDado)}` : "em 7 dias"}`;
     const u = c.ultima;
     if (u) {
       const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
