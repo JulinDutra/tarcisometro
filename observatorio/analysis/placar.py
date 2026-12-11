@@ -58,7 +58,7 @@ def _transito() -> dict | None:
     return {"total": int(mand.obitos.sum()), "ate": pd.Timestamp(mand.ate.iloc[-1]).date(),
             "ultimo_ano": int(ult.ano), "ultimo_ano_obitos": int(ult.obitos),
             "ref_ano": ANO_REF_TRANSITO, "ref_obitos": int(ref.obitos.iloc[0]),
-            "fonte": {"url": infosiga.SITE, "nome": "Infosiga, Detran-SP"}}
+            "fonte": {"url": f"{infosiga.SITE}#obitos", "nome": "Infosiga, Detran-SP"}}
 
 
 def build(seg: dict) -> dict:

@@ -54,6 +54,8 @@ def _camada_operador() -> dict | None:
     if ep.empty:
         return None
     storage.write(ep, "gold", "episodios_operador")
+    # pessoa na via não é falha do sistema: fica fora da contagem, como no cartaz dos 7 dias
+    ep = ep[ep.causa != "pessoa_na_via"].reset_index(drop=True)
     dias = _dias_cobertos(cob)
 
     linhas = []
@@ -266,7 +268,7 @@ def build() -> dict:
         "pendente_ddt": ddt is None,
         "curados": cur,
         "notas": [
-            "Falha: qualquer aviso da ViaMobilidade que não seja de operação normal, fim de operação, obra ou evento programado.",
+            "Falha: qualquer aviso da ViaMobilidade que não seja de operação normal, fim de operação, obra, evento programado ou pessoa na via.",
             "Avisos seguidos sobre o mesmo problema contam como uma falha só, mesmo que a linha normalize e o problema volte em até 30 minutos.",
             "A duração vai até o aviso de operação normal, com teto de 12 horas.",
             "Só entram na conta os dias com os avisos da ViaMobilidade disponíveis.",

@@ -61,7 +61,7 @@ interface Ato {
 interface Atos { titulo: string; manchete: string; manchete_sub: string; por_categoria: { categoria: string; rotulo: string; atos: number }[]; itens: Ato[]; notas: string[] }
 
 interface FontePlantao { veiculo: string; url: string; publicado: string }
-interface Ocorrencia { id: string; momento: string; dominio: string; linhas: string[]; operador: string | null; titulo: string; tipo: string; confirmada: boolean; origem: string; fontes: FontePlantao[] }
+interface Ocorrencia { id: string; momento: string; dominio: string; linhas: string[]; operador: string | null; titulo: string; tipo: string; confirmada: boolean; conta?: boolean; origem: string; fontes: FontePlantao[] }
 interface StatusLinha { linha: string; nome: string; operador: string; situacao: string; normal: boolean; mensagem: string | null; lido_em: string; fonte_url: string }
 interface Plantao {
   atualizado: string;
@@ -105,6 +105,9 @@ const plural = (n: number, um: string, varios: string) => `${nf(n)} ${n === 1 ? 
 /* datas no fuso de São Paulo, qualquer que seja o fuso de quem lê */
 const fmtDiaSP = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" });
 const diaSP = (diasAtras = 0) => fmtDiaSP.format(new Date(Date.now() - diasAtras * 86_400_000));
+/** Fecha a frase com ponto, sem dobrar o ponto da abreviação ("1 dez."). */
+const ponto = (s: string) => (s.endsWith(".") ? s : `${s}.`);
+
 function quando(iso: string): string {
   const dia = iso.slice(0, 10);
   const h = hora(iso);
@@ -123,7 +126,13 @@ const NOME_LINHA: Record<string, string> = {
   "10": "Turquesa", "11": "Coral", "12": "Safira", "13": "Jade", "15": "Prata", "17": "Ouro",
 };
 const nomeLinha = (l: string) => `Linha ${l}${NOME_LINHA[l] ? `-${NOME_LINHA[l]}` : ""}`;
-function linhasTxt(ls: string[]): string {
+// linhas que estão (ou estavam) sob a mesma empresa
+const GRUPO_EMPRESA: Record<string, string> = {
+  "1": "metro", "2": "metro", "3": "metro", "15": "metro", "17": "metro", "8": "via89", "9": "via89", "11": "trivia", "12": "trivia", "13": "trivia",
+};
+const mesmaEmpresa = (ls: string[]) => new Set(ls.map((l) => GRUPO_EMPRESA[l] ?? l)).size <= 1;
+function linhasTxt(entrada: string[]): string {
+  const ls = [...entrada].sort((a, b) => Number(a) - Number(b));
   if (!ls.length) return "";
   if (ls.length === 1) return nomeLinha(ls[0]);
   return `Linhas ${ls.slice(0, -1).join(", ")} e ${ls[ls.length - 1]}`;
@@ -200,6 +209,18 @@ function dado(valor: string, ref: Ref, parent?: Element): HTMLAnchorElement {
   el("span", { class: "dado-fonte" }, `Fonte: ${ref.nome}`, a);
   return a;
 }
+function ajustarFonte(e: Event): void {
+  const a = e.target instanceof Element ? e.target.closest(".dado") : null;
+  const f = a?.querySelector<HTMLElement>(".dado-fonte");
+  if (!f) return;
+  f.style.removeProperty("--dx");
+  const r = f.getBoundingClientRect();
+  const sobra = r.right - (document.documentElement.clientWidth - 8);
+  if (sobra > 0) f.style.setProperty("--dx", `${-Math.min(sobra, Math.max(0, r.left - 8))}px`);
+}
+document.addEventListener("pointerover", ajustarFonte);
+document.addEventListener("focusin", ajustarFonte);
+
 function trechos(parent: Element, partes: Trecho[]): Element {
   for (const t of partes) if (typeof t === "string") parent.append(t); else dado(t[0], t[1], parent);
   return parent;
@@ -279,7 +300,7 @@ function fotoFundo(alvo: Element | null, f: Foto): void {
 
 /* ------------------------------------------------------------------ abertura: carrossel de cartazes */
 type CorCartaz = "amarelo" | "rosa" | "papel" | "laranja" | "azul";
-interface Cartaz { id: string; nome: string; cor: CorCartaz; foto: Foto; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[]; carimbo: string; mais: [string, string] }
+interface Cartaz { id: string; nome: string; etiqueta: string; cor: CorCartaz; foto: Foto; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[]; carimbo: string; mais: [string, string] }
 
 function irPara(href: string, a: HTMLAnchorElement): void {
   a.addEventListener("click", (e) => {
@@ -292,6 +313,7 @@ function irPara(href: string, a: HTMLAnchorElement): void {
 function cartazSlide(palco: Element, c: Cartaz): void {
   document.getElementById(c.id)?.remove();
   const f = el("div", { class: `cartaz slide ${c.cor}`, id: c.id }, undefined, palco);
+  el("p", { class: "etiqueta" }, c.etiqueta, f);
   el("p", { class: "cc-pre" }, c.pre, f);
   const n = el("p", { class: "cc-numero" }, undefined, f) as HTMLElement;
   n.style.setProperty("--chars", String(Math.max(2, c.num[0].length)));
@@ -382,7 +404,7 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const k = seg.kpis;
   const ssp: Ref = { url: seg.fontes[0].url, nome: "SSP-SP, estatísticas trimestrais" };
   const cartazes: Cartaz[] = [
-    { id: "cartaz-policia", nome: "Polícia", cor: "rosa", foto: FOTOS.policia, pre: `Em ${k.ultimo_ano_completo}, a polícia matou`, num: [nf(k.mortos_ultimo_ano), ssp], pos: "pessoas",
+    { id: "cartaz-policia", nome: "Polícia", etiqueta: "Polícia", cor: "rosa", foto: FOTOS.policia, pre: `Em ${k.ultimo_ano_completo}, a polícia de Tarcísio matou`, num: [nf(k.mortos_ultimo_ano), ssp], pos: "pessoas",
       legenda: ["Uma a cada ", [`${nf(k.horas_por_morte, 1)} horas`, ssp], `. ${seg.manchete_sub}`], carimbo: "Operação especial", mais: ["Mais sobre a polícia", "#seguranca"] },
   ];
 
@@ -394,9 +416,9 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const tr = ato("transferencia-linhas-11-12-13-trivia-trens-2026");
   const tr275 = tr && numDe(tr, /Linha 11/), tr90 = tr && numDe(tr, /Prazo/), trVolta = tr && fonteDe(tr, /retoma-operacao/);
   if (tr && tr275 && tr90) cartazes.push({
-    id: "cartaz-trivia", nome: "Trens privatizados", cor: "laranja", foto: FOTOS.trivia, pre: "Linha 11 privatizada:", num: ["+275%", tr275], pos: "de ocorrências",
+    id: "cartaz-trivia", nome: "Trens privatizados", etiqueta: "Trens e metrô", cor: "amarelo", foto: FOTOS.trivia, pre: "Linha 11 privatizada:", num: ["+275%", tr275], pos: "de ocorrências",
     legenda: ["Alta registrada pelo MP-SP enquanto a Trivia Trens dividia a operação com a CPTM. Dois dias depois de a Trivia assumir sozinha, um incêndio na Linha 12 levou a Artesp a devolver as linhas 11, 12 e 13 à CPTM por ", ["90 dias", tr90], ".",
-      ...(trVolta ? [" A Trivia voltou às linhas 11 e 12 em ", ["26 de novembro", trVolta] as Trecho, "."] : []),
+      ...(trVolta ? [" A Trivia voltou às linhas 11 e 12 em ", ["26 nov.", trVolta] as Trecho, "."] : []),
       ...(tr.contraponto_url ? [" Tarcísio chamou a concessão de ", ["essencial para modernizar", refAto(tr, tr.contraponto_url)] as Trecho, " o serviço."] : [])],
     carimbo: "Devolvida em 2 dias", mais: ["Mais sobre a concessão", `#ato-${tr.id}`],
   });
@@ -404,7 +426,7 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const ag = ato("reajuste-tarifa-sabesp-2027");
   const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/), agFundo = ag && numDe(ag, /Fausp/);
   if (ag && ag62 && agReal && agConta) cartazes.push({
-    id: "cartaz-agua", nome: "Conta de água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro de 2027",
+    id: "cartaz-agua", nome: "Conta de água", etiqueta: "Água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro de 2027",
     legenda: ["Inclui aumento real de ", ["1,5%", agReal], ", acima da inflação. Até 10 m³ por mês, a conta vai de ", ["R$ 75,39", agConta], " para ", ["R$ 80,05", agConta], ".",
       ...(ag.contraponto_url && agFundo ? [" Para segurar a alta da empresa privada, o governo Tarcísio pôs ", ["R$ 4 bilhões", agFundo] as Trecho, " de dinheiro público. Sem eles, admite o próprio governo, a conta subiria ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
@@ -413,7 +435,7 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const ed = ato("pec-reducao-piso-educacao-30-25-2024");
   const ed25 = ed && numDe(ed, /^Novo piso/), ed30 = ed && numDe(ed, /^Piso anterior/), ed11 = ed && numDe(ed, /oposição/);
   if (ed && ed25 && ed30 && ed11) cartazes.push({
-    id: "cartaz-educacao", nome: "Educação", cor: "papel", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
+    id: "cartaz-educacao", nome: "Educação", etiqueta: "Educação", cor: "laranja", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
     legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " podem sair da educação.",
       ...(ed.contraponto_url ? [" ", ["O governo Tarcísio jura que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],
@@ -541,13 +563,13 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
   if (!linhasSem.includes(linhaSemana)) linhaSemana = "";
 
   const filtros = el("div", { class: "filtros", role: "group", "aria-label": "Filtrar os últimos 7 dias" }, undefined, box);
-  const temas: [TemaSemana, string, number][] = [
-    ["tudo", "Tudo", naSemana.length],
-    ["trilhos", "Trens e metrô", deTrilhos.length],
-    ["chuva", "Chuva e alagamentos", naSemana.length - deTrilhos.length],
+  const temas: [TemaSemana, string, string][] = [
+    ["tudo", "Tudo", ""],
+    ["trilhos", "Trens e metrô", "ed-trilhos"],
+    ["chuva", "Chuva e alagamentos", "ed-chuva"],
   ];
-  const botoes = temas.map(([v, rotulo, n]) => {
-    const b = el("button", { type: "button" }, `${rotulo} (${n})`, filtros);
+  const botoes = temas.map(([v, rotulo, ed]) => {
+    const b = el("button", ed ? { type: "button", class: ed } : { type: "button" }, rotulo, filtros);
     b.addEventListener("click", () => { temaSemana = v; if (v !== "trilhos") linhaSemana = ""; sel.value = linhaSemana; grade(); });
     return b;
   });
@@ -558,7 +580,7 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
   sel.addEventListener("change", () => { linhaSemana = sel.value; if (linhaSemana) temaSemana = "trilhos"; grade(); });
 
   const area = el("div", { class: "semana" }, undefined, box);
-  el("p", { class: "semana-nota" }, `Fontes: empresas que operam as linhas, Defesa Civil e imprensa. Atualizado ${quando(p.atualizado)}.`, box);
+  el("p", { class: "semana-nota" }, `Fontes: empresas que operam as linhas, Defesa Civil e imprensa. Atualizado ${ponto(quando(p.atualizado))}`, box);
 
   function visivel(o: Ocorrencia): boolean {
     if (temaSemana === "chuva") return o.dominio !== "trilhos";
@@ -575,7 +597,7 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
       const itens = p.ocorrencias
         .filter((o) => o.momento.slice(0, 10) === dia && visivel(o))
         .sort((a, b) => (a.dominio === b.dominio ? a.momento.localeCompare(b.momento) : a.dominio === "trilhos" ? -1 : 1));
-      const contadas = itens.filter((o) => o.confirmada && (contaChuva ? o.dominio !== "trilhos" : o.dominio === "trilhos")).length;
+      const contadas = itens.filter((o) => (contaChuva ? o.confirmada && o.dominio !== "trilhos" : o.conta === true)).length;
       const col = el("details", { class: hoje ? "semana-dia hoje" : "semana-dia" }, undefined, area) as HTMLDetailsElement;
       col.open = !estreito.matches || k >= dias.length - 2;
       const cab = el("summary", { class: "semana-cab" }, undefined, col);
@@ -597,7 +619,8 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
         const topo = el("span", { class: "oc-topo" }, undefined, sm);
         o.linhas.forEach((l) => selo(l, topo));
         if (hora(o.momento)) el("time", { datetime: o.momento }, hora(o.momento), topo);
-        if (o.dominio !== "trilhos") topo.append(" Chuva");
+        if (o.dominio !== "trilhos") el("span", { class: "tag-chuva" }, "Chuva", topo);
+        else if (o.tipo === "acidente") el("span", { class: "oc-aberta" }, "acidente", topo);
         if (!o.confirmada) el("span", { class: "oc-aberta" }, "só uma fonte", topo);
         el("span", { class: "oc-titulo" }, o.titulo, sm);
         const unicas = o.fontes.filter((f, j) => o.fontes.findIndex((g) => g.veiculo === f.veiculo) === j);
@@ -609,7 +632,6 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
         const b = el("button", { type: "button", class: "oc-mais" }, `Mais ${resto}`, col);
         b.addEventListener("click", () => { ul.querySelectorAll("li[hidden]").forEach((x) => ((x as HTMLElement).hidden = false)); b.remove(); });
       }
-      if (!itens.length) el("p", { class: "semana-vazio" }, "Sem registro até agora.", col);
     }
   }
   grade();
@@ -627,7 +649,7 @@ function capTrilhos(t: Trilhos): void {
   if (conc?.comparacao && rede?.comparacao) {
     const rc: Ref = { url: conc.fonte_url, nome: conc.veiculo }, rr: Ref = { url: rede.fonte_url, nome: rede.veiculo };
     manchete(corpo, {
-      cor: "laranja", pre: "Sob Tarcísio, as falhas nas linhas privatizadas de trem e metrô cresceram", num: [`${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "em um ano",
+      cor: "amarelo", pre: "Sob Tarcísio, as falhas nas linhas privatizadas de trem e metrô cresceram", num: [`${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "em um ano",
       legenda: [
         "Foram ", [nf(conc.valor), rc], " no 1º semestre de 2026, contra ", [nf(conc.comparacao.valor), rc], " um ano antes, pela contagem da TV Globo.",
         ...(l7?.comparacao ? [" Na Linha 7, que Tarcísio entregou à TIC Trens em novembro de 2025, foram de ", [nf(l7.comparacao.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, " para ", [nf(l7.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, "."] : []),
@@ -640,7 +662,7 @@ function capTrilhos(t: Trilhos): void {
 
     const bc = bloco(corpo, 7);
     el("h3", {}, "Linhas 8 e 9: o que falhou", bc);
-    trechos(el("p", { class: "texto" }, undefined, bc), ["Nos avisos da ViaMobilidade, pelo menos ", [plural(falhas, "falha", "falhas"), via], ` desde ${dataBR(op.periodo[0])}.`]);
+    trechos(el("p", { class: "texto" }, undefined, bc), ["Nos avisos da ViaMobilidade, pelo menos ", [plural(falhas, "falha", "falhas"), via], ` desde ${ponto(dataBR(op.periodo[0]))}`]);
     const fc = figura(bc, "Falhas por causa, linhas 8 e 9", "Causa dita pela ViaMobilidade. “Não informada”: a empresa não disse.", {
       cabecalho: ["Causa", "Falhas"], linhas: op.causas.map((c) => [c.rotulo, c.episodios]),
     });
@@ -657,7 +679,7 @@ function capTrilhos(t: Trilhos): void {
       const li = el("li", {}, undefined, ul);
       li.style.setProperty("--cor-linha", COR_LINHA[e.linha] ?? "#000");
       el("span", { class: "log-titulo" }, `${nomeLinha(e.linha)}: ${ROTULO_GRAVIDADE[e.gravidade] ?? e.gravidade}`, li);
-      el("time", { datetime: e.inicio }, `${dataBR(e.inicio, true)}.`, li);
+      el("time", { datetime: e.inicio }, ponto(dataBR(e.inicio, true)), li);
       el("p", {}, e.descricao, li);
     };
     lista.forEach(item);
@@ -735,7 +757,7 @@ function capTrilhos(t: Trilhos): void {
       const li = el("li", {}, undefined, lst);
       if (inc.linhas[0]) li.style.setProperty("--cor-linha", COR_LINHA[inc.linhas[0]] ?? "#000");
       el("span", { class: "log-titulo" }, inc.titulo, li);
-      el("time", { datetime: inc.data }, `${dataBR(inc.data)}${inc.linhas.length ? `. ${linhasTxt(inc.linhas)}` : ""}${inc.operador ? ` (${inc.operador})` : ""}.`, li);
+      el("time", { datetime: inc.data }, ponto(`${inc.linhas.length ? `${ponto(dataBR(inc.data))} ${linhasTxt(inc.linhas)}` : dataBR(inc.data)}${inc.operador && mesmaEmpresa(inc.linhas) ? ` (${inc.operador})` : ""}`), li);
       if (inc.fontes[0]) comDados(el("p", {}, undefined, li), inc.resumo, { url: inc.fontes[0].url, nome: inc.fontes[0].veiculo }); else el("p", {}, inc.resumo, li);
       if (inc.resposta_oficial) el("p", { class: "resposta" }, `Resposta oficial: ${inc.resposta_oficial}`, li);
       const pf = el("p", { class: "fontes-inc" }, "", li);
@@ -765,7 +787,7 @@ function capSeguranca(s: Seguranca): void {
     const media = antes.reduce((acc, a) => acc + a.mortos, 0) / antes.length;
     const pct = Math.round((ult.mortos / media - 1) * 100);
     manchete(corpo, {
-      cor: "papel", pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, sspTri],
+      cor: "rosa", pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, sspTri],
       pos: "em relação à média de antes do mandato",
       legenda: ["De 2019 a 2022, a média foi de ", [`${nf(Math.round(media))} mortes`, sspTri], " por ano."],
     });
@@ -841,7 +863,7 @@ function capAtos(a: Atos): void {
   let busca = "";
   const botoes: HTMLButtonElement[] = [];
   const botao = (rotulo: string, valor: string) => {
-    const b = el("button", { type: "button", "aria-pressed": valor === "" ? "true" : "false" }, rotulo, filtros);
+    const b = el("button", { type: "button", "aria-pressed": valor === "" ? "true" : "false", ...(valor ? { class: `ed-${valor}` } : {}) }, rotulo, filtros);
     b.addEventListener("click", () => { categoria = valor; botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); desenhar(); });
     botoes.push(b);
   };
@@ -872,7 +894,9 @@ function capAtos(a: Atos): void {
       const d = el("details", { class: "ato", id: `ato-${i.id}` }, undefined, grupo);
       const s = el("summary", {}, undefined, d);
       el("time", { datetime: i.data }, mesBR(i.data, i.data_precisao), s);
-      el("span", { class: "categoria" }, `${i.categoria_rotulo}, ${i.tipo_rotulo.toLowerCase()}`, s);
+      const cat = el("span", { class: `categoria ed-${i.categoria}` }, undefined, s);
+      el("span", { class: "tag" }, i.categoria_rotulo, cat);
+      cat.append(i.tipo_rotulo.toLowerCase());
       el("span", { class: "ato-titulo" }, i.titulo, s);
       const cs = el("span", { class: "carimbos" }, undefined, s);
       for (const c of carimbosDoAto(i)) el("span", { class: "carimbo" }, c, cs);
@@ -927,6 +951,7 @@ function capMetodo(s: Seguranca, p: Plantao | null): void {
   lista("Como comparamos", [
     "Por taxa, contra 2019–2022, os quatro anos antes do mandato.",
     "Uma notícia entra na contagem de falhas quando duas fontes a confirmam ou quando o operador registra a falha.",
+    "Pessoa na via e atropelamento aparecem na lista dos 7 dias, mas não entram na contagem de falhas. Notícia que não diz a linha também não entra.",
     "Tarcísio escolhe o secretário da Segurança e o comando da polícia, e decide o que privatizar. As mortes pela polícia e as falhas nos trens do mandato dele são cobradas dele.",
   ], 4);
   const ativas = (p?.fontes_ativas ?? []).filter((f) => f.ok);
@@ -1029,7 +1054,7 @@ function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined)
   const t = P.transito;
   if (t) {
     const dif = Math.round((t.ultimo_ano_obitos / t.ref_obitos - 1) * 100);
-    placa(lista, { id: "transito", cor: "laranja", num: [nf(t.total), t.fonte],
+    placa(lista, { id: "transito", cor: "tinta", num: [nf(t.total), t.fonte],
       rotulo: `mortes no trânsito no estado, ${ateDia(t.ate)}`,
       legenda: [`Em ${t.ultimo_ano}, foram `, [nf(t.ultimo_ano_obitos), t.fonte],
         dif === 0 ? `, tantas quanto em ${t.ref_ano}, antes da pandemia.` : ", ",
@@ -1092,7 +1117,7 @@ async function iniciar(): Promise<void> {
     capAtos(atos);
     capMetodo(seg, plantao);
     barraFixa();
-    secao("gerado-em").textContent = `Dados atualizados em ${dataBR(resumo.gerado_em, true)}.`;
+    secao("gerado-em").textContent = `Dados atualizados em ${ponto(dataBR(resumo.gerado_em, true))}`;
     await atualizarPlantao(trilhos);
     setInterval(() => void atualizarPlantao(trilhos), 60_000);
   } catch (err) {

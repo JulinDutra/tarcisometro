@@ -2,6 +2,9 @@ name: Coleta e publicação
 
 # A cada 10 minutos: plantão (situação das linhas + notícias) e site republicado.
 # Uma vez por dia, às 6h30 em São Paulo: todas as fontes, transformação e cópia do estado.
+# O agendamento de 10 em 10 minutos do GitHub pode passar horas sem disparar. Por isso cada
+# coleta chama a seguinte (job "proxima"); o agendamento fica como reserva e reacende a corrente.
+# Para parar a corrente: cancelar a coleta que estiver esperando no job "proxima".
 on:
   schedule:
     - cron: "3-59/10 * * * *"   # fora da virada da hora, quando o GitHub atrasa mais
@@ -30,7 +33,6 @@ env:
   PYTHONIOENCODING: utf-8
   TZ: America/Sao_Paulo
   GH_TOKEN: ${{ github.token }}
-  DIARIO: "30 9 * * *"
 
 jobs:
   coletar:
@@ -71,14 +73,21 @@ jobs:
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
       - name: Coletar
+        id: coletar
         if: steps.estado.outputs.ok == 'true'
         env:
           EVENTO: ${{ github.event_name }}
-          AGENDA: ${{ github.event.schedule }}
           COMPLETO: ${{ inputs.completo }}
         run: |
-          if [ "$AGENDA" = "$DIARIO" ] || [ "$COMPLETO" = "true" ]; then
+          # a coleta completa roda na primeira execução depois das 6h30 de cada dia, venha ela
+          # do agendamento, da corrente ou de um push; a marca vai junto com o estado
+          hoje=$(date +%F)
+          marca=data/gold/ultima_coleta_completa
+          agora=$((10#$(date +%H%M)))
+          if [ "$COMPLETO" = "true" ] || { [ "$(cat "$marca" 2>/dev/null)" != "$hoje" ] && [ "$agora" -ge 630 ]; }; then
             python -m observatorio tudo
+            echo "$hoje" > "$marca"
+            echo "completo=true" >> "$GITHUB_OUTPUT"
           elif [ "$EVENTO" = "push" ]; then
             python -m observatorio transformar
             python -m observatorio exportar
@@ -96,7 +105,7 @@ jobs:
           key: estado-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Cópia diária do estado
-        if: steps.estado.outputs.ok == 'true' && (github.event.schedule == env.DIARIO || inputs.completo)
+        if: steps.coletar.outputs.completo == 'true'
         run: |
           gh release view estado > /dev/null 2>&1 || gh release create estado --prerelease \
             --title "Estado do pipeline" --notes "Cópia diária dos dados coletados. As Actions usam esta cópia quando o cache some."
@@ -138,3 +147,20 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  proxima:
+    needs: [coletar, publicar]
+    if: ${{ !cancelled() && needs.coletar.outputs.ok == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Chamar a próxima coleta, 10 minutos depois do início desta
+        run: |
+          inicio=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json createdAt --jq .createdAt)
+          espera=$(( 570 - ($(date +%s) - $(date -d "$inicio" +%s)) ))
+          if [ "$espera" -gt 0 ]; then sleep "$espera"; fi
+          # outra coleta na fila ou rodando continua a corrente sozinha
+          outras=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow coleta.yml --limit 20 --json status,databaseId \
+            --jq "[.[] | select(.status != \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length")
+          if [ "$outras" -gt 0 ]; then echo "Já há outra coleta na fila."; exit 0; fi
+          gh workflow run coleta.yml --repo "$GITHUB_REPOSITORY" --ref main

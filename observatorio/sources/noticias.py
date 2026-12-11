@@ -428,7 +428,7 @@ def classificar_noticia(titulo: str, descricao: str = "") -> dict:
 def tipo_trilhos(t: str) -> str:
     if re.search(r"descarril", t):
         return "descarrilamento"
-    if re.search(r"atropel|colis|colide|pessoas? (na|nas|nos) (via|vias|trilhos)|acidente", t):
+    if re.search(r"atropel|pessoas? (na|nas|nos) (via|vias|trilhos)|acidente pessoal", t):
         return "acidente"
     if re.search(r"interromp|interrup|paralis|suspens|sem circulac|fora de operacao|fechad|\bfecha\b", t):
         return "paralisacao"

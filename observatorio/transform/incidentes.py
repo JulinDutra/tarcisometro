@@ -40,8 +40,8 @@ CAUSAS: list[tuple[str, re.Pattern]] = [
                         r"porta|composi[cç][aã]o", re.I)),
     ("clima", re.compile(r"chuva|vento|[aá]rvore|alagamento|clim[aá]tic|tempestade|raio", re.I)),
     ("pessoa_na_via", re.compile(r"pessoa (?:na|nas) via|acidente pessoal|atropel|usu[aá]rio na via|"
-                                 r"objeto na via|invas[aã]o", re.I)),
-    ("externo", re.compile(r"interfer[eê]ncia externa|manifesta|vandal|furto|roubo de cabo|"
+                                 r"invas[aã]o", re.I)),
+    ("externo", re.compile(r"interfer[eê]ncia externa|objeto na via|manifesta|vandal|furto|roubo de cabo|"
                            r"colis[aã]o de ve[ií]culo|ve[ií]culo rodovi", re.I)),
     ("greve", re.compile(r"greve|paralisa[cç][aã]o dos (?:funcion|ferrovi|metrovi)", re.I)),
 ]

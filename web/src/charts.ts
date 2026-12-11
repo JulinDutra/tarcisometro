@@ -171,7 +171,7 @@ export function colunas(area: HTMLElement, dados: Coluna[], op: OpcoesColunas = 
 
     dados.forEach((d, i) => {
       const cx = (x(d.rotulo) ?? 0) + x.bandwidth() / 2;
-      if (i % passoR === 0 || i === dados.length - 1) {
+      if ((dados.length - 1 - i) % passoR === 0) {
         const t = svgEl("text", { x: cx, y: H - m.b + 16, "text-anchor": "middle" }, svg);
         t.textContent = d.rotulo;
       }
@@ -244,8 +244,12 @@ export function linhas(area: HTMLElement, xRotulos: string[], series: Serie[], o
   responsivo(area, (W) => {
     area.replaceChildren();
     const H = op.altura ?? 280;
-    const temRotuloFinal = series.some((s) => s.rotuloFinal);
-    const m = { t: 22, r: temRotuloFinal ? Math.min(130, W * 0.28) : 14, b: 26, l: 40 };
+    const finais = series.map((s) => s.rotuloFinal).filter((r): r is string => Boolean(r));
+    const duasLinhas = finais.length > 0 && W < 520;
+    // largura aproximada do texto a 13 px em negrito
+    const larguraTexto = (t: string) => t.length * 7.6 + 14;
+    const maiorFinal = Math.max(0, ...finais.flatMap((r) => (duasLinhas ? r.split(": ") : [r])).map(larguraTexto));
+    const m = { t: 22, r: finais.length ? Math.min(W * 0.36, Math.max(56, maiorFinal)) : 14, b: 26, l: 40 };
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, area);
     const todos = series.flatMap((s) => s.valores.filter((v): v is number => v !== null));
     if (op.referencia) todos.push(op.referencia.valor);
@@ -290,7 +294,12 @@ export function linhas(area: HTMLElement, xRotulos: string[], series: Serie[], o
         const v = s.valores[i] as number;
         svgEl("circle", { cx: x(i), cy: y(v), r: 4, fill: s.cor, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
         const t = svgEl("text", { x: x(i) + 9, y: y(v), "dominant-baseline": "middle", class: "rotulo-direto" }, svg);
-        t.textContent = s.rotuloFinal;
+        const partes = s.rotuloFinal.split(": ");
+        if (duasLinhas && partes.length === 2) {
+          t.setAttribute("dominant-baseline", "auto");
+          svgEl("tspan", { x: x(i) + 9, dy: "-0.15em" }, t).textContent = partes[0];
+          svgEl("tspan", { x: x(i) + 9, dy: "1.15em" }, t).textContent = partes[1];
+        } else t.textContent = s.rotuloFinal;
       }
     }
     for (const d of op.destaques ?? []) {

@@ -150,7 +150,7 @@ def eventos_de_declaracoes(oficiais: list[dict], nomes_fonte: dict[str, str] | N
         titulo = (", ".join(nome_linha(l) for l in linhas) + f": {motivo or 'problema na circulação'}{quando}"
                   f", segundo a {operador}")
         t = nt.norm(motivo or "")
-        tipo = "descarrilamento" if "descarril" in t else "acidente" if re.search(r"pessoa|atropel|colis", t) \
+        tipo = "descarrilamento" if "descarril" in t else "acidente" if re.search(r"pessoa|atropel", t) \
             else "falha"
         out.append({
             "id": f"oc-{d['fonte']}-{d['id_fonte']}", "linhas": linhas, "inicio": inicio, "fim": d.get("fim"),
@@ -256,16 +256,25 @@ def agrupar(itens: list[dict]) -> list[dict]:
                 g = _novo_grupo(it, "trilhos", [l])
                 por_linha.setdefault(l, []).append(g)
                 grupos.append(g)
-    # grupos de linhas diferentes com exatamente as mesmas notícias são o mesmo evento.
-    # Fora isso a contagem é por linha, como nos avisos das linhas 8 e 9.
+    # grupos do mesmo dia que dividem uma notícia são o mesmo evento: a notícia de várias linhas
+    # confirma um evento só, não um por linha. Fora isso a contagem é por linha.
     fundidos: list[dict] = []
     for g in grupos:
         ids = {i["id"] for i in g["itens"]}
-        par = next((f for f in fundidos if f["data"] == g["data"] and {i["id"] for i in f["itens"]} == ids), None)
-        if par:
-            par["linhas"] = sorted(set(par["linhas"]) | set(g["linhas"]), key=_ordem_linha)
-        else:
+        juntar = [f for f in fundidos if f["data"] == g["data"] and ids & {i["id"] for i in f["itens"]}]
+        if not juntar:
             fundidos.append(g)
+            continue
+        alvo = juntar[0]
+        vistos = {i["id"] for i in alvo["itens"]}
+        for f in juntar[1:] + [g]:
+            for i in f["itens"]:
+                if i["id"] not in vistos:
+                    alvo["itens"].append(i)
+                    vistos.add(i["id"])
+            alvo["linhas"] = sorted(set(alvo["linhas"]) | set(f["linhas"]), key=_ordem_linha)
+            if f is not g:
+                fundidos.remove(f)
     grupos = fundidos
 
     # trilhos sem linha: junta ao grupo do mesmo dia com título parecido; senão, grupo próprio
@@ -352,18 +361,24 @@ def _fontes_noticia(g: dict) -> list[dict]:
 
 # --- 4. contador -------------------------------------------------------------------------
 
+# Só falha do sistema conta como falha. Pessoa na via e atropelamento aparecem na lista da
+# semana, mas não entram na contagem de falhas do cartaz nem na de cada dia.
+TIPOS_FALHA = {"falha", "paralisacao", "descarrilamento"}
+
+
 def eventos_contados(oficiais: list[dict], grupos: list[dict]) -> list[dict]:
     """Episódios oficiais + grupos de trilhos confirmados e soltos, com momento e linhas."""
     out = []
     for e in oficiais:
-        if e["dominio"] != "trilhos":
+        if e["dominio"] != "trilhos" or e.get("tipo", "falha") not in TIPOS_FALHA:
             continue
         f = e["fontes"][0]
         out.append({"momento": e["inicio"], "hora_conhecida": e["hora_conhecida"], "linhas": e["linhas"],
                     "titulo": e["titulo"], "fonte": f["veiculo"], "url": f["url"], "origem": "status"})
     for g in grupos:
         # sem linha citada não há como saber se é outro fato ou o mesmo já contado: lista, não conta
-        if g["dominio"] == "trilhos" and g["confirmada"] and g["evento"] is None and g["linhas"]:
+        if g["dominio"] == "trilhos" and g["confirmada"] and g["evento"] is None and g["linhas"] \
+                and _tipo_grupo(g) in TIPOS_FALHA:
             i = g["itens"][0]
             out.append({"momento": g["momento"], "hora_conhecida": g["hora_conhecida"], "linhas": g["linhas"],
                         "titulo": i["titulo"], "fonte": i["veiculo"], "url": i.get("url") or i.get("url_google"),
@@ -422,7 +437,8 @@ def ocorrencias(oficiais: list[dict], grupos: list[dict], cge: list[dict], hoje:
         trilhos.append((e["inicio"], {
             "id": e["id"], "momento": horario.iso(e["inicio"] if e["hora_conhecida"] else e["inicio"].date()),
             "dominio": "trilhos", "linhas": e["linhas"], "operador": e["operador"], "titulo": e["titulo"],
-            "tipo": e["tipo"], "confirmada": True, "origem": "status", "fontes": _fontes_json(e["fontes"])}))
+            "tipo": e["tipo"], "confirmada": True, "origem": "status", "fontes": _fontes_json(e["fontes"]),
+            "conta": e["dominio"] == "trilhos" and e.get("tipo", "falha") in TIPOS_FALHA}))
     for g in grupos:
         if g["evento"] is not None or not (desde <= g["momento"].date() <= hoje):
             continue
@@ -431,7 +447,9 @@ def ocorrencias(oficiais: list[dict], grupos: list[dict], cge: list[dict], hoje:
         item = {"id": g["id"], "momento": momento, "dominio": g["dominio"], "linhas": g["linhas"],
                 "operador": i0.get("operador") if g["dominio"] == "trilhos" else None,
                 "titulo": i0["titulo"], "tipo": _tipo_grupo(g), "confirmada": bool(g["confirmada"]),
-                "origem": "noticia", "fontes": _fontes_json(_fontes_noticia(g))}
+                "origem": "noticia", "fontes": _fontes_json(_fontes_noticia(g)),
+                "conta": bool(g["dominio"] == "trilhos" and g["confirmada"] and g["linhas"]
+                              and _tipo_grupo(g) in TIPOS_FALHA)}
         if g["dominio"] == "trilhos":
             if g["linhas"]:
                 item["operador"] = nt.extrair_operador("", g["linhas"])

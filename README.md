@@ -42,8 +42,19 @@ O site no ar é estático (GitHub Pages) e a coleta roda no GitHub Actions
 (`.github/workflows/coleta.yml`):
 
 - a cada 10 minutos: `python -m observatorio plantao` e o site é montado e publicado de novo;
-- todo dia às 6h30 (São Paulo): `python -m observatorio tudo` antes do plantão;
+- na primeira coleta depois das 6h30 (São Paulo) de cada dia: `python -m observatorio tudo` antes do plantão;
 - a cada push na `main` que mexe no código ou nas bases curadas: `transformar`, `exportar` e plantão.
+
+O agendamento de 10 em 10 minutos do GitHub pode passar horas sem disparar. Por isso cada
+coleta termina com o job `proxima`, que espera completar 10 minutos desde o início da execução e
+dispara a seguinte (`gh workflow run`), a menos que já haja outra na fila. O agendamento fica
+como reserva: se a corrente parar, a próxima execução agendada a reacende. Para parar a corrente,
+cancele a execução que estiver no job `proxima`.
+
+Alternativa sem a corrente: um serviço de cron externo (cron-job.org, por exemplo) chamando
+`POST /repos/<dono>/<repo>/actions/workflows/coleta.yml/dispatches` com `{"ref": "main"}` a cada
+10 minutos. Precisa de uma conta nesse serviço e de um token do GitHub com permissão de Actions
+no repositório, criados pelo dono do repositório.
 
 Cada execução começa do zero. O que precisa passar de uma para outra (bronze das fontes
 diárias, silver, gold, o DuckDB e os JSON do site) vai em `estado.tar.gz`, guardado no cache

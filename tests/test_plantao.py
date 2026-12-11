@@ -303,10 +303,10 @@ def test_noticia_de_varias_linhas_e_noticia_da_vespera():
     itens = [_noticia("iG", "Falhas afetam linhas 9-Esmeralda, 12-Safira e 15-Prata em SP", t),
              _noticia("G1", "Linha 15-Prata teve falha de trem nesta terça (8)", datetime(2026, 12, 9, 7), date(2026, 12, 8))]
     gs = {tuple(g["linhas"]): g for g in tp.agrupar(itens)}
-    # 9 e 12 só aparecem na mesma notícia: um evento só (não infla a contagem); 15 tem outra notícia
-    assert set(gs) == {("9", "12"), ("15",)}
-    assert gs[("15",)]["confirmada"] and len(gs[("15",)]["itens"]) == 2
-    assert not gs[("9", "12")]["confirmada"]
+    # a notícia que cita três linhas junta tudo num evento só (não infla a contagem),
+    # inclusive a notícia que fala só da 15
+    assert set(gs) == {("9", "12", "15")}
+    assert gs[("9", "12", "15")]["confirmada"] and len(gs[("9", "12", "15")]["itens"]) == 2
     # só notícia do dia seguinte: a hora do fato não é conhecida
     (g,) = tp.agrupar(itens[1:])
     assert not g["hora_conhecida"] and g["momento"] == datetime(2026, 12, 8)
@@ -360,6 +360,19 @@ def test_contador():
     assert [p["linha"] for p in c["por_linha_7d"]] == sorted(config.LINHAS, key=int)
     c = tp.contador(ev[1:], hoje)
     assert c["dias_desde_a_ultima"] == 2 and c["falhas_hoje"] == 0 and c["ultima"]["momento"] == "2026-12-08"
+
+
+def test_pessoa_na_via_nao_conta_como_falha():
+    base = {"dominio": "trilhos", "hora_conhecida": True, "linhas": ["11"], "titulo": "t",
+            "fontes": [{"veiculo": "Trivia Trens", "url": "u"}]}
+    oficiais = [{**base, "inicio": datetime(2026, 12, 10, 6, 0), "tipo": "acidente"},
+                {**base, "inicio": datetime(2026, 12, 10, 7, 0), "tipo": "falha"},
+                {**base, "inicio": datetime(2026, 12, 10, 8, 0), "tipo": "descarrilamento"}]
+    grupo = {"dominio": "trilhos", "confirmada": True, "evento": None, "linhas": ["9"], "momento": datetime(2026, 12, 10, 9, 0),
+             "hora_conhecida": True, "itens": [{"titulo": "Pessoa atropelada na Linha 9", "veiculo": "G1", "url": "u", "tipo": "acidente"}]}
+    ev = tp.eventos_contados(oficiais, [grupo])
+    assert [e["momento"].hour for e in ev] == [7, 8]
+    assert tp.contador(ev, date(2026, 12, 10))["falhas_7d"] == 2
 
 
 def test_status_atual_prefere_a_fonte_principal():
@@ -431,3 +444,24 @@ def test_api_plantao(tmp_path, monkeypatch):
     r = client.get("/api/plantao")
     assert r.status_code == 200 and r.json()["contador"]["dias_desde_a_ultima"] == 0
     assert r.headers["cache-control"] == "public, max-age=60"
+
+
+def test_noticia_de_varias_linhas_confirma_um_evento_so():
+    # manhã: duas notícias da Linha 2; tarde: duas notícias que citam as linhas 1 e 2
+    t = datetime(2026, 12, 7, 11, 43)
+    itens = [_noticia("CBN", "Novas falhas atingem a Linha 2-Verde do Metrô nesta segunda", t),
+             _noticia("Metrô CPTM", "Linha 2-Verde opera com lentidão após falha", t + timedelta(hours=2, minutes=58)),
+             _noticia("Diário do Transporte", "Linhas 1-Azul e 2-Verde do Metrô operam com velocidade reduzida", t + timedelta(hours=3, minutes=26)),
+             _noticia("VEJA", "Linhas 1-Azul e 2-Verde do Metrô têm velocidade reduzida", t + timedelta(hours=3, minutes=35))]
+    gs = tp.agrupar(itens)
+    trilhos = [g for g in gs if g["dominio"] == "trilhos"]
+    # as notícias das linhas 1 e 2 não confirmam dois eventos: tudo vira um evento das linhas 1 e 2
+    assert len(trilhos) == 1 and trilhos[0]["linhas"] == ["1", "2"] and len(trilhos[0]["itens"]) == 4
+    assert len(tp.eventos_contados([], gs)) == 1
+
+
+def test_tipo_de_noticia_de_trilhos():
+    assert nt.tipo_trilhos("pessoa na via afeta linha 11") == "acidente"
+    assert nt.tipo_trilhos("homem e atropelado por trem da linha 7") == "acidente"
+    # colisão de trens é falha do sistema e entra na contagem
+    assert nt.tipo_trilhos("colisao entre trens na linha 15") == "falha"

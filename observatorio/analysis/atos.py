@@ -8,7 +8,7 @@ from ..sources.curated import load
 from . import fmt
 
 ROTULO_CATEGORIA = {
-    "trilhos": "Trilhos", "agua": "Água e saneamento", "seguranca": "Segurança",
+    "trilhos": "Trens e metrô", "agua": "Água", "seguranca": "Polícia",
     "educacao": "Educação", "saude": "Saúde", "meio_ambiente": "Meio ambiente",
     "orcamento": "Orçamento", "transparencia": "Transparência", "moradia": "Moradia",
     "energia": "Energia", "outros": "Outros",
