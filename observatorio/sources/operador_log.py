@@ -21,9 +21,10 @@ from .. import config, http, storage
 
 SOURCE = "operador_log"
 
+MOTIVA_8_9 = "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/"
 PAGINAS = {
     # url atual -> (linhas na ordem dos blocos da página, operador)
-    "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/": (["8", "9"], "ViaMobilidade"),
+    MOTIVA_8_9: (["8", "9"], "ViaMobilidade"),
 }
 # O endereço antigo (www.viamobilidade.com.br/nos/historico-status/...) só mostrava
 # as 3 últimas mudanças, então as cópias de 2024 não acrescentam histórico útil.

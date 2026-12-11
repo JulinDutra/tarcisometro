@@ -8,6 +8,7 @@ Serve de contexto: a letalidade policial subiu enquanto o crime caía, subia ou 
 
 from __future__ import annotations
 
+import json
 from datetime import date
 
 import pandas as pd
@@ -16,6 +17,7 @@ from .. import config, http, storage
 
 SOURCE = "ssp_mensal"
 URL = "https://www.ssp.sp.gov.br/v1/OcorrenciasMensais/RecuperaDadosMensaisAgrupados"
+PAGINA = "https://www.ssp.sp.gov.br/estatistica/dados-mensais"
 GRUPOS = {6: "criminal", 9: "produtividade"}
 MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -31,7 +33,7 @@ def ingest() -> None:
                 URL, dest,
                 refresh=ano >= hoje.year - 1,
                 params={"ano": ano, "grupoDelito": g, "tipoGrupo": "ESTADO", "idGrupo": 0},
-                headers={"Referer": "https://www.ssp.sp.gov.br/estatistica/dados-mensais"},
+                headers={"Referer": PAGINA},
             )
 
 
@@ -39,7 +41,7 @@ def transform() -> pd.DataFrame:
     storage.reset_quality(SOURCE)
     rows = []
     for f in sorted((config.BRONZE / SOURCE).glob("*.json")):
-        payload = http.Fetched("", 200, f.read_bytes(), f, True).json()
+        payload = json.loads(f.read_bytes())
         grupo = GRUPOS[int(f.stem.split("_g")[1])]
         for bloco in payload.get("data", []):
             for item in bloco.get("listaDados", []):
@@ -56,7 +58,7 @@ def transform() -> pd.DataFrame:
                     })
     df = pd.DataFrame(rows)
     df["data"] = pd.to_datetime(dict(year=df.ano, month=df.mes, day=1)).dt.date
-    df["fonte_url"] = "https://www.ssp.sp.gov.br/estatistica/dados-mensais"
+    df["fonte_url"] = PAGINA
     storage.log_quality(SOURCE, "linhas", len(df) > 0, f"{len(df)} linhas, {df.ano.min()}-{df.ano.max()}")
     storage.write(df, "silver", "ssp_ocorrencias_mensais")
     return df

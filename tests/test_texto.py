@@ -1,6 +1,6 @@
 """Texto do site: barra afirmação de ausência e frase de bastidor (ver ROTINA_DE_PUBLICACAO.md).
 
-Lê as strings que viram texto na página: as do front (main.ts, index.html) e as que o
+Lê as strings que viram texto na página: as do front (web/src/**/*.ts, index.html) e as que o
 pipeline escreve (analysis/, transform/plantao.py, export.py). Docstring e comentário não contam.
 """
 
@@ -57,7 +57,8 @@ def _textos() -> list[tuple[str, str]]:
     for p in [*(RAIZ / "observatorio" / "analysis").glob("*.py"), RAIZ / "observatorio" / "transform" / "plantao.py",
               RAIZ / "observatorio" / "export.py"]:
         out += [(p.name, s) for s in _strings_py(p)]
-    out += [("main.ts", s) for s in _strings_ts((RAIZ / "web" / "src" / "main.ts").read_text(encoding="utf-8"))]
+    for ts in sorted((RAIZ / "web" / "src").rglob("*.ts")):
+        out += [(ts.name, s) for s in _strings_ts(ts.read_text(encoding="utf-8"))]
     out += [("index.html", s) for s in _strings_html((RAIZ / "web" / "index.html").read_text(encoding="utf-8"))]
     # texto próprio dos dados curados; título de notícia, versão oficial e nome de veículo são de terceiros
     for nome, campos in (("atos.json", ("titulo", "resumo", "impacto")), ("incidentes_notaveis.json", ("titulo", "resumo", "afetados_descricao"))):

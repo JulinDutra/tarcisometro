@@ -13,22 +13,25 @@ from datetime import date
 import pandas as pd
 
 from .. import config, storage
-from ..sources import curated, infosiga, ssp_mulher
+from ..sources import curated, infosiga, ssp_mensal, ssp_mulher
 
 POLICIAIS = ["policiais_pm_mortos_servico", "policiais_pm_mortos_folga",
              "policiais_pc_mortos_servico", "policiais_pc_mortos_folga"]
 BASE = range(config.BASELINE_INICIO.year, config.MANDATO_INICIO.year)  # 2019–2022
 ANO_REF_TRANSITO = 2019  # 2020 e 2021 tiveram menos trânsito na pandemia: compara com o último ano antes dela
-SSP_MENSAL = {"url": "https://www.ssp.sp.gov.br/estatistica/dados-mensais", "nome": "SSP-SP, dados mensais"}
+SSP_MENSAL = {"url": ssp_mensal.PAGINA, "nome": "SSP-SP, dados mensais"}
 SSP_MULHER = {"url": ssp_mulher.PAGINA, "nome": "SSP-SP, violência contra a mulher"}
 ROUBOS = [30, 37]  # "total de roubo - outros" (já soma carga e banco) + roubo de veículo
 ESTUPRO, ESTUPRO_VULNERAVEL = 36, 131
 ANO_REF_ROUBO = 2019  # roubos também caíram na pandemia
 
 
-def _fim_trimestre(ano: int, tri: int) -> date:
-    mes = tri * 3
+def _fim_mes(ano: int, mes: int) -> date:
     return date(ano, mes, calendar.monthrange(ano, mes)[1])
+
+
+def _fim_trimestre(ano: int, tri: int) -> date:
+    return _fim_mes(ano, tri * 3)
 
 
 def _policiais(fonte: dict) -> dict | None:
@@ -64,10 +67,6 @@ def _transito() -> dict | None:
             "ultimo_ano": int(ult.ano), "ultimo_ano_obitos": int(ult.obitos),
             "ref_ano": ANO_REF_TRANSITO, "ref_obitos": int(ref.obitos.iloc[0]),
             "fonte": {"url": f"{infosiga.SITE}#obitos", "nome": "Infosiga, Detran-SP"}}
-
-
-def _fim_mes(ano: int, mes: int) -> date:
-    return date(ano, mes, calendar.monthrange(ano, mes)[1])
 
 
 def _mandato(df: pd.DataFrame) -> pd.DataFrame | None:

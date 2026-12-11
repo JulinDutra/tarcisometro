@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 import lxml.html
@@ -28,31 +30,6 @@ import lxml.html
 from .. import config, horario
 from . import metro_live, operador_log
 
-# fonte -> nome, url, formato e (para páginas de histórico) as linhas na ordem dos blocos
-FONTES: dict[str, dict] = {
-    "metro": {"nome": "Metrô, situação das linhas", "url": metro_live.URL, "ext": "html"},
-    "motiva_8_9": {"nome": "ViaMobilidade, situação das Linhas 8 e 9",
-                   "url": "https://trilhos.motiva.com.br/viamobilidade8e9/situacao-das-linhas/",
-                   "ext": "html", "linhas": ["8", "9"]},
-    "motiva_5": {"nome": "ViaMobilidade, situação da Linha 5",
-                 "url": "https://trilhos.motiva.com.br/linha-5-lilas/situacao-das-linhas/",
-                 "ext": "html", "linhas": ["5"]},
-    "motiva_4": {"nome": "ViaQuatro, situação da Linha 4",
-                 "url": "https://trilhos.motiva.com.br/linha-4-amarela/situacao-da-linha/",
-                 "ext": "html", "linhas": ["4"]},
-    "cptm": {"nome": "CPTM, aplicativo oficial",
-             "url": "https://api.cptm.sp.gov.br/AppCPTM/v1/Linhas/ObterStatus", "ext": "json"},
-    "tic": {"nome": "TIC Trens, situação da Linha 7",
-            "url": "https://www.tictrens.com.br/helper/owner-line-statuses", "ext": "json"},
-    "tic_ocorrencias": {"nome": "TIC Trens, declarações de ocorrência",
-                        "url": "https://www.tictrens.com.br/helper/occurrences", "ext": "json"},
-    "trivia": {"nome": "Trivia Trens, situação das Linhas 11, 12 e 13",
-               "url": "https://www.triviatrens.com.br/helper/owner-line-statuses", "ext": "json"},
-    "trivia_ocorrencias": {"nome": "Trivia Trens, declarações de ocorrência",
-                           "url": "https://www.triviatrens.com.br/helper/occurrences", "ext": "json"},
-    "linhauni": {"nome": "Linha Uni, situação da Linha 6",
-                 "url": "https://www.linhauni.com.br/api/status/linhauni", "ext": "json"},
-}
 CGE = {"nome": "CGE, pontos de alagamento",
        "url": "https://www.cgesp.org/v3/alagamentos.jsp"}
 
@@ -208,6 +185,11 @@ def cge_params(dia: date) -> dict:
     return {"dataBusca": dia.strftime("%d/%m/%Y"), "enviaBusca": "Buscar"}
 
 
+def cge_url_do_dia(dia: date) -> str:
+    """Endereço da lista de pontos de um dia, para citar como fonte."""
+    return f"{CGE['url']}?dataBusca={dia:%d/%m/%Y}&enviaBusca=Buscar"
+
+
 def parse_cge(html: str, dia: date) -> list[dict]:
     doc = lxml.html.fromstring(html)
     out = []
@@ -242,3 +224,66 @@ def parse_cge(html: str, dia: date) -> list[dict]:
                 "ativo": "inativo" not in classes, "transitavel": "intransitavel" not in classes,
             })
     return out
+
+
+# --- registro das fontes ---------------------------------------------------------------
+# Uma fonte nova entra só aqui: nome, endereço, formato do arquivo bruto e o leitor que
+# transforma a resposta em {"agora": [...], "historico": [...]} ou {"ocorrencias": [...]}.
+
+Leitor = Callable[[bytes], dict]
+
+
+@dataclass(frozen=True)
+class FonteStatus:
+    nome: str
+    url: str
+    ext: str
+    ler: Leitor = field(repr=False)
+
+
+def _texto(b: bytes) -> str:
+    return b.decode("utf-8", errors="replace")
+
+
+def _so_agora(parse: Callable[[bytes], list[dict]]) -> Leitor:
+    return lambda b: {"agora": parse(b), "historico": []}
+
+
+def _motiva(linhas: list[str]) -> Leitor:
+    def ler(b: bytes) -> dict:
+        agora, hist = parse_motiva(_texto(b), linhas)
+        return {"agora": agora, "historico": hist}
+    return ler
+
+
+def _declaracoes(fonte: str, linhas_padrao: list[str]) -> Leitor:
+    return lambda b: {"ocorrencias": parse_ocorrencias(b, fonte, linhas_padrao)}
+
+
+FONTES: dict[str, FonteStatus] = {
+    "metro": FonteStatus("Metrô, situação das linhas", metro_live.URL, "html",
+                         _so_agora(lambda b: parse_metro(_texto(b)))),
+    "motiva_8_9": FonteStatus("ViaMobilidade, situação das Linhas 8 e 9", operador_log.MOTIVA_8_9, "html",
+                              _motiva(["8", "9"])),
+    "motiva_5": FonteStatus("ViaMobilidade, situação da Linha 5",
+                            "https://trilhos.motiva.com.br/linha-5-lilas/situacao-das-linhas/", "html",
+                            _motiva(["5"])),
+    "motiva_4": FonteStatus("ViaQuatro, situação da Linha 4",
+                            "https://trilhos.motiva.com.br/linha-4-amarela/situacao-da-linha/", "html",
+                            _motiva(["4"])),
+    "cptm": FonteStatus("CPTM, aplicativo oficial",
+                        "https://api.cptm.sp.gov.br/AppCPTM/v1/Linhas/ObterStatus", "json", _so_agora(parse_cptm)),
+    "tic": FonteStatus("TIC Trens, situação da Linha 7",
+                       "https://www.tictrens.com.br/helper/owner-line-statuses", "json", _so_agora(parse_tic)),
+    "tic_ocorrencias": FonteStatus("TIC Trens, declarações de ocorrência",
+                                   "https://www.tictrens.com.br/helper/occurrences", "json",
+                                   _declaracoes("tic_ocorrencias", ["7"])),
+    "trivia": FonteStatus("Trivia Trens, situação das Linhas 11, 12 e 13",
+                          "https://www.triviatrens.com.br/helper/owner-line-statuses", "json",
+                          _so_agora(parse_lista)),
+    "trivia_ocorrencias": FonteStatus("Trivia Trens, declarações de ocorrência",
+                                      "https://www.triviatrens.com.br/helper/occurrences", "json",
+                                      _declaracoes("trivia_ocorrencias", [])),
+    "linhauni": FonteStatus("Linha Uni, situação da Linha 6",
+                            "https://www.linhauni.com.br/api/status/linhauni", "json", _so_agora(parse_lista)),
+}

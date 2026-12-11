@@ -1,0 +1,103 @@
+// Peças de página que os capítulos repetem: faixa, bloco, notas, cartaz e legenda dos governos.
+import { chaveLegenda } from "./charts";
+import { dado, trechos } from "./citacao";
+import { cor, el, link, secao } from "./dom";
+import { fotoDoCapitulo, fotoFundo } from "./fotos";
+import type { Fonte, Foto, Ref, Trecho } from "./tipos";
+
+/* ------------------------------------------------------------------ capítulo */
+export type Papel = "amarelo" | "rosa" | "papel" | "";
+
+/** Limpa a seção, põe a faixa com título (e foto, se houver) e devolve o corpo. */
+export function capitulo(id: string, tituloId: string, titulo: string, sub: string, papel: Papel): HTMLElement {
+  const sec = secao(id);
+  sec.replaceChildren();
+  const faixa = el("header", { class: `cap-faixa ${papel || "nua"}` }, undefined, sec);
+  el("h2", { id: tituloId }, titulo, faixa);
+  if (sub) el("p", { class: "cap-sub" }, sub, faixa);
+  const foto = fotoDoCapitulo(id);
+  if (foto) fotoFundo(faixa, foto);
+  return el("div", { class: "cap-corpo" }, undefined, sec);
+}
+
+/** Coluna da grade de 12: s4 a s8. Sem largura, ocupa a linha toda. */
+export const bloco = (parent: Element, span?: 4 | 5 | 6 | 7 | 8) => el("div", span ? { class: `s${span}` } : {}, undefined, parent);
+
+export function notas(parent: Element, titulo: string, itens: string[], fontes: Fonte[] = []): void {
+  if (!itens.length && !fontes.length) return;
+  const box = el("div", { class: "notas" }, undefined, parent);
+  el("p", { class: "notas-titulo" }, titulo, box);
+  for (const n of itens) el("p", {}, n, box);
+  if (fontes.length) {
+    const p = el("p", {}, "Fontes: ", box);
+    fontes.forEach((f, i) => { if (i) p.append(". "); link(f.url, f.veiculo || f.titulo || f.url, p); });
+    p.append(".");
+  }
+}
+
+/** Link interno que abre o item de destino; se ele não estiver na página, vai para o capítulo. */
+export function irPara(href: string, a: HTMLAnchorElement): void {
+  a.addEventListener("click", (e) => {
+    const alvo = document.getElementById(href.slice(1));
+    if (alvo instanceof HTMLDetailsElement) alvo.open = true;
+    if (!alvo || alvo.hidden) { e.preventDefault(); location.hash = href.startsWith("#ato-") ? "#atos" : "#trilhos"; }
+  });
+}
+
+/* ------------------------------------------------------------------ governos nos gráficos */
+/** Ano da posse de Tarcísio: dele em diante, a cor do governo dele. */
+export const ANO_POSSE = 2023;
+
+export const corDoGoverno = (ano: number) => cor(ano >= ANO_POSSE ? "--marca-enfase" : "--marca-apagada");
+
+export function legendaGovernos(legenda: HTMLElement): void {
+  chaveLegenda(legenda, "Governos anteriores", cor("--marca-apagada"), true);
+  chaveLegenda(legenda, "Governo Tarcísio", cor("--marca-enfase"), true);
+}
+
+/* ------------------------------------------------------------------ cartazes */
+export type CorCartaz = "amarelo" | "rosa" | "papel" | "laranja" | "azul";
+
+/** Número grande com frase antes, frase depois e legenda. */
+export interface Manchete { cor: CorCartaz; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[] }
+
+/** Manchete que vira cartaz do carrossel, com foto, carimbo e link para o capítulo. */
+export interface Cartaz extends Manchete { id: string; nome: string; etiqueta: string; foto: Foto; carimbo: string; mais: [string, string] }
+
+function numeroGrande(f: Element, m: Manchete): void {
+  el("p", { class: "cc-pre" }, m.pre, f);
+  const n = el("p", { class: "cc-numero" }, undefined, f);
+  n.style.setProperty("--chars", String(Math.max(2, m.num[0].length)));
+  dado(m.num[0], m.num[1], n);
+  el("p", { class: "cc-pos" }, m.pos, f);
+  trechos(el("p", { class: "cc-legenda" }, undefined, f), m.legenda);
+}
+
+export function manchete(parent: Element, m: Manchete): HTMLElement {
+  const f = el("div", { class: `cartaz manchete ${m.cor}` }, undefined, parent);
+  numeroGrande(f, m);
+  return f;
+}
+
+export function cartazSlide(palco: Element, c: Cartaz): void {
+  document.getElementById(c.id)?.remove();
+  const f = el("div", { class: `cartaz slide ${c.cor}`, id: c.id }, undefined, palco);
+  el("p", { class: "etiqueta" }, c.etiqueta, f);
+  numeroGrande(f, c);
+  el("p", { class: "carimbo" }, c.carimbo, f);
+  const a = el("a", { href: c.mais[1] }, c.mais[0], el("p", { class: "cc-mais" }, undefined, f));
+  irPara(c.mais[1], a);
+  fotoFundo(f, c.foto);
+}
+
+/* ------------------------------------------------------------------ redesenho */
+/** Lembra o último estado desenhado. Devolve true só quando o estado muda. */
+export function detectorDeMudanca(): (estado: unknown) => boolean {
+  let ultimo = "";
+  return (estado) => {
+    const chave = JSON.stringify(estado);
+    if (chave === ultimo) return false;
+    ultimo = chave;
+    return true;
+  };
+}

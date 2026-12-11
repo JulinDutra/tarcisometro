@@ -10,6 +10,7 @@ from __future__ import annotations
 import pandas as pd
 
 from .. import config, storage
+from ..sources import ssp_mensal
 from . import fmt
 from .stats import compare_rates, horas_por_evento, pct_change
 
@@ -95,15 +96,11 @@ def build() -> dict:
         f"e {fmt.n(vult.mortos_por_100_homicidios, 1)} em {ultimo_ano}"
         + (f", a maior de {min(anos_completos)} para cá." if recorde_razao == ultimo_ano else "."),
     ]
-    if cmp_base.veredito == "aumento":
-        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
-                      f"contra {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022 ({fmt.pct(cmp_base.variacao_pct, sinal=True)}).")
-    elif cmp_base.veredito == "queda":
-        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
-                      f"abaixo das {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022.")
-    else:
-        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
-                      f"perto das {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022.")
+    antes = fmt.n(cmp_base.taxa_b, 0)
+    desfecho = {"aumento": f"contra {antes} de 2019 a 2022 ({fmt.pct(cmp_base.variacao_pct, sinal=True)}).",
+                "queda": f"abaixo das {antes} de 2019 a 2022."}.get(cmp_base.veredito, f"perto das {antes} de 2019 a 2022.")
+    comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
+                  + desfecho)
 
     return {
         "id": "seguranca",
@@ -143,8 +140,7 @@ def build() -> dict:
         "fontes": [
             {"nome": "SSP-SP, estatísticas trimestrais",
              "url": "https://www.ssp.sp.gov.br/estatistica/dados-trimestrais"},
-            {"nome": "SSP-SP, ocorrências mensais",
-             "url": "https://www.ssp.sp.gov.br/estatistica/dados-mensais"},
+            {"nome": "SSP-SP, ocorrências mensais", "url": ssp_mensal.PAGINA},
         ],
         "notas": [
             "Mortes pela polícia: pessoas mortas por policiais militares e civis, em serviço ou de folga.",

@@ -466,7 +466,7 @@ def ocorrencias(oficiais: list[dict], grupos: list[dict], cge: list[dict], hoje:
         intr = sum(1 for p in pts if not p["transitavel"])
         titulo = (f"CGE registra {len(pts)} ponto{'s' if len(pts) > 1 else ''} de alagamento na cidade de "
                   f"São Paulo em {dia:%d/%m}" + (f" ({intr} intransitáve{'is' if intr > 1 else 'l'})" if intr else ""))
-        url = f"{sl.CGE['url']}?dataBusca={dia:%d/%m/%Y}&enviaBusca=Buscar"
+        url = sl.cge_url_do_dia(dia)
         chuva.append((inicio, {
             "id": f"cge-{dia:%Y%m%d}", "momento": horario.iso(inicio), "dominio": "chuva", "linhas": [],
             "operador": None, "titulo": titulo, "tipo": "alagamento", "confirmada": True, "origem": "status",

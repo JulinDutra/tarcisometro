@@ -17,12 +17,22 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+from collections.abc import Callable, Mapping
 from pathlib import Path
+from typing import Protocol
 
 from . import config, export
 from .sources import curated, direto_dos_trens, infosiga, metro_live, operador_log, ssp_mensal, ssp_mulher, ssp_trimestral
 
-FONTES = {
+
+class Fonte(Protocol):
+    """Uma fonte do pipeline diário: baixa para bronze e transforma bronze em silver."""
+
+    def ingest(self) -> object: ...
+    def transform(self) -> object: ...
+
+
+FONTES: Mapping[str, Fonte] = {
     "ssp_trimestral": ssp_trimestral,
     "ssp_mensal": ssp_mensal,
     "ssp_mulher": ssp_mulher,
@@ -32,7 +42,7 @@ FONTES = {
 }
 
 
-def _etapa(nome: str, fn) -> None:
+def _etapa(nome: str, fn: Callable[[], object]) -> None:
     t = time.monotonic()
     try:
         fn()
@@ -63,61 +73,72 @@ def exportar() -> None:
         print(f"  {c['titulo']}: {c['manchete']}")
 
 
-def main(argv: list[str] | None = None) -> None:
+# --- comandos: cada um recebe os argumentos já lidos -------------------------------------
+
+def _tudo(_: argparse.Namespace) -> None:
+    coletar_fontes()
+    transformar()
+    exportar()
+
+
+def _plantao(_: argparse.Namespace) -> None:
+    from .sources import plantao
+    print(plantao.resumo_linha(plantao.ciclo()))
+
+
+def _cge_historico(a: argparse.Namespace) -> None:
+    from .sources import plantao
+    print(f"CGE: {plantao.historico_cge(a.dias)} dias lidos")
+
+
+def _vigiar(a: argparse.Namespace) -> None:
+    from .sources import plantao
+    try:
+        plantao.vigiar(max(60, a.intervalo))
+    except KeyboardInterrupt:
+        print("plantão encerrado")
+
+
+def _estado(a: argparse.Namespace) -> None:
+    from . import estado
+    acoes: dict[str, Callable[[], int]] = {
+        "empacotar": lambda: estado.empacotar(a.arquivo), "restaurar": lambda: estado.restaurar(a.arquivo),
+        "semente": estado.semente, "semear": estado.semear,
+    }
+    print(f"estado: {acoes[a.acao]()} arquivos ({a.acao})")
+
+
+def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="observatorio")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("tudo")
-    sub.add_parser("coletar-fontes")
-    sub.add_parser("transformar")
-    sub.add_parser("exportar")
+    sub.add_parser("tudo").set_defaults(func=_tudo)
+    sub.add_parser("coletar-fontes").set_defaults(func=lambda _: coletar_fontes())
+    sub.add_parser("transformar").set_defaults(func=lambda _: transformar())
+    sub.add_parser("exportar").set_defaults(func=lambda _: exportar())
     c = sub.add_parser("coletar")
     c.add_argument("--intervalo", type=int, default=300)
-    sub.add_parser("plantao")
+    c.set_defaults(func=lambda a: metro_live.loop(a.intervalo))
+    sub.add_parser("plantao").set_defaults(func=_plantao)
     h = sub.add_parser("cge-historico")
     h.add_argument("--dias", type=int, default=400)
+    h.set_defaults(func=_cge_historico)
     v = sub.add_parser("vigiar")
     v.add_argument("--intervalo", type=int, default=config.PLANTAO_INTERVALO_S)
+    v.set_defaults(func=_vigiar)
     e = sub.add_parser("estado")
     e.add_argument("acao", choices=["empacotar", "restaurar", "semente", "semear"])
     e.add_argument("arquivo", type=Path, nargs="?")
-    a = p.parse_args(argv)
+    e.set_defaults(func=_estado)
+    return p
 
+
+def main(argv: list[str] | None = None) -> None:
+    p = _parser()
+    a = p.parse_args(argv)
+    if a.cmd == "estado" and a.acao in ("empacotar", "restaurar") and a.arquivo is None:
+        p.error(f"estado {a.acao} pede o ARQUIVO")
     config.ensure_dirs()
-    if a.cmd == "tudo":
-        coletar_fontes(); transformar(); exportar()
-    elif a.cmd == "coletar-fontes":
-        coletar_fontes()
-    elif a.cmd == "transformar":
-        transformar()
-    elif a.cmd == "exportar":
-        exportar()
-    elif a.cmd == "coletar":
-        metro_live.loop(a.intervalo)
-    elif a.cmd == "plantao":
-        from .sources import plantao
-        print(plantao.resumo_linha(plantao.ciclo()))
-    elif a.cmd == "cge-historico":
-        from .sources import plantao
-        print(f"CGE: {plantao.historico_cge(a.dias)} dias lidos")
-    elif a.cmd == "vigiar":
-        from .sources import plantao
-        try:
-            plantao.vigiar(max(60, a.intervalo))
-        except KeyboardInterrupt:
-            print("plantão encerrado")
-    elif a.cmd == "estado":
-        from . import estado
-        if a.acao in ("empacotar", "restaurar") and a.arquivo is None:
-            p.error(f"estado {a.acao} pede o ARQUIVO")
-        if a.acao == "empacotar":
-            n = estado.empacotar(a.arquivo)
-        elif a.acao == "restaurar":
-            n = estado.restaurar(a.arquivo)
-        elif a.acao == "semente":
-            n = estado.semente()
-        else:
-            n = estado.semear()
-        print(f"estado: {n} arquivos ({a.acao})")
+    a.func(a)
 
 
 if __name__ == "__main__":

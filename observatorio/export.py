@@ -6,26 +6,11 @@ o que torna o projeto barato e difícil de derrubar. A API serve os mesmos dados
 
 from __future__ import annotations
 
-import json
 from datetime import date, datetime, timedelta
 
 from . import config, storage
 from .analysis import atos, placar, seguranca, trilhos
-
-
-def _default(o):
-    if isinstance(o, (date, datetime)):
-        return o.isoformat()
-    if hasattr(o, "item"):
-        return o.item()
-    raise TypeError(type(o))
-
-
-def _write(nome: str, payload: dict) -> None:
-    for pasta in (config.GOLD, config.SITE_DATA):
-        pasta.mkdir(parents=True, exist_ok=True)
-        (pasta / f"{nome}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=1, default=_default), encoding="utf-8")
+from .arquivos import ler_json, publicar_json
 
 
 def _qualidade() -> dict:
@@ -41,7 +26,7 @@ def _qualidade() -> dict:
 def _plantao_recente() -> dict | None:
     """Contador do plantão (todas as linhas de trem e metrô), se atualizado nas últimas 24 h."""
     try:
-        d = json.loads((config.GOLD / "plantao.json").read_text(encoding="utf-8"))
+        d = ler_json(config.GOLD / "plantao.json")
         atualizado = datetime.fromisoformat(d["atualizado"])
         c = d["contador"]
     except (OSError, ValueError, KeyError, TypeError):
@@ -87,7 +72,7 @@ def run() -> dict:
                        "manchete_sub": c.get("manchete_sub", "")} for c in caps.values()],
     }
     for nome, cap in caps.items():
-        _write(nome, cap)
-    _write("resumo", resumo)
-    _write("qualidade", _qualidade())
+        publicar_json(nome, cap)
+    publicar_json("resumo", resumo)
+    publicar_json("qualidade", _qualidade())
     return resumo

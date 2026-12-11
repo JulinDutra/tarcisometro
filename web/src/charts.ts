@@ -1,28 +1,12 @@
-// Gráficos em SVG puro com d3-scale/d3-shape. Regras: um eixo, marcas finas,
+// Gráficos em SVG puro com d3-scale. Regras: um eixo, marcas finas,
 // grade discreta, texto nunca na cor da série, dica de valor via textContent
 // e uma tabela com os mesmos números em cada figura.
 import { scaleBand, scaleLinear } from "d3-scale";
-import { line as d3line } from "d3-shape";
 import { max as d3max } from "d3-array";
+import { el, svgEl } from "./dom";
 
-const NS = "http://www.w3.org/2000/svg";
-
-type Attrs = Record<string, string | number>;
-
-export function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs = {}, parent?: Element): SVGElementTagNameMap[K] {
-  const el = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
-  if (parent) parent.appendChild(el);
-  return el;
-}
-
-export function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, text?: string, parent?: Element): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
-  if (text !== undefined) e.textContent = text;
-  if (parent) parent.appendChild(e);
-  return e;
-}
+/** Desliga o gráfico: para de redesenhar quando a largura muda. */
+export type Desligar = () => void;
 
 /* ------------------------------------------------------------------ dica */
 export interface LinhaDica { rotulo: string; valor: string; cor?: string }
@@ -89,14 +73,16 @@ export function chaveLegenda(legenda: HTMLElement, rotulo: string, cor: string, 
   item.append(rotulo);
 }
 
-/** Desenha de novo quando a largura muda. */
-function responsivo(area: HTMLElement, desenhar: (largura: number) => void): void {
+/** Desenha de novo quando a largura muda. Se a área sai da página, o observador se desliga sozinho. */
+function responsivo(area: HTMLElement, desenhar: (largura: number) => void): Desligar {
   let ultima = 0;
   const ro = new ResizeObserver((entries) => {
+    if (!area.isConnected) { ro.disconnect(); return; }
     const w = Math.round(entries[0].contentRect.width);
     if (w > 0 && w !== ultima) { ultima = w; desenhar(w); }
   });
   ro.observe(area);
+  return () => ro.disconnect();
 }
 
 const cssVar = (nome: string) => getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
@@ -144,9 +130,9 @@ export interface OpcoesColunas {
   yMax?: number;          // escala comum entre gráficos pequenos
 }
 
-export function colunas(area: HTMLElement, dados: Coluna[], op: OpcoesColunas = {}): void {
+export function colunas(area: HTMLElement, dados: Coluna[], op: OpcoesColunas = {}): Desligar {
   const fmt = op.fmt ?? ((v: number) => v.toLocaleString("pt-BR"));
-  responsivo(area, (W) => {
+  return responsivo(area, (W) => {
     area.replaceChildren();
     const H = op.altura ?? 260;
     const m = { t: 22, r: 8, b: 26, l: 40 };
@@ -205,8 +191,8 @@ export function colunas(area: HTMLElement, dados: Coluna[], op: OpcoesColunas = 
 /* ------------------------------------------------------------------ barras horizontais */
 export interface Barra { rotulo: string; valor: number; cor: string }
 
-export function barrasH(area: HTMLElement, dados: Barra[], fmt: (v: number) => string = (v) => v.toLocaleString("pt-BR")): void {
-  responsivo(area, (W) => {
+export function barrasH(area: HTMLElement, dados: Barra[], fmt: (v: number) => string = (v) => v.toLocaleString("pt-BR")): Desligar {
+  return responsivo(area, (W) => {
     area.replaceChildren();
     const linha = 30;
     const H = dados.length * linha + 6;
@@ -223,131 +209,5 @@ export function barrasH(area: HTMLElement, dados: Barra[], fmt: (v: number) => s
       v.textContent = fmt(d.valor);
     });
     svgEl("line", { class: "eixo-linha", x1: rotW, x2: rotW, y1: 0, y2: H }, svg);
-  });
-}
-
-/* ------------------------------------------------------------------ linhas com régua */
-export interface Serie { id: string; nome: string; cor: string; valores: (number | null)[]; rotuloFinal?: string }
-
-export interface OpcoesLinhas {
-  altura?: number;
-  fmt?: (v: number) => string;
-  referencia?: { valor: number; rotulo: string; noFim?: boolean };
-  faixa?: { de: number; ate: number; rotulo: string }; // índices em xRotulos
-  maxRotulos?: number;
-  destaques?: { serie: string; i: number; texto: string }[];
-  yMin?: number;
-}
-
-export function linhas(area: HTMLElement, xRotulos: string[], series: Serie[], op: OpcoesLinhas = {}): void {
-  const fmt = op.fmt ?? ((v: number) => v.toLocaleString("pt-BR"));
-  responsivo(area, (W) => {
-    area.replaceChildren();
-    const H = op.altura ?? 280;
-    const finais = series.map((s) => s.rotuloFinal).filter((r): r is string => Boolean(r));
-    const duasLinhas = finais.length > 0 && W < 520;
-    // largura aproximada do texto a 13 px em negrito
-    const larguraTexto = (t: string) => t.length * 7.6 + 14;
-    const maiorFinal = Math.max(0, ...finais.flatMap((r) => (duasLinhas ? r.split(": ") : [r])).map(larguraTexto));
-    const m = { t: 22, r: finais.length ? Math.min(W * 0.36, Math.max(56, maiorFinal)) : 14, b: 26, l: 40 };
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, area);
-    const todos = series.flatMap((s) => s.valores.filter((v): v is number => v !== null));
-    if (op.referencia) todos.push(op.referencia.valor);
-    const vmin = op.yMin ?? Math.min(0, ...todos);
-    const y = scaleLinear().domain([vmin, Math.max(...todos)]).nice(4).range([H - m.b, m.t]);
-    const x = scaleLinear().domain([0, xRotulos.length - 1]).range([m.l + 6, W - m.r]);
-
-    if (op.faixa) {
-      const x0 = x(op.faixa.de) - (x(1) - x(0)) / 2;
-      const x1 = Math.min(W - m.r + 4, x(op.faixa.ate) + (x(1) - x(0)) / 2);
-      svgEl("rect", { x: x0, y: m.t - 14, width: x1 - x0, height: H - m.b - m.t + 14, fill: cssVar("--lavagem") }, svg);
-      const t = svgEl("text", { x: x0 + 6, y: m.t - 3 }, svg);
-      t.textContent = op.faixa.rotulo;
-    }
-    gradeY(svg, y, y.ticks(4), m.l, W - m.r, fmt);
-
-    if (op.referencia) {
-      const ry = y(op.referencia.valor);
-      svgEl("line", { x1: m.l, x2: W - m.r, y1: ry, y2: ry, stroke: cssVar("--ink-2"), "stroke-width": 1, "stroke-dasharray": "4 3" }, svg);
-      if (op.referencia.rotulo) {
-        const fim = op.referencia.noFim;
-        const t = svgEl("text", { x: fim ? W - m.r : m.l + 4, y: ry - 5, "text-anchor": fim ? "end" : "start" }, svg);
-        t.textContent = op.referencia.rotulo;
-      }
-    }
-
-    const maxR = op.maxRotulos ?? Math.max(2, Math.floor((W - m.l - m.r) / 52));
-    const passo = Math.max(1, Math.ceil(xRotulos.length / maxR));
-    xRotulos.forEach((r, i) => {
-      if (i % passo !== 0 && i !== xRotulos.length - 1) return;
-      if (i !== xRotulos.length - 1 && xRotulos.length - 1 - i < passo * 0.6) return;
-      const t = svgEl("text", { x: x(i), y: H - m.b + 16, "text-anchor": "middle" }, svg);
-      t.textContent = r;
-    });
-
-    for (const s of series) {
-      const gen = d3line<number | null>().defined((v) => v !== null).x((_, i) => x(i)).y((v) => y(v as number));
-      svgEl("path", { d: gen(s.valores) ?? "", fill: "none", stroke: s.cor, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-      if (s.rotuloFinal) {
-        let i = s.valores.length - 1;
-        while (i > 0 && s.valores[i] === null) i--;
-        const v = s.valores[i] as number;
-        svgEl("circle", { cx: x(i), cy: y(v), r: 4, fill: s.cor, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
-        const t = svgEl("text", { x: x(i) + 9, y: y(v), "dominant-baseline": "middle", class: "rotulo-direto" }, svg);
-        const partes = s.rotuloFinal.split(": ");
-        if (duasLinhas && partes.length === 2) {
-          t.setAttribute("dominant-baseline", "auto");
-          svgEl("tspan", { x: x(i) + 9, dy: "-0.15em" }, t).textContent = partes[0];
-          svgEl("tspan", { x: x(i) + 9, dy: "1.15em" }, t).textContent = partes[1];
-        } else t.textContent = s.rotuloFinal;
-      }
-    }
-    for (const d of op.destaques ?? []) {
-      const s = series.find((z) => z.id === d.serie);
-      const v = s?.valores[d.i];
-      if (!s || v === null || v === undefined) continue;
-      svgEl("circle", { cx: x(d.i), cy: y(v), r: 4, fill: s.cor, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
-      const ancora = x(d.i) > W * 0.7 ? "end" : "start";
-      const t = svgEl("text", { x: x(d.i) + (ancora === "end" ? -8 : 8), y: y(v) - 8, "text-anchor": ancora, class: "rotulo-direto" }, svg);
-      t.textContent = d.texto;
-    }
-
-    // régua vertical + dica com todas as séries
-    const regua = svgEl("line", { y1: m.t, y2: H - m.b, stroke: cssVar("--ink-2"), "stroke-width": 1, visibility: "hidden" }, svg);
-    const pontos = series.map((s) => svgEl("circle", { r: 4, fill: s.cor, stroke: cssVar("--surface"), "stroke-width": 2, visibility: "hidden" }, svg));
-    const alvo = svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r + 6, height: H - m.t - m.b, class: "alvo", tabindex: 0 }, svg);
-    let focoI = xRotulos.length - 1;
-    const marcar = (i: number, cx: number, cy: number) => {
-      const px = x(i);
-      regua.setAttribute("x1", String(px)); regua.setAttribute("x2", String(px));
-      regua.setAttribute("visibility", "visible");
-      series.forEach((s, k) => {
-        const v = s.valores[i];
-        if (v === null) { pontos[k].setAttribute("visibility", "hidden"); return; }
-        pontos[k].setAttribute("cx", String(px)); pontos[k].setAttribute("cy", String(y(v)));
-        pontos[k].setAttribute("visibility", "visible");
-      });
-      mostrarDica(cx, cy, xRotulos[i], series.map((s) => ({ rotulo: s.nome, valor: s.valores[i] === null ? "sem dado" : fmt(s.valores[i] as number), cor: s.cor })));
-    };
-    const limpar = () => { regua.setAttribute("visibility", "hidden"); pontos.forEach((p) => p.setAttribute("visibility", "hidden")); esconderDica(); };
-    alvo.addEventListener("mousemove", (ev) => {
-      const r = svg.getBoundingClientRect();
-      const sx = ((ev.clientX - r.left) / r.width) * W;
-      const i = Math.max(0, Math.min(xRotulos.length - 1, Math.round(x.invert(sx))));
-      marcar(i, ev.clientX, ev.clientY);
-    });
-    alvo.addEventListener("mouseleave", limpar);
-    alvo.addEventListener("blur", limpar);
-    alvo.addEventListener("keydown", (ev) => {
-      if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-      ev.preventDefault();
-      focoI = Math.max(0, Math.min(xRotulos.length - 1, focoI + (ev.key === "ArrowRight" ? 1 : -1)));
-      const r = svg.getBoundingClientRect();
-      marcar(focoI, r.left + (x(focoI) / W) * r.width, r.top + 30);
-    });
-    alvo.addEventListener("focus", () => {
-      const r = svg.getBoundingClientRect();
-      marcar(focoI, r.left + (x(focoI) / W) * r.width, r.top + 30);
-    });
   });
 }

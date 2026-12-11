@@ -15,15 +15,12 @@ from datetime import date, datetime, timedelta
 import pandas as pd
 
 from .. import config, storage
+from ..sources import curated
 from ..transform import incidentes
 from . import fmt
 from .stats import compare_rates
 
-NOMES_LINHAS = {
-    "1": "Azul", "2": "Verde", "3": "Vermelha", "4": "Amarela", "5": "Lilás", "7": "Rubi",
-    "8": "Diamante", "9": "Esmeralda", "10": "Turquesa", "11": "Coral", "12": "Safira",
-    "13": "Jade", "15": "Prata", "17": "Ouro",
-}
+NOMES_LINHAS = {num: nome for num, (nome, _operador) in config.LINHAS.items()}
 ROTULO_CAUSA = {
     "descarrilamento": "Descarrilamento", "incendio": "Incêndio", "energia": "Energia / rede aérea",
     "sinalizacao": "Sinalização", "manutencao_corretiva": "Manutenção corretiva",
@@ -156,8 +153,7 @@ def _camada_curada() -> dict:
     arq = config.CURATED / "incidentes_notaveis.json"
     if not arq.exists():
         return {"itens": [], "por_ano": []}
-    from ..sources.curated import load
-    itens = load("incidentes_notaveis", registrar=False)
+    itens = curated.load("incidentes_notaveis", registrar=False)
     df = pd.DataFrame(itens)
     por_ano = []
     if not df.empty:
@@ -167,8 +163,7 @@ def _camada_curada() -> dict:
                             "mortos": int(g.mortos.fillna(0).sum()), "feridos": int(g.feridos.fillna(0).sum())})
     estat = []
     if (config.CURATED / "estatisticas_trilhos.json").exists():
-        from ..sources.curated import load as _l
-        estat = _l("estatisticas_trilhos", registrar=False)
+        estat = curated.load("estatisticas_trilhos", registrar=False)
     return {"itens": sorted(itens, key=lambda x: x["data"], reverse=True), "por_ano": por_ano,
             "estatisticas": estat, "cptm_oficial": _cptm_oficial(estat), "artesp_iqs": _artesp_iqs(estat)}
 

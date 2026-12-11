@@ -229,7 +229,7 @@ def _leitura(linha, quando, situacao, mensagem="", fonte=None, origem="agora"):
     return {"lido_em": quando, "momento": quando, "fonte": fonte, "origem": origem, "linha": linha,
             "nome": config.LINHAS[linha][0], "operador": config.LINHAS[linha][1], "situacao": situacao,
             "mensagem": mensagem or None, "normal": normal, "tipo_msg": tipo, "atualizado_fonte": None,
-            "fonte_url": sl.FONTES[fonte]["url"]}
+            "fonte_url": sl.FONTES[fonte].url}
 
 
 FALHA_MSG = "Devido a uma falha no trem, estamos circulando com maiores intervalos."

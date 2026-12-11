@@ -18,7 +18,7 @@ from observatorio.sources import plantao as orq
 def con():
     c = duckdb.connect()
     c.execute("CREATE SCHEMA silver")
-    orq._criar_tabelas(c)
+    orq.criar_tabelas(c)
     yield c
     c.close()
 
@@ -41,9 +41,9 @@ def test_infosiga_soma_municipios_e_separa_a_capital():
 
 
 def _usa_banco(monkeypatch, con):
+    existe = placar.storage.table_exists
     monkeypatch.setattr(placar.storage, "read", lambda sql, params=None: con.execute(sql, params or []).df())
-    monkeypatch.setattr(placar.storage, "table_exists",
-                        lambda layer, t: orq._existe(con, t) if layer == "silver" else False)
+    monkeypatch.setattr(placar.storage, "table_exists", lambda layer, t, c=None: existe(layer, t, con))
 
 
 def test_transito_soma_o_mandato_e_compara_o_ultimo_ano_completo_com_2019(monkeypatch, con):
@@ -131,7 +131,7 @@ def test_placar_de_alagamentos_so_sai_com_todos_os_dias_lidos(monkeypatch, con):
     ({"tipo": "falha", "feridos": None, "mortos": 0}, None),
 ])
 def test_categoria_dos_acidentes(item, cat):
-    assert orq._categoria(item) == cat
+    assert orq.categoria(item) == cat
 
 
 def _curado(data, tipo, linhas, **kw):

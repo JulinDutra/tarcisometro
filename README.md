@@ -7,12 +7,12 @@ O site segue a [linha editorial](LINHA_EDITORIAL.md), escreve pelo [manual de re
 
 ## Como rodar
 
-Requisitos: Python 3.12+ e Node 20+.
+Requisitos: Python 3.12+ e Node 20.19+.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-cd web; npm install; cd ..
+.\.venv\Scripts\pip install -r requirements-dev.txt
+npm ci --prefix web
 ```
 
 Coletar, transformar e exportar tudo (a primeira coleta leva alguns minutos, o cliente espera 1,5 s entre pedidos ao mesmo site):
@@ -34,7 +34,9 @@ npm --prefix web run dev
 Outros comandos: `coletar-fontes`, `transformar`, `exportar` e `coletar --intervalo 300`
 (guarda o status do Metrô a cada 5 minutos para montar a série histórica).
 
-Testes: `.\.venv\Scripts\python -m pytest -q tests`
+Testes: `.\.venv\Scripts\python -m pytest -q tests` e `npm --prefix web run build`.
+
+Como contribuir, como o código está montado e os padrões que ele segue: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Publicar
 
@@ -133,3 +135,12 @@ Isso libera a comparação de todas as linhas com 2019–2022 no capítulo Trilh
 - Incidentes noticiados medem o que a imprensa registrou, não todas as falhas.
 - Enchentes urbanas são, na maior parte, responsabilidade municipal; só entram com decisão estadual documentada.
 - Os dados abertos da Alesp estavam fora do ar durante a construção, por isso não há votações da Assembleia. Vetos do governador entram como decisões.
+
+## Licença
+
+- Código (`observatorio/`, `api/`, `web/src/`, `tests/`): [MIT](LICENSE).
+- Textos do site e bases curadas (`data/curated/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br).
+  Cite o Tarcisômetro e mantenha a mesma licença.
+- Dados de órgãos públicos e trechos de imprensa seguem as regras de cada fonte, citada ao lado de cada número.
+- Fotos do Wikimedia Commons: licença e autor no crédito de cada foto.
+- Fonte Archivo: SIL Open Font License, pelo pacote `@fontsource-variable/archivo`.
