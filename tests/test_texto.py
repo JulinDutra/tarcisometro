@@ -7,6 +7,7 @@ pipeline escreve (analysis/, transform/plantao.py, export.py). Docstring e comen
 from __future__ import annotations
 
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 
 # fontes só registram o que foi publicado, com atraso: o site nunca afirma que algo não aconteceu
-AUSENCIA = [r"\bsem falhas?\b", r"\bdias? sem\b", r"\bnenhuma ocorr", r"\bsem acidentes?\b", r"\bsem ocorr[êe]ncias?\b",
+AUSENCIA = [r"\bsem falhas?\b", r"\bdias? sem (falhas?|acidentes?|ocorr\w*|incidentes?|problemas?|mortes?)\b", r"\bnenhuma ocorr", r"\bsem acidentes?\b", r"\bsem ocorr[êe]ncias?\b",
             r"\bzero falhas?\b"]
 # o texto fala do mundo, não de como o site foi feito
 BASTIDOR = [r"tracejad", r"s[ée]rie hist[óo]rica", r"\bepis[óo]dios?\b", r"\bpipeline\b", r"\bpor isso a (coluna|linha|barra)",
@@ -58,6 +59,10 @@ def _textos() -> list[tuple[str, str]]:
         out += [(p.name, s) for s in _strings_py(p)]
     out += [("main.ts", s) for s in _strings_ts((RAIZ / "web" / "src" / "main.ts").read_text(encoding="utf-8"))]
     out += [("index.html", s) for s in _strings_html((RAIZ / "web" / "index.html").read_text(encoding="utf-8"))]
+    # texto próprio dos dados curados; título de notícia, versão oficial e nome de veículo são de terceiros
+    for nome, campos in (("atos.json", ("titulo", "resumo", "impacto")), ("incidentes_notaveis.json", ("titulo", "resumo", "afetados_descricao"))):
+        for item in json.loads((RAIZ / "data" / "curated" / nome).read_text(encoding="utf-8")):
+            out += [(nome, item[c]) for c in campos if isinstance(item.get(c), str)]
     return out
 
 
