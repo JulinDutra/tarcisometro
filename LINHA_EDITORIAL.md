@@ -39,7 +39,8 @@ O site tem dois tipos de bloco, e cada um tem um trabalho.
 
 - Posição declarada e fato verdadeiro andam juntos. É isso que dá força à denúncia.
 - Um número errado serve ao governo. Ele derruba a denúncia inteira e dá ao adversário o argumento de "fake news".
-- Todo número tem fonte aberta, com link para a página que mostra o número.
+- A fonte é sempre citada, seja órgão oficial, veículo de imprensa ou pessoa pública. Todo número diz de quem é e tem link para a página que mostra o número.
+- Quando a empresa ou o governo não publica o dado oficial, vale o dado de um veículo de imprensa confiável ou de uma pessoa pública comprometida com a verdade (parlamentar, sindicato, pesquisador, entidade). A condição é o fato estar atestado: a fonte mostra de onde tirou o número (documento, pedido pela Lei de Acesso, levantamento próprio, registro público), e o texto diz de quem é o número.
 - Só afirmamos o que está registrado. Nunca afirmamos ausência. "Dias sem falha" ou "nenhuma ocorrência" não se escrevem, porque as fontes só mostram o que foi publicado, e publicam com atraso.
 - Contagem feita a partir da imprensa leva "pelo menos".
 - Erro publicado é corrigido no próprio bloco e anotado no registro de erros da rotina de publicação.

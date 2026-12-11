@@ -4,7 +4,9 @@ Nada vai ao ar sem passar por esta rotina: número novo, texto novo, bloco novo 
 
 ## 1. Cada número
 
-- [ ] A fonte primária foi aberta e lida agora, não lembrada. O link leva à página que mostra o número, não à página inicial do órgão.
+- [ ] A fonte é citada: todo número diz de quem é, seja órgão oficial, veículo de imprensa ou pessoa pública.
+- [ ] A fonte foi aberta e lida agora, não lembrada. O link leva à página que mostra o número, não à página inicial do órgão.
+- [ ] Sem dado oficial publicado, o número vem de veículo de imprensa confiável ou de pessoa pública comprometida com a verdade, e o fato está atestado: a fonte mostra a base (documento, Lei de Acesso, levantamento próprio, registro público), e o texto atribui o número a ela ("pela contagem da TV Globo").
 - [ ] O número foi refeito por um segundo caminho (outra consulta, outra tabela, conta à mão) e bateu.
 - [ ] O recorte está certo e escrito: estado ou capital, ano inteiro ou parte do ano, quais linhas.
 - [ ] Ano incompleto não é comparado com ano completo.
