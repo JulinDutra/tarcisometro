@@ -147,7 +147,7 @@ def eventos_de_declaracoes(oficiais: list[dict], nomes_fonte: dict[str, str] | N
         if hora:
             hm = lambda t: f"{t.hour}h{t:%M}"
             quando = f" das {hm(inicio)} às {hm(d['fim'])}" if d.get("fim") else f" às {hm(inicio)}"
-        titulo = (", ".join(nome_linha(l) for l in linhas) + f": {motivo or 'ocorrência'}{quando}"
+        titulo = (", ".join(nome_linha(l) for l in linhas) + f": {motivo or 'problema na circulação'}{quando}"
                   f", segundo a {operador}")
         t = nt.norm(motivo or "")
         tipo = "descarrilamento" if "descarril" in t else "acidente" if re.search(r"pessoa|atropel|colis", t) \

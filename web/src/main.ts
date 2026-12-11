@@ -66,12 +66,14 @@ interface Plantao {
 /* ------------------------------------------------------------------ formatação pt-BR */
 const nf = (v: number, casas = 0) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+const MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const SEMANA = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
+const ANO_SP = Number(new Intl.DateTimeFormat("en", { timeZone: "America/Sao_Paulo", year: "numeric" }).format(new Date()));
 function dataBR(iso: string, comHora = false): string {
   const [d, h] = iso.split("T");
   const [a, m, dia] = d.split("-").map(Number);
-  let s = `${dia} ${MESES[m - 1]} ${a}`;
+  let s = a === ANO_SP ? `${dia} ${MESES[m - 1]}` : `${dia} ${MESES[m - 1]} ${a}`;
   if (comHora && h) s += `, ${hora(iso)}`;
   return s;
 }
@@ -84,7 +86,7 @@ function hora(iso: string): string {
 const mesBR = (iso: string, precisao: string) => {
   if (precisao !== "mes") return dataBR(iso);
   const [a, m] = iso.split("-").map(Number);
-  return `${MESES[m - 1]} ${a}`;
+  return a === ANO_SP ? MESES[m - 1] : `${MESES[m - 1]} ${a}`;
 };
 const mesCurto = (ym: string) => { const [a, m] = ym.split("-"); return `${MESES_CURTOS[Number(m) - 1]}/${a.slice(2)}`; };
 function duracao(min: number): string {
@@ -171,16 +173,6 @@ function capitulo(id: string, tituloId: string, titulo: string, sub: string, pap
 }
 const bloco = (parent: Element, span?: 4 | 5 | 6 | 7 | 8) => el("div", span ? { class: `s${span}` } : {}, undefined, parent);
 
-function numeros(parent: Element, itens: [string, string][], ref?: Ref): void {
-  const ul = el("ul", { class: "numeros" }, undefined, parent);
-  for (const [v, r] of itens) {
-    const li = el("li", {}, undefined, ul);
-    const sv = el("span", { class: "valor" }, ref ? undefined : v, li);
-    if (ref) dado(v, ref, sv);
-    el("span", { class: "rotulo" }, r, li);
-  }
-}
-
 function notas(parent: Element, titulo: string, itens: string[], fontes: Fonte[] = []): void {
   if (!itens.length && !fontes.length) return;
   const box = el("div", { class: "notas" }, undefined, parent);
@@ -266,11 +258,22 @@ const FOTOS = {
   semana: { src: COMMONS + "8/87/Alagamento_Taboao_-_3348_%288436821124%29.jpg/1280px-Alagamento_Taboao_-_3348_%288436821124%29.jpg", pagina: "https://commons.wikimedia.org/wiki/File:Alagamento_Taboao_-_3348_(8436821124).jpg", autor: "Jardiel Carvalho", licenca: "CC BY 2.0", sobre: "Alagamento em Taboão da Serra, 2013" },
 } satisfies Record<string, Foto>;
 
+/* A foto só baixa quando chega perto da tela (no carrossel, quando o cartaz entra). No celular vem com 960 px. */
+function carregarFoto(d: Element | null): void {
+  if (!(d instanceof HTMLElement) || !d.dataset.src) return;
+  d.style.backgroundImage = `url("${d.dataset.src}")`;
+  delete d.dataset.src;
+}
+const obsFoto = "IntersectionObserver" in window
+  ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { carregarFoto(e.target); obsFoto?.unobserve(e.target); } }), { rootMargin: "700px 0px" })
+  : null;
+
 function fotoFundo(alvo: Element | null, f: Foto): void {
   if (!alvo) return;
   alvo.classList.add("com-foto");
   const d = el("div", { class: "foto", "aria-hidden": "true" }, undefined, alvo) as HTMLElement;
-  d.style.backgroundImage = `url("${f.src}")`;
+  d.dataset.src = window.matchMedia("(max-width: 760px)").matches ? f.src.replace("/1280px-", "/960px-") : f.src;
+  if (alvo.classList.contains("slide")) { /* o carrossel carrega */ } else if (obsFoto) obsFoto.observe(d); else carregarFoto(d);
   const c = el("p", { class: "credito" }, `${f.sobre}. Foto: `, alvo);
   link(f.pagina, f.autor, c);
   c.append(`, ${f.licenca}.`);
@@ -303,6 +306,18 @@ function cartazSlide(palco: Element, c: Cartaz): void {
   fotoFundo(f, c.foto);
 }
 
+interface Manchete { cor: CorCartaz; pre: string; num: [string, Ref]; pos: string; legenda: Trecho[] }
+function manchete(parent: Element, m: Manchete): HTMLElement {
+  const f = el("div", { class: `cartaz manchete ${m.cor}` }, undefined, parent);
+  el("p", { class: "cc-pre" }, m.pre, f);
+  const n = el("p", { class: "cc-numero" }, undefined, f) as HTMLElement;
+  n.style.setProperty("--chars", String(Math.max(2, m.num[0].length)));
+  dado(m.num[0], m.num[1], n);
+  el("p", { class: "cc-pos" }, m.pos, f);
+  trechos(el("p", { class: "cc-legenda" }, undefined, f), m.legenda);
+  return f;
+}
+
 /* Carrossel tradicional: um cartaz por vez, setas nos lados e uma barra por cartaz embaixo.
    Troca sozinho a cada 8 s (a barra ativa é o relógio) e para quando a pessoa escolhe um cartaz. */
 interface Aba { id: string; nome: string }
@@ -330,6 +345,8 @@ function carrossel(abas: Aba[]): void {
     atual = (i + n) % n;
     slides.forEach((s, j) => { s.classList.toggle("ativo", j === atual); s.toggleAttribute("inert", j !== atual); });
     botoes.forEach((b, j) => { b.setAttribute("aria-selected", String(j === atual)); b.tabIndex = j === atual ? 0 : -1; });
+    carregarFoto(slides[atual].querySelector(".foto"));
+    carregarFoto(slides[(atual + 1) % n].querySelector(".foto"));
     if (foco) botoes[atual].focus();
   }
   pontos.addEventListener("keydown", (e) => {
@@ -380,10 +397,10 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const tr275 = tr && numDe(tr, /Linha 11/), tr90 = tr && numDe(tr, /Prazo/), trVolta = tr && fonteDe(tr, /retoma-operacao/);
   if (tr && tr275 && tr90) cartazes.push({
     id: "cartaz-trivia", nome: "Trens privatizados", cor: "laranja", foto: FOTOS.trivia, pre: "Linha 11 privatizada:", num: ["+275%", tr275], pos: "de ocorrências",
-    legenda: ["Na operação assistida da Trivia Trens, segundo o MP-SP. Depois de um incêndio na Linha 12, a Artesp mandou a CPTM reassumir as linhas 11, 12 e 13 por ", ["90 dias", tr90], ".",
+    legenda: ["Alta registrada pelo MP-SP enquanto a Trivia Trens dividia a operação com a CPTM. Dois dias depois de a Trivia assumir sozinha, um incêndio na Linha 12 levou a Artesp a devolver as linhas 11, 12 e 13 à CPTM por ", ["90 dias", tr90], ".",
       ...(trVolta ? [" A Trivia voltou às linhas 11 e 12 em ", ["26 de novembro", trVolta] as Trecho, "."] : []),
       " O governo chama a concessão de essencial para modernizar o serviço."],
-    carimbo: "Operação assistida", mais: ["Mais sobre a concessão", `#ato-${tr.id}`],
+    carimbo: "Devolvida em 2 dias", mais: ["Mais sobre a concessão", `#ato-${tr.id}`],
   });
 
   const ag = ato("reajuste-tarifa-sabesp-2027");
@@ -438,14 +455,16 @@ function desenharContador(p: Plantao | null, op: Operador | null): void {
     pos.textContent = `${tempo[1]} sem falha nos trilhos de São Paulo`;
     const u = c.ultima;
     const prefixo = u.linhas.length && !/linha/i.test(u.titulo) ? `${linhasTxt(u.linhas)}, ` : "";
-    leg.append(el("strong", {}, "Última: "), `${prefixo}${quando(u.momento)}. ${u.titulo.replace(/\.$/, "")}. Fonte: `);
-    link(u.url, u.fonte, leg);
+    // o título já traz o horário e o operador; o link leva ao documento
+    const dia = /\d+h\d+/.test(u.titulo) ? quando(u.momento).replace(/, \d+h\d+$/, "") : quando(u.momento);
+    leg.append(el("strong", {}, "Última falha: "), `${prefixo}${dia}. `);
+    link(u.url, u.titulo.replace(/\.$/, ""), leg);
     leg.append(".");
     if (c.falhas_7d > 0) { car.textContent = `${plural(c.falhas_7d, "falha", "falhas")} em 7 dias`; car.hidden = false; }
   } else if (tempo && op && op.ultima_falha) {
     num.replaceChildren(dado(tempo[0], { url: VIA_STATUS, nome: "ViaMobilidade" }));
     pos.textContent = `${tempo[1]} sem falha nas linhas 8 e 9`;
-    leg.append(el("strong", {}, "Última: "), `${nomeLinha(op.ultima_falha.linha)}, ${quando(op.ultima_falha.momento)}. Fonte: `);
+    leg.append(el("strong", {}, "Última falha: "), `${nomeLinha(op.ultima_falha.linha)}, ${quando(op.ultima_falha.momento)}, segundo a `);
     link(VIA_STATUS, "ViaMobilidade", leg);
     leg.append(".");
   } else {
@@ -546,7 +565,7 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
   sel.addEventListener("change", () => { linhaSemana = sel.value; if (linhaSemana) temaSemana = "trilhos"; grade(); });
 
   const area = el("div", { class: "semana" }, undefined, box);
-  el("p", { class: "semana-nota" }, `Atualizado ${quando(p.atualizado)}. Avisos dos operadores, Defesa Civil e noticiário.`, box);
+  el("p", { class: "semana-nota" }, `Fontes: empresas que operam as linhas, Defesa Civil e imprensa. Atualizado ${quando(p.atualizado)}.`, box);
 
   function visivel(o: Ocorrencia): boolean {
     if (temaSemana === "chuva") return o.dominio !== "trilhos";
@@ -575,17 +594,28 @@ function desenharSemana(box: HTMLElement, p: Plantao): void {
       el("span", { class: "semana-n" }, nf(contadas), n);
       el("span", { class: "semana-rot" }, contaChuva ? (contadas === 1 ? "ocorrência" : "ocorrências") : (contadas === 1 ? "falha" : "falhas"), n);
       const ul = el("ul", {}, undefined, col);
-      for (const o of itens) {
+      const LIMITE = 5;
+      itens.forEach((o, i) => {
         const li = el("li", { class: o.dominio === "trilhos" ? "oc" : "oc chuva" }, undefined, ul);
-        const topo = el("div", { class: "oc-topo" }, undefined, li);
+        if (i >= LIMITE) li.hidden = true;
+        const det = el("details", {}, undefined, li);
+        const sm = el("summary", {}, undefined, det);
+        const topo = el("span", { class: "oc-topo" }, undefined, sm);
         o.linhas.forEach((l) => selo(l, topo));
         if (hora(o.momento)) el("time", { datetime: o.momento }, hora(o.momento), topo);
         if (o.dominio !== "trilhos") topo.append(" Chuva");
-        if (o.fontes[0]) link(o.fontes[0].url, o.titulo, li); else li.append(o.titulo);
-        const fts = el("span", { class: "oc-fontes" }, [...new Set(o.fontes.map((f) => f.veiculo))].join(", "), li);
-        if (!o.confirmada) el("span", { class: "oc-aberta" }, "só uma fonte", fts);
+        if (!o.confirmada) el("span", { class: "oc-aberta" }, "só uma fonte", topo);
+        el("span", { class: "oc-titulo" }, o.titulo, sm);
+        const unicas = o.fontes.filter((f, j) => o.fontes.findIndex((g) => g.veiculo === f.veiculo) === j);
+        const fts = el("p", { class: "oc-fontes" }, unicas.length === 1 ? "Fonte: " : "Fontes: ", det);
+        unicas.forEach((f, j) => { if (j) fts.append(", "); link(f.url, f.veiculo, fts); });
+      });
+      if (itens.length > LIMITE) {
+        const resto = itens.length - LIMITE;
+        const b = el("button", { type: "button", class: "oc-mais" }, `Mais ${resto}`, col);
+        b.addEventListener("click", () => { ul.querySelectorAll("li[hidden]").forEach((x) => ((x as HTMLElement).hidden = false)); b.remove(); });
       }
-      if (!itens.length) el("p", { class: "semana-vazio" }, "Nada registrado.", col);
+      if (!itens.length) el("p", { class: "semana-vazio" }, "Nenhuma ocorrência.", col);
     }
   }
   grade();
@@ -599,27 +629,42 @@ function capTrilhos(t: Trilhos): void {
   const op = t.operador;
   const via: Ref = { url: VIA_STATUS, nome: "ViaMobilidade, situação das linhas" };
   if (op) {
-    const topo = bloco(corpo);
-    el("h3", {}, "Linhas 8 e 9, aviso por aviso", topo);
-    numeros(topo, [
-      [nf(op.dias_cobertos), `dias com registro, de ${dataBR(op.periodo[0])} a ${dataBR(op.periodo[1])}`],
-      [`${nf(op.horas_afetadas, 0)} h`, "de circulação prejudicada, somadas"],
-      [duracao(op.duracao_mediana_min), "de duração típica (mediana)"],
-      [`${nf(op.pct_hora_pico, 0)}%`, "começaram na hora do rush"],
-    ], via);
+    const falhas = op.por_linha.reduce((acc, l) => acc + l.episodios, 0);
+    manchete(corpo, {
+      cor: "laranja", pre: "Linhas 8 e 9:", num: [`${nf(op.horas_afetadas, 0)} h`, via], pos: "de circulação prejudicada",
+      legenda: [
+        "São pelo menos ", [plural(falhas, "falha", "falhas"), via], ` desde ${dataBR(op.periodo[0])}, segundo a ViaMobilidade. A falha típica dura `,
+        [duracao(op.duracao_mediana_min), via], ", e ", [`${nf(op.pct_hora_pico, 0)}%`, via], " começaram na hora do rush.",
+      ],
+    });
 
     const mb = bloco(corpo, 7);
-    el("p", { class: "nota" }, "Falhas a cada 30 dias. Coluna tracejada: mês com poucos dias de dados. Mês vazio: sem dados.", mb);
+    el("h3", {}, "Falhas por mês", mb);
+    const legM = el("p", { class: "legenda legenda-solta" }, undefined, mb) as HTMLElement;
+    chaveLegenda(legM, "Mês incompleto, levado a 30 dias", "transparent", true);
+    legM.lastElementChild?.querySelector(".chave")?.classList.add("vazada");
+    el("span", {}, "Em branco: sem informação", legM);
+    // no celular, uma linha por vez
+    const abasL = el("div", { class: "abas-linhas", role: "group", "aria-label": "Escolher a linha" }, undefined, mb);
     const mult = el("div", { class: "multiplos" }, undefined, mb);
+    const figsL: HTMLElement[] = [], botoesL: HTMLButtonElement[] = [];
+    const escolher = (k: number) => {
+      figsL.forEach((f, j) => f.classList.toggle("fora", j !== k));
+      botoesL.forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
+    };
     const yComum = Math.max(...op.mensal.map((m) => m.por_30_dias ?? 0));
     for (const pl of op.por_linha) {
       const meses = op.mensal.filter((m) => m.linha === pl.linha);
       const f = figura(mult, nomeLinha(pl.linha), `${pl.episodios} falhas, ${nf(pl.horas_afetadas, 0)} h prejudicadas, ${pl.interrupcoes} com circulação interrompida`, {
-        cabecalho: ["Mês", "Dias com dados", "Falhas", "Por 30 dias"],
+        cabecalho: ["Mês", "Dias observados", "Falhas", "Por 30 dias"],
         linhas: meses.map((m) => [mesCurto(m.mes), m.dias_cobertos, m.episodios, m.por_30_dias === null ? "sem dado" : nf(m.por_30_dias, 1)]),
       });
       f.legenda.remove();
       ligarNumeros(f.fig.querySelector(".grafico-sub"), via);
+      const k = figsL.push(f.fig) - 1;
+      const bt = el("button", { type: "button" }, nomeLinha(pl.linha), abasL) as HTMLButtonElement;
+      bt.addEventListener("click", () => escolher(k));
+      botoesL.push(bt);
       const s = selo(pl.linha, document.createElement("span"));
       s.style.cssText += ";width:1.6rem;height:1.6rem;font-size:.8rem;float:left;margin:1px .5rem 0 0";
       f.fig.querySelector("figcaption")!.prepend(s);
@@ -628,25 +673,26 @@ function capTrilhos(t: Trilhos): void {
         contorno: m.por_30_dias !== null && m.dias_cobertos < 20,
         titulo: `${mesCurto(m.mes)}, linha ${pl.linha}`,
         dica: m.por_30_dias === null
-          ? [{ rotulo: "", valor: m.dias_cobertos ? `só ${m.dias_cobertos} dias com dados` : "sem dados" }]
-          : [{ rotulo: "Falhas", valor: String(m.episodios) }, { rotulo: "Por 30 dias", valor: nf(m.por_30_dias, 1) }, { rotulo: "Dias com dados", valor: String(m.dias_cobertos) }],
+          ? [{ rotulo: "", valor: m.dias_cobertos ? `só ${m.dias_cobertos} dias observados` : "sem informação" }]
+          : [{ rotulo: "Falhas", valor: String(m.episodios) }, { rotulo: "Por 30 dias", valor: nf(m.por_30_dias, 1) }, { rotulo: "Dias observados", valor: String(m.dias_cobertos) }],
       }));
       colunas(f.area, dados, { altura: 200, fmt: (v) => nf(v), maxRotulos: 6, yMax: yComum });
     }
+    escolher(0);
 
     const bc = bloco(corpo, 5);
-    el("h3", {}, "Causa informada no aviso", bc);
-    const fc = figura(bc, "Falhas por causa", "Linhas 8 e 9 somadas. “Não informada” quando o aviso não diz.", {
+    el("h3", {}, "O que causou as falhas", bc);
+    const fc = figura(bc, "Falhas por causa, linhas 8 e 9", "Causa dita pela ViaMobilidade. “Não informada”: a empresa não disse.", {
       cabecalho: ["Causa", "Falhas"], linhas: op.causas.map((c) => [c.rotulo, c.episodios]),
     });
     fc.legenda.remove();
     barrasH(fc.area, op.causas.map((c) => ({ rotulo: c.rotulo, valor: c.episodios, cor: cor("--marca-enfase") })));
 
     const bl = bloco(corpo);
-    el("h3", {}, "Os avisos, um por um", bl);
+    el("h3", {}, "Todas as falhas", bl);
     const lista = [...op.episodios_lista].sort((a, b) => b.inicio.localeCompare(a.inicio));
     const abre = el("details", { class: "abre-lista" }, undefined, bl);
-    el("summary", { class: "botao" }, `Ver os ${lista.length} avisos, do mais recente ao mais antigo`, abre);
+    el("summary", { class: "botao" }, `Ver as ${lista.length} falhas, da mais recente à mais antiga`, abre);
     const ul = el("ul", { class: "log" }, undefined, abre);
     const item = (e: Episodio) => {
       const li = el("li", {}, undefined, ul);
@@ -664,33 +710,39 @@ function capTrilhos(t: Trilhos): void {
     const cab = bloco(corpo);
     el("h3", {}, "As contas da própria CPTM", cab);
     el("p", { class: "texto" }, "Vezes por ano em que a circulação parou totalmente em algum trecho das linhas da CPTM.", cab);
-    const parcial = cptm.anos.find((a) => !a.completo);
-    const grupos: string[] = [];
-    let ultimo = "";
-    for (const a of cptm.anos) {
-      const ls = a.linhas.join(", ");
-      if (ls !== ultimo) { grupos.push(`${a.ano}: linhas ${ls}`); ultimo = ls; }
-    }
-    const fc2 = figura(bloco(corpo, 7), "Paralisações totais de trecho nas linhas da CPTM, por ano", "Contagem oficial da CPTM. O número de linhas operadas caiu ao longo do tempo.", {
+    // Só anos completos: no ano em curso a CPTM já não opera as mesmas linhas.
+    const anos = cptm.anos.filter((a) => a.completo);
+    const minus = (s: string) => s.replace(/^(As|A) /, (m) => m.toLowerCase());
+    // o rodapé conta, em ordem, as linhas que a CPTM perdeu
+    const mudancas: string[] = [`Em ${anos[0].ano}, a CPTM operava as ${linhasTxt(anos[0].linhas).replace(/^Linhas/, "linhas")}.`];
+    cptm.anos.forEach((a, i) => {
+      const antes = i ? cptm.anos[i - 1].linhas : a.linhas;
+      const sairam = antes.filter((l) => !a.linhas.includes(l));
+      if (sairam.length && !cptm.anos[i - 1]?.obs) mudancas.push(`Em ${a.ano}, ${linhasTxt(sairam).replace(/^Linhas/, "as linhas")} ${sairam.length > 1 ? "deixaram" : "deixou"} a CPTM.`);
+      if (a.obs) {
+        const foram: string[] = a.obs.match(/\d+/g) ?? [];
+        const ficou = a.linhas.filter((l) => !foram.includes(l));
+        mudancas.push(`Em ${a.ano}, ${minus(a.obs.replace(" a partir de julho", " em julho").replace(/\.$/, ""))}${!a.completo && ficou.length ? `, e a CPTM ficou só com a ${linhasTxt(ficou)}` : ""}.`);
+      }
+    });
+    const fc2 = figura(bloco(corpo, 7), `Paralisações totais nas linhas da CPTM, ${anos[0].ano} a ${anos[anos.length - 1].ano}`, "Contagem da própria CPTM.", {
       cabecalho: ["Ano", "Paralisações", "Por falha da CPTM", "Linhas operadas"],
-      linhas: cptm.anos.map((a) => [a.completo ? a.ano : `${a.ano} (até ${dataBR(a.ate)})`, a.total, a.internas ?? "sem dado", a.linhas.join(", ")]),
-    }, [`Linhas operadas pela CPTM a partir de ${grupos.join(". A partir de ")}.`,
-      ...cptm.anos.filter((a) => a.obs).map((a) => `${a.ano}: ${a.obs}`),
-      parcial ? `A coluna tracejada de ${parcial.ano} vai só até ${dataBR(parcial.ate)}.` : ""].filter(Boolean).join(" "));
+      linhas: anos.map((a) => [a.ano, a.total, a.internas ?? "sem dado", a.linhas.join(", ")]),
+    }, mudancas.join(" "));
     chaveLegenda(fc2.legenda, "Governos anteriores", cor("--marca-apagada"), true);
     chaveLegenda(fc2.legenda, "Governo Tarcísio", cor("--marca-enfase"), true);
-    colunas(fc2.area, cptm.anos.map((a) => ({
-      rotulo: a.completo ? String(a.ano) : `${a.ano}*`, valor: a.total,
-      cor: a.ano >= 2023 ? cor("--marca-enfase") : cor("--marca-apagada"), contorno: !a.completo,
-      titulo: `${a.ano}${a.completo ? "" : ` (até ${dataBR(a.ate)})`}`,
+    colunas(fc2.area, anos.map((a) => ({
+      rotulo: String(a.ano), valor: a.total,
+      cor: a.ano >= 2023 ? cor("--marca-enfase") : cor("--marca-apagada"),
+      titulo: String(a.ano),
       dica: [{ rotulo: "Paralisações", valor: String(a.total) }, { rotulo: "Por falha da CPTM", valor: a.internas === null ? "sem dado" : String(a.internas) }, { rotulo: "Linhas", valor: a.linhas.join(", ") }],
     })), { altura: 240 });
     const box = el("div", { class: "destaque s5" }, undefined, corpo);
     box.style.marginTop = "0";
-    const refCptm: Ref = { url: cptm.anos[cptm.anos.length - 1].fonte_url, nome: "CPTM, Portal da Transparência" };
+    const refCptm: Ref = { url: anos[anos.length - 1].fonte_url, nome: "CPTM, Portal da Transparência" };
     for (const tx of cptm.texto) comDados(el("p", {}, undefined, box), tx, refCptm);
     const pf = el("p", { class: "nota" }, "Fonte: ", box);
-    link(cptm.anos[cptm.anos.length - 1].fonte_url, "CPTM, Portal da Transparência, planilhas de ocorrências notáveis", pf);
+    link(anos[anos.length - 1].fonte_url, "CPTM, Portal da Transparência, planilhas de ocorrências notáveis", pf);
     pf.append(".");
   }
 
@@ -699,7 +751,7 @@ function capTrilhos(t: Trilhos): void {
     const ba = bloco(corpo, 5);
     el("h3", {}, "A nota do regulador", ba);
     el("p", {}, `A Artesp, agência que fiscaliza as concessões, dá a cada linha privada um índice de qualidade. 1,00 é o contrato cumprido.`, ba);
-    const fi = figura(ba, `Índice de Qualidade dos Serviços, ${iqs.linhas[0].ano}`, "Linhas concedidas. 1,00 = meta do contrato cumprida.", {
+    const fi = figura(ba, `Índice de Qualidade dos Serviços, ${iqs.linhas[0].ano}`, "Linhas operadas por empresas privadas.", {
       cabecalho: ["Linha", "Índice"], linhas: iqs.linhas.map((l) => [nomeLinha(l.linha), nf(l.valor, 2)]),
     });
     fi.legenda.remove();
@@ -715,7 +767,7 @@ function capTrilhos(t: Trilhos): void {
   if (incTrilhos.length) {
     const bi = bloco(corpo, iqs?.linhas.length ? 7 : undefined);
     el("h3", {}, "Incidentes graves desde 2019", bi);
-    el("p", { class: "nota" }, "Uma seleção dos casos que saíram na imprensa.", bi);
+    el("p", { class: "nota" }, "Casos noticiados pela imprensa.", bi);
     const lst = el("ul", { class: "log" }, undefined, bi);
     const ordenados = [...incTrilhos].sort((a, b) => b.data.localeCompare(a.data));
     const itemInc = (inc: Incidente) => {
@@ -744,32 +796,48 @@ function capTrilhos(t: Trilhos): void {
 /* ------------------------------------------------------------------ segurança */
 function capSeguranca(s: Seguranca): void {
   const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Pessoas mortas por policiais em serviço e de folga, segundo a Secretaria da Segurança Pública.", "rosa");
-  const tx = el("div", { class: "texto s5" }, undefined, corpo);
   const sspTri: Ref = { url: s.fontes[0].url, nome: s.fontes[0].nome ?? "SSP-SP" };
   const sspMes: Ref = s.fontes[1] ? { url: s.fontes[1].url, nome: s.fontes[1].nome ?? "SSP-SP" } : sspTri;
+  const antes = s.serie_anual.filter((a) => a.completo && a.ano >= 2019 && a.ano <= 2022);
+  const ult = [...s.serie_anual].reverse().find((a) => a.completo);
+  if (antes.length && ult && ult.ano >= 2023) {
+    const media = antes.reduce((acc, a) => acc + a.mortos, 0) / antes.length;
+    const pct = Math.round((ult.mortos / media - 1) * 100);
+    manchete(corpo, {
+      cor: "papel", pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, sspTri],
+      pos: "em relação à média de antes do mandato",
+      legenda: ["De 2019 a 2022, a média foi de ", [`${nf(Math.round(media))} mortes`, sspTri], " por ano."],
+    });
+  }
+  const tx = el("div", { class: "texto s5" }, undefined, corpo);
   for (const p of s.texto) comDados(el("p", {}, undefined, tx), p, /homic/i.test(p) && !/polícia matou/i.test(p) ? sspMes : sspTri);
   const c = s.comparacao_baseline;
   const box = el("div", { class: "destaque" }, undefined, tx);
   comDados(el("p", {}, undefined, box), c.texto, sspTri);
   const claro = c.veredito === "aumento" || c.veredito === "queda";
-  el("p", { class: "nota" }, `${claro ? "A diferença é maior do que o acaso explicaria" : "A diferença pode ser acaso"} (intervalo de 95% para a razão: ${nf(c.ic95[0], 2)} a ${nf(c.ic95[1], 2)}).`, box);
+  el("p", { class: "nota" }, claro ? "É pouco provável que essa diferença seja acaso." : "A diferença é pequena demais para descartar o acaso.", box);
 
   const anos = s.serie_anual;
   const ultimoCompleto = [...anos].reverse().find((a) => a.completo)!;
   const menor = anos.filter((a) => a.completo).reduce((a, b) => (b.mortos < a.mortos ? b : a));
   const parcial = anos.find((a) => !a.completo);
+  const periodoParcial = parcial ? `jan. a ${MESES[parcial.trimestres * 3 - 1]}` : "";
   const f1 = figura(bloco(corpo, 7), "Mortes pela polícia por ano, estado de São Paulo", "PM e Polícia Civil, em serviço e de folga",
-    { cabecalho: ["Ano", "Mortos", "PM em serviço", "PM de folga", "Polícia Civil", "Governo"], linhas: anos.map((a) => [a.completo ? a.ano : `${a.ano} (parcial)`, a.mortos, a.pm_servico, a.pm_folga, a.pc, a.governo]) },
-    parcial ? `${parcial.ano}: só ${parcial.trimestres} trimestres publicados, por isso a coluna tracejada.` : undefined);
+    { cabecalho: ["Ano", "Mortos", "PM em serviço", "PM de folga", "Polícia Civil", "Governo"], linhas: anos.map((a) => [a.completo ? a.ano : `${a.ano} (${periodoParcial})`, a.mortos, a.pm_servico, a.pm_folga, a.pc, a.governo]) },
+    parcial ? `A SSP publicou os números de ${parcial.ano} até ${MESES_LONGOS[parcial.trimestres * 3 - 1]}.` : undefined);
   chaveLegenda(f1.legenda, "Governos anteriores", cor("--marca-apagada"), true);
   chaveLegenda(f1.legenda, "Governo Tarcísio", cor("--marca-enfase"), true);
+  if (parcial) {
+    chaveLegenda(f1.legenda, `${parcial.ano}, ${periodoParcial}`, "transparent", true);
+    f1.legenda.lastElementChild?.querySelector(".chave")?.classList.add("vazada");
+  }
   colunas(f1.area, anos.map((a) => ({
-    rotulo: a.completo ? String(a.ano) : `${a.ano}*`,
+    rotulo: String(a.ano),
     valor: a.mortos,
     cor: a.ano >= 2023 ? cor("--marca-enfase") : cor("--marca-apagada"),
     contorno: !a.completo,
     rotuloDireto: a === menor || a === ultimoCompleto || a === parcial ? nf(a.mortos) : undefined,
-    titulo: `${a.ano}${a.completo ? "" : ` (até o ${a.trimestres}º trimestre)`}, ${a.governo}`,
+    titulo: `${a.ano}${a.completo ? "" : `, ${periodoParcial}`}, ${a.governo}`,
     dica: [{ rotulo: "Mortos", valor: nf(a.mortos) }, { rotulo: "PM em serviço", valor: nf(a.pm_servico) }, { rotulo: "PM de folga", valor: nf(a.pm_folga) }, { rotulo: "Polícia Civil", valor: nf(a.pc) }],
   })), { altura: 300 });
 
@@ -781,14 +849,14 @@ function capSeguranca(s: Seguranca): void {
   const idxH = completos.map((a) => Math.round((a.vitimas_homicidio / hBase) * 1000) / 10);
   const rot = completos.map((a) => String(a.ano));
   const i2023 = rot.indexOf("2023");
-  const f2 = figura(bloco(corpo, 5), "Mortes pela polícia e vítimas de homicídio, em índice", "Linha tracejada: média de 2019 a 2022 = 100. Só anos completos.",
-    { cabecalho: ["Ano", "Mortes pela polícia", "Índice", "Vítimas de homicídio", "Índice"], linhas: completos.map((a, i) => [a.ano, a.mortos, nf(idxM[i], 1), a.vitimas_homicidio, nf(idxH[i], 1)]) },
-    "Homicídio doloso não inclui mortes por intervenção policial: as duas séries não se sobrepõem.");
+  const f2 = figura(bloco(corpo, 5), "Mortes pela polícia e assassinatos, comparados a antes do mandato", "100 = média de 2019 a 2022. Acima de 100, mais mortes do que antes.",
+    { cabecalho: ["Ano", "Mortes pela polícia", "Em relação a 2019–2022", "Vítimas de assassinato", "Em relação a 2019–2022"], linhas: completos.map((a, i) => [a.ano, a.mortos, nf(idxM[i], 1), a.vitimas_homicidio, nf(idxH[i], 1)]) },
+    "Os assassinatos (homicídios dolosos) não incluem as mortes pela polícia, que a SSP conta à parte.");
   chaveLegenda(f2.legenda, "Mortes pela polícia", cor("--serie-vermelha"));
-  chaveLegenda(f2.legenda, "Vítimas de homicídio doloso", cor("--serie-azul"));
+  chaveLegenda(f2.legenda, "Vítimas de assassinato", cor("--serie-azul"));
   linhas(f2.area, rot, [
     { id: "m", nome: "Mortes pela polícia", cor: cor("--serie-vermelha"), valores: idxM, rotuloFinal: `Polícia: ${nf(idxM[idxM.length - 1], 0)}` },
-    { id: "h", nome: "Homicídios", cor: cor("--serie-azul"), valores: idxH, rotuloFinal: `Homicídios: ${nf(idxH[idxH.length - 1], 0)}` },
+    { id: "h", nome: "Assassinatos", cor: cor("--serie-azul"), valores: idxH, rotuloFinal: `Assassinatos: ${nf(idxH[idxH.length - 1], 0)}` },
   ], { fmt: (v) => nf(v, 0), referencia: { valor: 100, rotulo: "" }, faixa: i2023 >= 0 ? { de: i2023, ate: rot.length - 1, rotulo: "Governo Tarcísio" } : undefined, yMin: 0 });
 
   const bb = bloco(corpo, 7);
@@ -798,7 +866,7 @@ function capSeguranca(s: Seguranca): void {
   const rotB = bs.map((b) => tri(b.periodo));
   const iMax = bs.reduce((im, b, i) => (b.participacao_pct > bs[im].participacao_pct ? i : im), 0);
   const iB23 = bs.findIndex((b) => b.periodo.startsWith("2023"));
-  const f3 = figura(bb, "Parcela das mortes pela polícia que aconteceu na Baixada Santista", "Por trimestre, em % do total do estado (Deinter 6)",
+  const f3 = figura(bb, "Parcela das mortes pela polícia que aconteceu na Baixada Santista", "Por trimestre, em % das mortes pela polícia no estado",
     { cabecalho: ["Trimestre", "Baixada", "Estado", "%"], linhas: bs.map((b) => [tri(b.periodo), b.mortos, b.estado, nf(b.participacao_pct, 1)]) });
   f3.legenda.remove();
   linhas(f3.area, rotB, [{ id: "b", nome: "Baixada Santista", cor: cor("--serie-vermelha"), valores: bs.map((b) => b.participacao_pct) }], {
@@ -938,10 +1006,37 @@ function capMetodo(s: Seguranca, p: Plantao | null): void {
   if (imprensa.length) fontes.push(`Imprensa: ${imprensa.join(", ")}.`);
   lista("Fontes", fontes, 4);
   lista("Limites", [
-    "O histórico das linhas 8 e 9 começa em maio de 2025 e tem lacunas. Dias sem dados não contam como dias sem falha.",
-    "Só a CPTM publica uma série oficial de paralisações desde 2019. As outras linhas não têm série comparável.",
+    "O histórico das linhas 8 e 9 começa em maio de 2025 e não cobre todos os dias.",
+    "Só a CPTM publica uma contagem anual de paralisações desde 2019. O Metrô e as empresas privadas não publicam nada comparável.",
     "Alagamentos entram na lista dos últimos 7 dias, mas a drenagem urbana é, na maior parte, responsabilidade das prefeituras.",
   ], 4);
+}
+
+/* ------------------------------------------------------------------ menu fixo */
+function barraFixa(): void {
+  const topo = document.querySelector<HTMLElement>(".topo");
+  const nav = topo?.querySelector("nav");
+  if (!topo || !nav || !("IntersectionObserver" in window)) return;
+  const barra = el("div", { class: "barra" }, undefined, document.body) as HTMLElement;
+  const marca = el("a", { href: "#", class: "barra-marca" }, "Tarcisômetro", barra);
+  marca.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0 }); });
+  const nav2 = nav.cloneNode(true) as HTMLElement;
+  nav2.setAttribute("aria-label", "Seções, atalho");
+  barra.append(nav2);
+  const ver = (v: boolean) => { barra.classList.toggle("visivel", v); barra.toggleAttribute("inert", !v); };
+  ver(false);
+  new IntersectionObserver(([e]) => ver(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(topo);
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".topo nav a, .barra nav a")];
+  const marcar = (id: string) => {
+    for (const a of links) {
+      const sim = a.getAttribute("href") === `#${id}`;
+      if (sim) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      if (sim && a.closest(".barra")) nav2.scrollTo({ left: Math.max(0, a.offsetLeft - 24) });
+    }
+  };
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); }), { rootMargin: "-40% 0px -55% 0px" });
+  for (const a of nav.querySelectorAll("a")) { const sec = document.getElementById(a.getAttribute("href")!.slice(1)); if (sec) obs.observe(sec); }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) marcar(""); }, { rootMargin: "-40% 0px -55% 0px" }).observe(secao("conteudo").firstElementChild!);
 }
 
 /* ------------------------------------------------------------------ plantão ao vivo */
@@ -971,6 +1066,7 @@ async function iniciar(): Promise<void> {
     capSeguranca(seg);
     capAtos(atos);
     capMetodo(seg, plantao);
+    barraFixa();
     secao("gerado-em").textContent = `Dados atualizados em ${dataBR(resumo.gerado_em, true)}.`;
     await atualizarPlantao(trilhos);
     setInterval(() => void atualizarPlantao(trilhos), 60_000);

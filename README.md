@@ -1,7 +1,9 @@
 # Tarcisômetro
 
 Site que mede o governo de São Paulo (desde 1º de janeiro de 2023) com dados públicos:
-falhas nas linhas de trem, mortes pela polícia e decisões do governo. Cada número tem fonte.
+falhas nas linhas de trem, mortes pela polícia e decisões do governo.
+
+Todo texto do site segue a [linha editorial](LINHA_EDITORIAL.md).
 
 ## Como rodar
 

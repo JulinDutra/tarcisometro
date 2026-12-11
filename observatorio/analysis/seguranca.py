@@ -93,29 +93,25 @@ def build() -> dict:
     if maior_desde:
         manchete_sub = f"É o maior número desde {maior_desde}."
     else:
-        manchete_sub = "É o maior número da série oficial iniciada em 2017."
+        manchete_sub = f"Nenhum ano desde {min(anos_completos)} teve tantas."
 
-    def direcao(x: float) -> str:
-        return f"{fmt.pct(abs(x))} {'a mais' if x >= 0 else 'a menos'}"
-
+    # A comparação das mortes pela polícia com 2019–2022 vira o cartaz do capítulo; aqui só o contexto.
     linhas_texto = [
-        f"Nos quatro anos antes do mandato, de 2019 a 2022, a polícia matou em média {fmt.n(base_mortos, 0)} pessoas por ano. "
-        f"Em {ultimo_ano}, foram {direcao(var_base)}.",
-        f"Na mesma comparação, as vítimas de homicídio doloso foram {direcao(var_hom_base)}.",
-        f"Para cada 100 vítimas de homicídio, a polícia matou {fmt.n(base_razao, 1)} pessoas em 2019–2022 "
+        f"Em {ultimo_ano}, os assassinatos (homicídios dolosos) ficaram {fmt.pct(abs(var_hom_base))} "
+        f"{'acima' if var_hom_base >= 0 else 'abaixo'} da média de 2019 a 2022.",
+        f"Para cada 100 pessoas assassinadas, a polícia matou {fmt.n(base_razao, 1)} de 2019 a 2022 "
         f"e {fmt.n(vult.mortos_por_100_homicidios, 1)} em {ultimo_ano}"
-        + (", a maior proporção da série." if recorde_razao == ultimo_ano else "."),
+        + (f", a maior proporção desde {min(anos_completos)}." if recorde_razao == ultimo_ano else "."),
     ]
     if cmp_base.veredito == "aumento":
-        comparacao = (f"Contando o mandato inteiro, desde 2023: {fmt.n(cmp_base.taxa_a, 0)} mortes por trimestre, contra "
-                      f"{fmt.n(cmp_base.taxa_b, 0)} em 2019–2022 ({fmt.pct(cmp_base.variacao_pct, sinal=True)}).")
+        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
+                      f"contra {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022 ({fmt.pct(cmp_base.variacao_pct, sinal=True)}).")
     elif cmp_base.veredito == "queda":
-        comparacao = (f"Na média do mandato, são {fmt.n(cmp_base.taxa_a, 0)} mortes por trimestre, abaixo das "
-                      f"{fmt.n(cmp_base.taxa_b, 0)} de 2019–2022. Esse dado é a favor do governo, e fica aqui.")
+        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
+                      f"abaixo das {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022.")
     else:
-        comparacao = (f"Na média do mandato inteiro ({fmt.n(cmp_base.taxa_a, 0)} por trimestre) o número fica "
-                      f"perto da média de 2019–2022 ({fmt.n(cmp_base.taxa_b, 0)}). O que mudou foi a direção: "
-                      f"a queda que vinha até 2022 virou alta.")
+        comparacao = (f"No mandato inteiro, desde 2023, a polícia matou em média {fmt.n(cmp_base.taxa_a, 0)} pessoas por trimestre, "
+                      f"perto das {fmt.n(cmp_base.taxa_b, 0)} de 2019 a 2022.")
 
     return {
         "id": "seguranca",
@@ -153,10 +149,10 @@ def build() -> dict:
             for r in est.itertuples()
         ],
         "baixada": {
-            "texto": (f"No pior trimestre ({int(pico.trimestre)}º de {int(pico.ano)}), a Baixada Santista concentrou "
-                      f"{fmt.n(pico.mortos_total)} das {fmt.n(pico.estado)} mortes pela polícia do estado "
-                      f"({fmt.pct(pico.participacao_pct, 1)}). Em 2019–2022, a região respondia por "
-                      f"{fmt.pct(part_base, 1)} do total."),
+            "texto": (f"No {int(pico.trimestre)}º trimestre de {int(pico.ano)}, o pior da região, {fmt.n(pico.mortos_total)} das "
+                      f"{fmt.n(pico.estado)} mortes pela polícia no estado aconteceram na Baixada Santista "
+                      f"({fmt.pct(pico.participacao_pct, 0)}). De 2019 a 2022, a região respondia por "
+                      f"{fmt.pct(part_base, 0)}."),
             "participacao_base_pct": part_base,
             "serie": [{"periodo": r.periodo, "mortos": int(r.mortos_total), "estado": int(r.estado),
                        "participacao_pct": float(r.participacao_pct)} for r in bx.itertuples()],
@@ -168,9 +164,6 @@ def build() -> dict:
              "url": "https://www.ssp.sp.gov.br/estatistica/dados-mensais"},
         ],
         "notas": [
-            "Mortos pela polícia = pessoas mortas em confronto com PM e PC em serviço + mortas por policiais de folga.",
-            "Homicídio doloso exclui mortes por intervenção policial (nota 8 da SSP); as duas séries não se sobrepõem.",
-            (f"Ano {int(anual.ano.max())} parcial: {int(completos.iloc[-1])} "
-             f"{'trimestre publicado' if int(completos.iloc[-1]) == 1 else 'trimestres publicados'}."),
+            "Mortes pela polícia: pessoas mortas por policiais militares e civis, em serviço ou de folga.",
         ],
     }

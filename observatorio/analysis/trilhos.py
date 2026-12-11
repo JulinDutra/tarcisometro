@@ -204,15 +204,18 @@ def _cptm_oficial(estat: list[dict]) -> dict | None:
             c = compare_rates(ev_a, len(mand), ev_b, len(base))
             anos_a = ", ".join(str(a["ano"]) for a in mand)
             anos_b = ", ".join(str(a["ano"]) for a in base)
-            linhas_txt = ", ".join(sorted(mesmas, key=int))
-            antes = (f"{fmt.n(ev_b)} paralisações em {anos_b}" if len(base) == 1
-                     else f"{fmt.n(ev_b / len(base), 1)} paralisações por ano em {anos_b}")
-            texto.append(f"Com as mesmas linhas ({linhas_txt}), foram {antes} e "
-                         f"{fmt.n(ev_a / len(mand), 1)} por ano no mandato ({anos_a}).")
+            ls = sorted(mesmas, key=int)
+            linhas_txt = f"{', '.join(ls[:-1])} e {ls[-1]}" if len(ls) > 1 else ls[0]
+            antes = (f"{fmt.n(ev_b)} paralisações em {base[0]['ano']}" if len(base) == 1
+                     else f"em média {fmt.n(ev_b / len(base), 0)} paralisações por ano de {base[0]['ano']} a {base[-1]['ano']}")
+            mandato = (f"no mandato, {fmt.n(ev_a)} em {mand[0]['ano']}" if len(mand) == 1
+                       else f"em média, {fmt.n(ev_a / len(mand), 0)} por ano de {mand[0]['ano']} a {mand[-1]['ano']}")
+            n_linhas = len(mesmas)
+            texto.append(f"Nas mesmas {fmt.n(n_linhas)} linhas ({linhas_txt}), foram {antes} e, {mandato}.")
             texto.append({
-                "aumento": "A alta é maior do que o acaso explicaria.",
-                "queda": "A queda é maior do que o acaso explicaria.",
-            }.get(c.veredito, "Com números tão pequenos, a diferença pode ser acaso."))
+                "aumento": "A alta é grande demais para ser acaso.",
+                "queda": "A queda é grande demais para ser acaso.",
+            }.get(c.veredito, "A diferença é pequena demais para dizer que melhorou ou piorou."))
             comparacao = {"razao": c.razao, "ic95": c.ic95, "veredito": c.veredito}
     internas = [a for a in anos if a["internas"] is not None and a["completo"]]
     if len(internas) >= 2:
@@ -260,10 +263,9 @@ def build() -> dict:
         "pendente_ddt": ddt is None,
         "curados": cur,
         "notas": [
-            "Falha = mensagem do operador que não é operação normal, encerramento ou atividade programada. "
-            "A classificação lê o texto da mensagem; obras e eventos ficam de fora.",
-            "Várias mensagens seguidas sobre o mesmo problema contam como um episódio. Se a mesma falha volta até 30 minutos depois do aviso de normalidade, segue o mesmo episódio.",
-            "Duração = até a próxima mensagem de operação normal, limitada a 12 horas.",
-            "Taxas usam apenas dias com dados. Dias sem dados não contam como dias sem falha.",
+            "Falha: qualquer aviso da ViaMobilidade que não seja de operação normal, fim de operação, obra ou evento programado.",
+            "Avisos seguidos sobre o mesmo problema contam como uma falha só, mesmo que a linha normalize e o problema volte em até 30 minutos.",
+            "A duração vai até o aviso de operação normal, com teto de 12 horas.",
+            "Dias sem informação não contam como dias sem falha.",
         ],
     }
