@@ -7,6 +7,7 @@
     python -m observatorio coletar --intervalo 300   # coletor ao vivo do Metrô
     python -m observatorio plantao                   # um ciclo do plantão (status + notícias)
     python -m observatorio vigiar --intervalo 300    # plantão a cada 5 min, sem parar
+    python -m observatorio cge-historico --dias 400  # alagamentos antigos do CGE, devagar
     python -m observatorio estado empacotar|restaurar ARQUIVO   # estado entre execuções na nuvem
 """
 
@@ -18,13 +19,14 @@ import time
 from pathlib import Path
 
 from . import config, export
-from .sources import curated, direto_dos_trens, metro_live, operador_log, ssp_mensal, ssp_trimestral
+from .sources import curated, direto_dos_trens, infosiga, metro_live, operador_log, ssp_mensal, ssp_trimestral
 
 FONTES = {
     "ssp_trimestral": ssp_trimestral,
     "ssp_mensal": ssp_mensal,
     "operador_log": operador_log,
     "direto_dos_trens": direto_dos_trens,
+    "infosiga": infosiga,
 }
 
 
@@ -69,6 +71,8 @@ def main(argv: list[str] | None = None) -> None:
     c = sub.add_parser("coletar")
     c.add_argument("--intervalo", type=int, default=300)
     sub.add_parser("plantao")
+    h = sub.add_parser("cge-historico")
+    h.add_argument("--dias", type=int, default=400)
     v = sub.add_parser("vigiar")
     v.add_argument("--intervalo", type=int, default=config.PLANTAO_INTERVALO_S)
     e = sub.add_parser("estado")
@@ -90,6 +94,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "plantao":
         from .sources import plantao
         print(plantao.resumo_linha(plantao.ciclo()))
+    elif a.cmd == "cge-historico":
+        from .sources import plantao
+        print(f"CGE: {plantao.historico_cge(a.dias)} dias lidos")
     elif a.cmd == "vigiar":
         from .sources import plantao
         try:

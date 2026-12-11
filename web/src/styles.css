@@ -243,6 +243,33 @@ main { overflow-x: clip; }
 .quadro-fonte a { color: #e9e9e9; }
 @keyframes pisca { 50% { opacity: 0.35; } }
 
+/* ------------------------------------------------------------------ placar do mandato
+   Contagem na parede: número enorme direto no concreto, a faixa de cor diz o tema. */
+.placar { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.placar-titulo {
+  font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 0.85; letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 4.4vw, 4.4rem); margin: 0 0 clamp(1rem, 1.8vw, 1.5rem); padding-top: 0.75rem; border-top: 6px solid var(--tinta);
+}
+.placar-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.6rem clamp(1.2rem, 2vw, 2rem); }
+.placa { --cor: var(--tinta); border-top: 10px solid var(--cor); padding-top: 0.65rem; display: flex; flex-direction: column; }
+.placa.rosa { --cor: var(--rosa); }
+.placa.laranja { --cor: var(--laranja); }
+.placa.azul { --cor: var(--azul); }
+.placa.amarelo { --cor: var(--amarelo); }
+.placa-pre { font-size: 1rem; font-weight: 800; font-stretch: 100%; letter-spacing: 0; }
+.placa-num {
+  order: 0; margin: 0; font-weight: 900; font-stretch: 62%; letter-spacing: -0.02em; line-height: 0.85;
+  font-size: clamp(3.4rem, 5vw, 5.6rem); font-variant-numeric: tabular-nums;
+}
+.placa-num .dado { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.placa-rotulo { margin: 0.45rem 0 0.4rem; font-weight: 800; font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.2; }
+.placa-legenda { margin: 0; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+@media (min-width: 1101px) { .placar-lista { grid-template-columns: repeat(var(--placas, 5), minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .placar-lista { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .placa-num { font-size: 3.1rem; }
+}
+
 /* ------------------------------------------------------------------ abas das linhas (celular) */
 .abas-linhas { display: none; gap: 6px; margin: 0.2rem 0 0.8rem; }
 .abas-linhas button { flex: 1 1 0; background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); padding: 0.55rem 0.4rem; white-space: nowrap; min-height: 2.75rem; font: 800 0.95rem/1.2 var(--fonte); cursor: pointer; }

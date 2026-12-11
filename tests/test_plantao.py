@@ -402,7 +402,8 @@ def test_silver_e_payload_sem_rede(tmp_path, monkeypatch):
     assert con.execute("SELECT count(*) FROM silver.plantao_noticias").fetchone()[0] == 4
     assert (tmp_path / "status_leituras.parquet").exists()
     p = orq.calcular(con)
-    assert set(p) == {"atualizado", "contador", "status", "ocorrencias", "fontes_ativas"}
+    assert set(p) == {"atualizado", "contador", "status", "ocorrencias", "fontes_ativas", "placar"}
+    assert p["placar"]["alagamentos"]["completo"] is False  # nenhum dia antigo do CGE lido
     assert [s["linha"] for s in p["status"]] == ["7", "10"]
     c = p["contador"]
     assert c["dias_sem_falha"] == (agora.date() - t.date()).days

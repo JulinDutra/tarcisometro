@@ -9,6 +9,8 @@ data/silver/
 data/gold/
 data/warehouse.duckdb
 data/warehouse.duckdb.wal
+data/*.lock
+data/*.log
 .env
 web/public/data/
 estado.tar.gz

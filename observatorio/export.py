@@ -10,7 +10,7 @@ import json
 from datetime import date, datetime, timedelta
 
 from . import config, storage
-from .analysis import atos, seguranca, trilhos
+from .analysis import atos, placar, seguranca, trilhos
 
 
 def _default(o):
@@ -81,6 +81,7 @@ def run() -> dict:
             {"id": "atos", "valor": len(caps["atos"]["itens"]),
              "rotulo": "decisões do governo", "detalhe": caps["atos"]["manchete_sub"]},
         ],
+        "placar": placar.build(seg),
         "capitulos": [{"id": c["id"], "titulo": c["titulo"], "manchete": c["manchete"],
                        "manchete_sub": c.get("manchete_sub", "")} for c in caps.values()],
     }

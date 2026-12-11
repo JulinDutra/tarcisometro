@@ -53,8 +53,9 @@ def fetch(
     retries: int = 3,
     timeout: float = 40.0,
     ok_statuses: tuple[int, ...] = (200,),
+    json_body: dict | None = None,
 ) -> Fetched:
-    """Baixa `url`. Se `dest` existe e refresh=False, lê do disco (bronze imutável)."""
+    """Baixa `url` (POST com corpo JSON se `json_body`). Se `dest` existe e refresh=False, lê do disco."""
     if dest is not None and dest.exists() and not refresh:
         return Fetched(url, 200, dest.read_bytes(), dest, True)
 
@@ -68,7 +69,10 @@ def fetch(
         _wait_turn(host)
         try:
             with httpx.Client(follow_redirects=True, timeout=timeout) as client:
-                r = client.get(url, params=params, headers=hdrs)
+                if json_body is not None:
+                    r = client.post(url, params=params, headers=hdrs, json=json_body)
+                else:
+                    r = client.get(url, params=params, headers=hdrs)
             if r.status_code in ok_statuses:
                 if dest is not None:
                     _store(dest, url, r)

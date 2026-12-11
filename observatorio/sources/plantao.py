@@ -34,6 +34,7 @@ import pandas as pd
 
 from .. import config, horario, http, storage
 from ..transform import plantao as tp
+from . import curated
 from . import noticias as nt
 from . import status_linhas as sl
 
@@ -223,14 +224,18 @@ def coletar_status() -> tuple[list[dict], list[dict], list[Coleta]]:
     return leituras, oficiais, coletas
 
 
+def _cge_feitos(con) -> set[str]:
+    """Dias do CGE já lidos depois de terminar (a lista do dia não muda mais)."""
+    if not _existe(con, "plantao_coletas"):
+        return set()
+    return {k for (k,) in con.execute(
+        """SELECT DISTINCT chave FROM silver.plantao_coletas WHERE fonte = 'cge' AND ok
+           AND lido_em >= CAST(try_strptime(chave, '%Y-%m-%d') AS TIMESTAMP) + INTERVAL 1 DAY""").fetchall()}
+
+
 def _dias_cge_pendentes(con, hoje: date) -> list[date]:
     """Hoje sempre; dias anteriores (até 7) só se ainda não foram lidos depois de terminar."""
-    feitos = set()
-    if _existe(con, "plantao_coletas"):
-        for (chave,) in con.execute(
-                """SELECT chave FROM silver.plantao_coletas WHERE fonte = 'cge' AND ok
-                   AND lido_em >= CAST(try_strptime(chave, '%Y-%m-%d') AS TIMESTAMP) + INTERVAL 1 DAY""").fetchall():
-            feitos.add(chave)
+    feitos = _cge_feitos(con)
     dias = [hoje]
     for k in range(1, config.PLANTAO_JANELA_DIAS + 1):
         d = hoje - timedelta(days=k)
@@ -239,9 +244,32 @@ def _dias_cge_pendentes(con, hoje: date) -> list[date]:
     return dias
 
 
-def coletar_cge(dias: list[date]) -> tuple[dict[date, list[dict]], list[Coleta]]:
+def dias_cge_historicos(con, hoje: date, n: int) -> list[date]:
+    """Até n dias antigos ainda não lidos, do mais recente ao mais antigo: o mandato, depois 2019–2022."""
+    feitos = _cge_feitos(con)
+    dias, d = [], hoje - timedelta(days=config.PLANTAO_JANELA_DIAS + 1)
+    while d >= config.BASELINE_INICIO and len(dias) < n:
+        if d.isoformat() not in feitos:
+            dias.append(d)
+        d -= timedelta(days=1)
+    return dias
+
+
+def _trava_historico() -> bool:
+    try:
+        return time.time() - config.CGE_HIST_TRAVA.stat().st_mtime < 900
+    except OSError:
+        return False
+
+
+def coletar_cge(dias: list[date], historicos: list[date] = ()) -> tuple[dict[date, list[dict]], list[Coleta]]:
+    """Dias recentes primeiro. Os antigos vão devagar e param no primeiro erro (bloqueio ou fora do ar)."""
     pontos, coletas = {}, []
-    for d in dias:
+    for d in [*dias, *historicos]:
+        if d in historicos:
+            if any(not c.ok for c in coletas):
+                break
+            time.sleep(config.CGE_HIST_ESPERA_S)
         c, dados = _baixar("cge", sl.CGE["nome"], sl.CGE["url"], "html",
                            lambda b, d=d: sl.parse_cge(_texto(b), d), params=sl.cge_params(d), chave=d.isoformat())
         coletas.append(c)
@@ -485,6 +513,89 @@ def _fontes_ativas(con) -> list[dict]:
             for r in df.sort_values("_o").itertuples(index=False)]
 
 
+# --- placar do mandato: os contadores que mudam a cada ciclo -----------------------------------
+
+CGE_DIA_URL = "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca={d:%d/%m/%Y}&enviaBusca=Buscar"
+
+
+def placar_alagamentos(con, hoje: date) -> dict:
+    """Pontos de alagamento na capital desde o início do mandato. Só sai completo: dia sem leitura
+    não é dia sem alagamento, então com algum dia faltando o número não é publicado."""
+    inicio = config.MANDATO_INICIO
+    feitos = _cge_feitos(con)
+    n_dias = (hoje - inicio).days  # de 1º jan. 2023 até ontem
+    lidos = sum((inicio + timedelta(days=k)).isoformat() in feitos for k in range(n_dias))
+    out = {"completo": lidos == n_dias, "cobertura": round(lidos / n_dias, 3) if n_dias else 1.0,
+           "fonte": {"url": sl.CGE["url"], "nome": "CGE, Prefeitura de São Paulo"}}
+    if not out["completo"] or not _existe(con, "cge_alagamentos"):
+        return out
+    total, dias = con.execute("SELECT count(*), count(DISTINCT data) FROM silver.cge_alagamentos WHERE data >= ?",
+                              [inicio]).fetchone()
+    pior = con.execute("""SELECT data, count(*) AS n FROM silver.cge_alagamentos WHERE data >= ?
+                          GROUP BY data ORDER BY n DESC, data DESC LIMIT 1""", [inicio]).fetchone()
+    hoje_n = con.execute("SELECT count(*) FROM silver.cge_alagamentos WHERE data = ?", [hoje]).fetchone()[0]
+    out.update(total=int(total), dias=int(dias), hoje=int(hoje_n), ate=hoje.isoformat(),
+               pior={"data": pior[0].isoformat(), "pontos": int(pior[1]), "url": CGE_DIA_URL.format(d=pior[0])} if pior else None)
+    return out
+
+
+def _categoria(i: dict) -> str | None:
+    if i["tipo"] == "descarrilamento":
+        return "descarrilamentos"
+    if i["tipo"] == "incendio":
+        return "incendios"
+    if i["tipo"] == "colisao":
+        return "colisoes"
+    if (i.get("feridos") or 0) > 0 or (i.get("mortos") or 0) > 0:
+        return "vitimas"
+    return None
+
+
+def placar_trilhos(con) -> dict | None:
+    """Descarrilamentos, incêndios, colisões e casos com feridos ou mortos em trens e metrô desde 2023.
+
+    Base: a lista curada (cada caso com fonte). Depois da última data curada, entram os
+    descarrilamentos do plantão com 2+ veículos na mesma linha, fora dos que a lista já tem
+    (mesma linha, até 2 dias de diferença). É contagem de casos noticiados: "pelo menos".
+    """
+    itens = [i for i in curated.load("incidentes_notaveis", registrar=False) if i["dominio"] == "trilhos"]
+    if not itens:
+        return None
+    inicio = config.MANDATO_INICIO
+    horizonte = max(date.fromisoformat(str(i["data"])[:10]) for i in itens)
+    eventos = []
+    for i in itens:
+        d, cat = date.fromisoformat(str(i["data"])[:10]), _categoria(i)
+        if d >= inicio and cat:
+            f = (i.get("fontes") or [{}])[0]
+            eventos.append({"data": d, "linhas": set(i["linhas"]), "cat": cat, "url": f.get("url"),
+                            "veiculo": f.get("veiculo"), "titulo": i["titulo"]})
+    if _existe(con, "plantao_noticias"):
+        nts = con.execute("""SELECT data_evento, linhas, veiculo, url, titulo, publicado FROM silver.plantao_noticias
+                             WHERE aceita AND dominio = 'trilhos' AND tipo = 'descarrilamento' AND data_evento > ?
+                             ORDER BY publicado""", [horizonte]).fetchall()
+        por_linha: dict[tuple[date, str], list] = {}
+        for d, linhas, veiculo, url, titulo, _ in nts:
+            for l in (linhas or "").split(","):
+                if l:
+                    por_linha.setdefault((d, l), []).append((veiculo, url, titulo))
+        for (d, l), lst in sorted(por_linha.items()):
+            if len({v for v, _, _ in lst}) < 2:
+                continue
+            if any(l in e["linhas"] and abs((e["data"] - d).days) <= 2 for e in eventos):
+                continue
+            v, url, titulo = lst[0]
+            eventos.append({"data": d, "linhas": {l}, "cat": "descarrilamentos", "url": url, "veiculo": v,
+                            "titulo": titulo})
+    if not eventos:
+        return None
+    ult = max(eventos, key=lambda e: e["data"])
+    conta = {c: sum(e["cat"] == c for e in eventos) for c in ("descarrilamentos", "incendios", "colisoes", "vitimas")}
+    return {"total": len(eventos), **conta,
+            "ultimo": {"data": ult["data"].isoformat(), "linhas": sorted(ult["linhas"], key=int), "url": ult["url"],
+                       "veiculo": ult["veiculo"], "titulo": ult["titulo"]}}
+
+
 def calcular(con) -> dict:
     agora = horario.agora()
     hoje = agora.date()
@@ -500,6 +611,7 @@ def calcular(con) -> dict:
         "status": tp.status_atual(leituras),
         "ocorrencias": tp.ocorrencias(eventos, grupos, cge, hoje),
         "fontes_ativas": _fontes_ativas(con),
+        "placar": {"alagamentos": placar_alagamentos(con, hoje), "trilhos": placar_trilhos(con)},
     }
 
 
@@ -520,9 +632,11 @@ def ciclo(feeds_sempre: bool = True) -> dict:
     with _conectar() as con:
         _criar_tabelas(con)
         dias_cge = _dias_cge_pendentes(con, horario.agora().date())
+        dias_hist = [] if _trava_historico() else dias_cge_historicos(con, horario.agora().date(),
+                                                                       config.CGE_HIST_DIAS)
         janela = _janela_google(con)
     leituras, oficiais, c_status = coletar_status()
-    cge, c_cge = coletar_cge(dias_cge)
+    cge, c_cge = coletar_cge(dias_cge, dias_hist)
     itens, c_news = coletar_noticias(janela, feeds_sempre)
     coletas = c_status + c_cge + c_news
     with _conectar() as con:
@@ -532,6 +646,33 @@ def ciclo(feeds_sempre: bool = True) -> dict:
     erros = sorted({c.fonte for c in coletas if not c.ok})
     return {"payload": payload, "coletas": len(coletas), "erros": erros, "itens_lidos": len(itens),
             "status_fontes_ok": sum(c.ok for c in c_status), "status_fontes": len(c_status), **info}
+
+
+def historico_cge(max_dias: int, lote: int = 30) -> int:
+    """Carga longa do histórico do CGE, em lotes. Para quando acaba ou no primeiro erro."""
+    config.ensure_dirs()
+    lidos = 0
+    try:
+        while lidos < max_dias:
+            config.CGE_HIST_TRAVA.write_text(str(os.getpid()), encoding="utf-8")
+            with _conectar() as con:
+                _criar_tabelas(con)
+                dias = dias_cge_historicos(con, horario.agora().date(), min(lote, max_dias - lidos))
+            if not dias:
+                break
+            cge, coletas = coletar_cge([], dias)
+            with _conectar() as con:
+                gravar_silver(con, [], [], cge, [], coletas)
+            lidos += len(cge)
+            print(f"{horario.agora():%H:%M:%S} CGE: {len(cge)} dias ({dias[-1]} a {dias[0]}), {lidos} no total",
+                  flush=True)
+            if len(cge) < len(dias):
+                erro = next((c.erro for c in coletas if not c.ok), "")
+                print(f"CGE parou de responder ({erro}). Tente mais tarde.", file=sys.stderr, flush=True)
+                break
+    finally:
+        config.CGE_HIST_TRAVA.unlink(missing_ok=True)
+    return lidos
 
 
 def resumo_linha(r: dict) -> str:

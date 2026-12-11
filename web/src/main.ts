@@ -3,7 +3,19 @@ import { barrasH, chaveLegenda, colunas, el, figura, linhas, type Coluna } from 
 
 /* ------------------------------------------------------------------ tipos dos JSON */
 interface Contador { id: string; valor: number | null; rotulo: string; detalhe: string }
-interface Resumo { gerado_em: string; mandato_inicio: string; dias_de_mandato: number; contadores: Contador[] }
+interface Resumo { gerado_em: string; mandato_inicio: string; dias_de_mandato: number; contadores: Contador[]; placar?: Placar }
+interface Placar {
+  desde: string;
+  policia: { total: number; ate: string; fonte: Ref };
+  policiais: { total: number; ate: string; media_mandato: number | null; anos_mandato: [number, number] | null; media_base: number; base: [number, number]; fonte: Ref } | null;
+  transito: { total: number; ate: string; ultimo_ano: number; ultimo_ano_obitos: number; ref_ano: number; ref_obitos: number; fonte: Ref } | null;
+}
+interface PlacarVivo {
+  alagamentos: { completo: boolean; cobertura: number; fonte: Ref; total?: number; dias?: number; hoje?: number; ate?: string;
+    pior?: { data: string; pontos: number; url: string } | null };
+  trilhos: { total: number; descarrilamentos: number; incendios: number; colisoes: number; vitimas: number;
+    ultimo: { data: string; linhas: string[]; url: string | null; veiculo: string | null; titulo: string } } | null;
+}
 
 interface Episodio { linha: string; inicio: string; duracao_min: number; gravidade: string; causa: string; hora_pico: boolean; descricao: string; fonte_url: string }
 interface PorLinha { linha: string; nome: string; episodios: number; dias_cobertos: number; por_30_dias: number; horas_afetadas: number; interrupcoes: number; na_hora_de_pico: number }
@@ -61,6 +73,7 @@ interface Plantao {
   status: StatusLinha[];
   ocorrencias: Ocorrencia[];
   fontes_ativas: { nome: string; url: string; ok: boolean; tipo?: "oficial" | "busca" | "imprensa"; lido_em: string; erro: string | null }[];
+  placar?: PlacarVivo;
 }
 
 /* ------------------------------------------------------------------ formatação pt-BR */
@@ -766,6 +779,7 @@ function capTrilhos(t: Trilhos): void {
   const incTrilhos = cur.itens.filter((i) => i.dominio === "trilhos");
   if (incTrilhos.length) {
     const bi = bloco(corpo, iqs?.linhas.length ? 7 : undefined);
+    bi.id = "incidentes-trilhos";
     el("h3", {}, "Incidentes graves desde 2019", bi);
     el("p", { class: "nota" }, "Casos noticiados pela imprensa.", bi);
     const lst = el("ul", { class: "log" }, undefined, bi);
@@ -1039,6 +1053,87 @@ function barraFixa(): void {
   new IntersectionObserver(([e]) => { if (e.isIntersecting) marcar(""); }, { rootMargin: "-40% 0px -55% 0px" }).observe(secao("conteudo").firstElementChild!);
 }
 
+/* ------------------------------------------------------------------ placar do mandato */
+interface Placa { id: string; cor: string; pre?: string; num: [string, Ref | string]; rotulo: string; legenda: Trecho[] }
+
+function placa(lista: Element, p: Placa): void {
+  const li = el("li", { class: `placa ${p.cor}`, id: `placa-${p.id}` }, undefined, lista);
+  const n = el("p", { class: "placa-num" }, undefined, li);
+  if (p.pre) el("span", { class: "placa-pre" }, `${p.pre} `, n);
+  const [valor, alvo] = p.num;
+  if (typeof alvo === "string") irPara(alvo, el("a", { class: "dado", href: alvo }, valor, n) as HTMLAnchorElement);
+  else dado(valor, alvo, n);
+  el("p", { class: "placa-rotulo" }, p.rotulo, li);
+  if (p.legenda.length) trechos(el("p", { class: "placa-legenda" }, undefined, li), p.legenda);
+}
+
+const ateDia = (iso: string) => (iso.slice(0, 10) === diaSP(0) ? "até hoje" : `até ${dataBR(iso)}`);
+function emLista(partes: string[]): string {
+  return partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e ${partes[partes.length - 1]}` : partes[0] ?? "";
+}
+
+let placarLento: Placar | null = null;
+let chavePlacar = "";
+function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined): void {
+  if (lento) placarLento = lento;
+  const P = placarLento;
+  const chave = JSON.stringify([P, vivo ?? null]);
+  if (chave === chavePlacar) return;
+  chavePlacar = chave;
+  const sec = secao("placar");
+  sec.replaceChildren();
+  if (!P) { sec.hidden = true; return; }
+  el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Desde 1º de janeiro de ${P.desde.slice(0, 4)}`, sec);
+  const lista = el("ul", { class: "placar-lista" }, undefined, sec);
+
+  placa(lista, { id: "policia", cor: "rosa", num: [nf(P.policia.total), P.policia.fonte],
+    rotulo: `pessoas mortas pela polícia no estado, ${ateDia(P.policia.ate)}`,
+    legenda: ["Por policiais militares e civis, em serviço ou de folga."] });
+
+  const q = P.policiais;
+  if (q) placa(lista, { id: "policiais", cor: "rosa", num: [nf(q.total), q.fonte],
+    rotulo: `policiais mortos no estado, ${ateDia(q.ate)}`,
+    legenda: q.media_mandato !== null && q.anos_mandato
+      ? ["Em serviço ou de folga. Em média, ", [nf(q.media_mandato, 0), q.fonte], ` por ano de ${q.anos_mandato[0]} a ${q.anos_mandato[1]}, contra `,
+         [nf(q.media_base, 0), q.fonte], ` de ${q.base[0]} a ${q.base[1]}.`]
+      : ["Em serviço ou de folga."] });
+
+  const t = P.transito;
+  if (t) {
+    const dif = Math.round((t.ultimo_ano_obitos / t.ref_obitos - 1) * 100);
+    placa(lista, { id: "transito", cor: "laranja", num: [nf(t.total), t.fonte],
+      rotulo: `mortes no trânsito no estado, ${ateDia(t.ate)}`,
+      legenda: [`Em ${t.ultimo_ano}, foram `, [nf(t.ultimo_ano_obitos), t.fonte],
+        dif === 0 ? `, tantas quanto em ${t.ref_ano}, antes da pandemia.` : ", ",
+        ...(dif === 0 ? [] : [[`${Math.abs(dif)}%`, t.fonte] as Trecho, ` a ${dif > 0 ? "mais" : "menos"} que em ${t.ref_ano}, antes da pandemia.`])] });
+  }
+
+  const a = vivo?.alagamentos;
+  if (a?.completo && a.total !== undefined && a.dias !== undefined) {
+    const pior = a.pior ? { url: a.pior.url, nome: a.fonte.nome } : null;
+    placa(lista, { id: "alagamentos", cor: "azul", num: [nf(a.total), a.fonte],
+      rotulo: "pontos de alagamento na capital, até agora",
+      legenda: [`Em ${plural(a.dias, "dia", "dias")} diferentes.`,
+        ...(a.pior && pior ? [" O pior foi ", [dataBR(a.pior.data), pior] as Trecho, ", com ", [plural(a.pior.pontos, "ponto", "pontos"), pior] as Trecho, "."] : []),
+        ...(a.hoje ? [` Hoje: ${plural(a.hoje, "ponto", "pontos")} até agora.`] : [])] });
+  }
+
+  const r = vivo?.trilhos;
+  if (r) {
+    const tipos = emLista(([[r.descarrilamentos, "descarrilamento", "descarrilamentos"], [r.incendios, "incêndio", "incêndios"],
+      [r.colisoes, "colisão", "colisões"], [r.vitimas, "caso com feridos ou mortos", "casos com feridos ou mortos"]] as [number, string, string][])
+      .filter(([n]) => n > 0).map(([n, um, varios]) => plural(n, um, varios)));
+    const u = r.ultimo;
+    const dia: Trecho = u.url ? [dataBR(u.data), { url: u.url, nome: u.veiculo ?? "imprensa" }] : dataBR(u.data);
+    placa(lista, { id: "trilhos", cor: "amarelo", pre: "Pelo menos", num: [nf(r.total), "#incidentes-trilhos"],
+      rotulo: "acidentes graves em trens e metrô",
+      legenda: [`${tipos.charAt(0).toUpperCase()}${tipos.slice(1)}. O mais recente: `, dia,
+        u.linhas.length ? `, ${u.linhas.length > 1 ? "nas" : "na"} ${linhasTxt(u.linhas)}.` : "."] });
+  }
+  (lista as HTMLElement).style.setProperty("--placas", String(lista.children.length));
+  sec.hidden = false;
+}
+
 /* ------------------------------------------------------------------ plantão ao vivo */
 let versaoPlantao = "";
 async function atualizarPlantao(t: Trilhos): Promise<void> {
@@ -1050,6 +1145,7 @@ async function atualizarPlantao(t: Trilhos): Promise<void> {
   if (p.atualizado === versaoPlantao) { desenharContador(p, t.operador); return; }
   versaoPlantao = p.atualizado;
   desenharContador(p, t.operador);
+  desenharPlacar(undefined, p.placar);
   if (p.status.length) desenharQuadro(p.status, p.atualizado); else void quadroSoMetro();
   capSemana(p);
 }
@@ -1061,6 +1157,7 @@ async function iniciar(): Promise<void> {
       carregar<Resumo>("resumo"), carregar<Trilhos>("trilhos"), carregar<Seguranca>("seguranca"), carregar<Atos>("atos"), carregarPlantao(),
     ]);
     abertura(resumo, atos, seg);
+    desenharPlacar(resumo.placar, plantao?.placar);
     capSemana(plantao);
     capTrilhos(trilhos);
     capSeguranca(seg);

@@ -45,6 +45,12 @@ PLANTAO_MAX_OCORRENCIAS = 60
 PLANTAO_CONFIRMA_H = 3           # notícia e episódio oficial na mesma linha a até ±3 h
 PLANTAO_FEEDS_INTERVALO_S = 600  # feeds diretos dos veículos: no máximo a cada 10 min
 
+# Histórico do CGE: dias antigos lidos aos poucos, do mais recente ao mais antigo.
+# O CGE bloqueia por algumas horas quem passa de ~1 pedido por segundo.
+CGE_HIST_DIAS = int(os.environ.get("OBS_CGE_HIST_DIAS", "20"))        # por ciclo do plantão
+CGE_HIST_ESPERA_S = float(os.environ.get("OBS_CGE_HIST_ESPERA", "4"))  # entre dois dias antigos
+CGE_HIST_TRAVA = DATA / "cge_historico.lock"  # carga longa rodando: o plantão não lê dias antigos
+
 # Linhas de trilhos da Grande SP: número -> (nome, operador atual).
 LINHAS: dict[str, tuple[str, str]] = {
     "1": ("Azul", "Metrô"), "2": ("Verde", "Metrô"), "3": ("Vermelha", "Metrô"),

@@ -53,6 +53,8 @@ INDICADORES = {
     "pessoas feridas em confronto com a policia civil em servico": "feridos_pc_servico",
     "policiais militares mortos em servico": "policiais_pm_mortos_servico",
     "policiais civis mortos em servico": "policiais_pc_mortos_servico",
+    "policiais militares mortos de folga": "policiais_pm_mortos_folga",
+    "policiais civis mortos de folga": "policiais_pc_mortos_folga",
 }
 
 _ACCENTS = str.maketrans("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ", "aaaaeeiooouc" + "AAAAEEIOOOUC")
