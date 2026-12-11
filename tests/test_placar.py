@@ -171,3 +171,70 @@ def test_placar_dos_trilhos_junta_a_lista_e_o_plantao_sem_contar_duas_vezes(monk
     assert (r["total"], r["descarrilamentos"], r["incendios"], r["colisoes"], r["vitimas"]) == (4, 2, 1, 0, 1)
     assert r["ultimo"]["data"] == "2026-12-02" and r["ultimo"]["linhas"] == ["9"]
     assert r["ultimo"]["veiculo"] == "SBT News" and r["ultimo"]["url"] == "https://SBT News/2026-12-02"
+
+
+# --- crimes registrados: SSP mensal e violência contra a mulher --------------------------------
+
+def _meses(ate_ano: int, ate_mes: int, desde: int = 2019):
+    for ano in range(desde, ate_ano + 1):
+        for mes in range(1, 13 if ano < ate_ano else ate_mes + 1):
+            yield ano, mes
+
+
+def _ssp_mensal(con, valores: dict[int, int], ate=(2026, 10), pular=None):
+    con.execute("CREATE TABLE silver.ssp_ocorrencias_mensais (ano INT, mes INT, grupo TEXT, delito_id INT, valor INT)")
+    for ano, mes in _meses(*ate):
+        for d, v in valores.items():
+            if pular == (ano, mes, d):
+                continue
+            con.execute("INSERT INTO silver.ssp_ocorrencias_mensais VALUES (?, ?, 'criminal', ?, ?)", [ano, mes, d, v])
+
+
+def test_roubos_somam_outros_e_veiculo_e_comparam_com_2019(monkeypatch, con):
+    _ssp_mensal(con, {30: 100, 37: 10, 133: 95, 46: 5})  # 133 e 46 já estão dentro do 30
+    _usa_banco(monkeypatch, con)
+    r = placar._roubos()
+    assert r["total"] == 110 * (36 + 10)
+    assert r["ate"] == date(2026, 10, 31)
+    assert (r["ultimo_ano"], r["ultimo_ano_n"], r["ref_n"]) == (2025, 1320, 1320)
+
+
+def test_mes_faltando_no_mandato_nao_vira_total(monkeypatch, con):
+    _ssp_mensal(con, {30: 100, 37: 10}, pular=(2024, 5, 37))
+    _usa_banco(monkeypatch, con)
+    assert placar._roubos() is None
+
+
+def test_estupros_separam_os_de_vulneravel(monkeypatch, con):
+    _ssp_mensal(con, {36: 40, 131: 30})
+    _usa_banco(monkeypatch, con)
+    e = placar._estupros()
+    assert (e["total"], e["vulneravel"]) == (40 * 46, 30 * 46)
+
+
+def test_feminicidios_do_mandato_e_maior_da_serie(monkeypatch, con):
+    con.execute("CREATE TABLE silver.ssp_violencia_mulher (ano INT, mes INT, delito_id INT, total INT)")
+    por_ano = {2018: 10, 2019: 15, 2020: 14, 2021: 12, 2022: 16, 2023: 18, 2024: 21, 2025: 22, 2026: 25}
+    for ano, mes in _meses(2026, 10, desde=2018):
+        con.execute("INSERT INTO silver.ssp_violencia_mulher VALUES (?, ?, 134, ?)", [ano, mes, por_ano[ano]])
+        con.execute("INSERT INTO silver.ssp_violencia_mulher VALUES (?, ?, 58, 99)", [ano, mes])
+    _usa_banco(monkeypatch, con)
+    f = placar._feminicidios()
+    assert f["total"] == 12 * (18 + 21 + 22) + 10 * 25
+    # 2026 ainda não fechou: o último ano completo é 2025
+    assert (f["ultimo_ano"], f["ultimo_ano_n"], f["maior_da_serie"], f["serie_desde"]) == (2025, 264, True, 2018)
+
+
+def test_ssp_mulher_le_o_id_mesmo_com_acento_quebrado():
+    from observatorio.sources import ssp_mulher
+    raw = ('{"success": true, "data": [{"mes": 1, "dadosMes": [{"idDelito": 134, "total": 27, '
+           '"delito": {"delito": "FEMINIC').encode() + b"\xcd" + b'DIO"}}]}]}'
+    assert ssp_mulher.parse(raw, 2026) == [{"ano": 2026, "mes": 1, "delito_id": 134, "total": 27}]
+
+
+def test_numeros_da_imprensa_tem_fonte_e_periodo():
+    from observatorio.sources import curated
+    itens = {i["id"]: i for i in curated.load("placar_imprensa", registrar=False)}
+    assert set(itens) == {"racismo", "lgbtfobia"}
+    for i in itens.values():
+        assert i["fonte_url"].startswith("https://") and i["periodo_inicio"] <= i["periodo_fim"] <= i["publicado"]

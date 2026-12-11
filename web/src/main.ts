@@ -1,5 +1,5 @@
 import "./styles.css";
-import { barrasH, chaveLegenda, colunas, el, figura, linhas } from "./charts";
+import { barrasH, chaveLegenda, colunas, el, figura } from "./charts";
 
 /* ------------------------------------------------------------------ tipos dos JSON */
 interface Contador { id: string; valor: number | null; rotulo: string; detalhe: string }
@@ -9,7 +9,12 @@ interface Placar {
   policia: { total: number; ate: string; fonte: Ref };
   policiais: { total: number; ate: string; media_mandato: number | null; anos_mandato: [number, number] | null; media_base: number; base: [number, number]; fonte: Ref } | null;
   transito: { total: number; ate: string; ultimo_ano: number; ultimo_ano_obitos: number; ref_ano: number; ref_obitos: number; fonte: Ref } | null;
+  feminicidios?: { total: number; ate: string; ultimo_ano: number; ultimo_ano_n: number; maior_da_serie: boolean; serie_desde: number; fonte: Ref } | null;
+  estupros?: { total: number; vulneravel: number; ate: string; fonte: Ref } | null;
+  roubos?: { total: number; ate: string; ultimo_ano: number; ultimo_ano_n: number; ref_ano: number; ref_n: number; fonte: Ref } | null;
+  imprensa?: Record<string, NumeroImprensa>;
 }
+interface NumeroImprensa { valor: number; periodo_inicio: string; periodo_fim: string; publicado: string; extras: Record<string, number>; fonte: Ref }
 interface PlacarVivo {
   alagamentos: { completo: boolean; cobertura: number; fonte: Ref; total?: number; dias?: number; hoje?: number; ate?: string;
     pior?: { data: string; pontos: number; url: string } | null };
@@ -792,14 +797,14 @@ function capSeguranca(s: Seguranca): void {
       legenda: ["De 2019 a 2022, a média foi de ", [`${nf(Math.round(media))} mortes`, sspTri], " por ano."],
     });
   }
-  const tx = el("div", { class: "texto s5" }, undefined, corpo);
+  // três blocos curtos lado a lado; embaixo, os dois gráficos na mesma linha
+  const tx = el("div", { class: "texto texto-tres" }, undefined, corpo);
   for (const p of s.texto) comDados(el("p", {}, undefined, tx), p, /homic/i.test(p) && !/polícia matou/i.test(p) ? sspMes : sspTri);
   const c = s.comparacao_baseline;
   const box = el("div", { class: "destaque" }, undefined, tx);
   comDados(el("p", {}, undefined, box), c.texto, sspTri);
 
   const anos = s.serie_anual;
-  const ultimoCompleto = [...anos].reverse().find((a) => a.completo)!;
   const menor = anos.filter((a) => a.completo).reduce((a, b) => (b.mortos < a.mortos ? b : a));
   const parcial = anos.find((a) => !a.completo);
   const periodoParcial = parcial ? `jan. a ${MESES[parcial.trimestres * 3 - 1]}` : "";
@@ -817,28 +822,29 @@ function capSeguranca(s: Seguranca): void {
     valor: a.mortos,
     cor: a.ano >= 2023 ? cor("--marca-enfase") : cor("--marca-apagada"),
     contorno: !a.completo,
-    rotuloDireto: a === menor || a === ultimoCompleto || a === parcial ? nf(a.mortos) : undefined,
+    rotuloDireto: a === menor || a === parcial ? nf(a.mortos) : undefined,
     titulo: `${a.ano}${a.completo ? "" : `, ${periodoParcial}`}, ${a.governo}`,
     dica: [{ rotulo: "Mortos", valor: nf(a.mortos) }, { rotulo: "PM em serviço", valor: nf(a.pm_servico) }, { rotulo: "PM de folga", valor: nf(a.pm_folga) }, { rotulo: "Polícia Civil", valor: nf(a.pc) }],
   })), { altura: 300 });
 
+  // mortes pela polícia para cada 100 vítimas de assassinato, só anos completos
   const completos = anos.filter((a) => a.completo);
-  const base = completos.filter((a) => a.ano >= 2019 && a.ano <= 2022);
-  const media = (k: "mortos" | "vitimas_homicidio") => base.reduce((acc, a) => acc + a[k], 0) / base.length;
-  const mBase = media("mortos"), hBase = media("vitimas_homicidio");
-  const idxM = completos.map((a) => Math.round((a.mortos / mBase) * 1000) / 10);
-  const idxH = completos.map((a) => Math.round((a.vitimas_homicidio / hBase) * 1000) / 10);
-  const rot = completos.map((a) => String(a.ano));
-  const i2023 = rot.indexOf("2023");
-  const f2 = figura(bloco(corpo, 5), "Mortes pela polícia e assassinatos, comparados a antes do mandato", "100 = média de 2019 a 2022. Acima de 100, mais mortes do que antes.",
-    { cabecalho: ["Ano", "Mortes pela polícia", "Em relação a 2019–2022", "Vítimas de assassinato", "Em relação a 2019–2022"], linhas: completos.map((a, i) => [a.ano, a.mortos, nf(idxM[i], 1), a.vitimas_homicidio, nf(idxH[i], 1)]) },
+  const razao = (a: Ano) => Math.round((a.mortos / a.vitimas_homicidio) * 1000) / 10;
+  const menorRazao = completos.reduce((a, b) => (razao(b) < razao(a) ? b : a));
+  const f2 = figura(bloco(corpo, 5), "Mortes pela polícia para cada 100 pessoas assassinadas", "Estado de São Paulo, por ano",
+    { cabecalho: ["Ano", "Mortes pela polícia", "Vítimas de assassinato", "Mortes pela polícia para cada 100 assassinatos"],
+      linhas: completos.map((a) => [a.ano, a.mortos, a.vitimas_homicidio, nf(razao(a), 1)]) },
     "Os assassinatos (homicídios dolosos) não incluem as mortes pela polícia, que a SSP conta à parte.");
-  chaveLegenda(f2.legenda, "Mortes pela polícia", cor("--serie-vermelha"));
-  chaveLegenda(f2.legenda, "Vítimas de assassinato", cor("--serie-azul"));
-  linhas(f2.area, rot, [
-    { id: "m", nome: "Mortes pela polícia", cor: cor("--serie-vermelha"), valores: idxM, rotuloFinal: `Polícia: ${nf(idxM[idxM.length - 1], 0)}` },
-    { id: "h", nome: "Assassinatos", cor: cor("--serie-azul"), valores: idxH, rotuloFinal: `Assassinatos: ${nf(idxH[idxH.length - 1], 0)}` },
-  ], { fmt: (v) => nf(v, 0), referencia: { valor: 100, rotulo: "" }, faixa: i2023 >= 0 ? { de: i2023, ate: rot.length - 1, rotulo: "Governo Tarcísio" } : undefined, yMin: 0 });
+  chaveLegenda(f2.legenda, "Governos anteriores", cor("--marca-apagada"), true);
+  chaveLegenda(f2.legenda, "Governo Tarcísio", cor("--marca-enfase"), true);
+  colunas(f2.area, completos.map((a) => ({
+    rotulo: String(a.ano),
+    valor: razao(a),
+    cor: a.ano >= 2023 ? cor("--marca-enfase") : cor("--marca-apagada"),
+    rotuloDireto: a === menorRazao ? nf(razao(a), 1) : undefined,
+    titulo: `${a.ano}, ${a.governo}`,
+    dica: [{ rotulo: "Para cada 100 assassinatos", valor: nf(razao(a), 1) }, { rotulo: "Mortes pela polícia", valor: nf(a.mortos) }, { rotulo: "Vítimas de assassinato", valor: nf(a.vitimas_homicidio) }],
+  })), { altura: 300, fmt: (v) => nf(v, 0) });
 
   notas(bloco(corpo), "Como contamos", s.notas, s.fontes.map((f) => ({ ...f, veiculo: f.veiculo ?? f.nome ?? f.url })));
 }
@@ -960,6 +966,11 @@ function capMetodo(s: Seguranca, p: Plantao | null): void {
   const oficiais = ativas.filter((f) => tipo(f) === "oficial");
   const fontes: (string | Fonte)[] = [
     ...s.fontes.map((f) => ({ url: f.url, veiculo: f.nome ?? f.veiculo })),
+    { url: "https://www.ssp.sp.gov.br/estatistica/violencia-contra-a-mulher", veiculo: "SSP-SP, violência contra a mulher" },
+    { url: "https://infosiga.detran.sp.gov.br/#obitos", veiculo: "Infosiga, Detran-SP" },
+    { url: "https://publicacoes.forumseguranca.org.br/items/bb542342-3cf8-47a5-a51d-a0eb911914b9", veiculo: "20º Anuário Brasileiro de Segurança Pública" },
+    { url: "https://almapreta.com.br/sessao/cotidiano/brasil-aumento-casos-racismo-anuario-seguranca-publica/", veiculo: "Alma Preta, racismo e injúria racial em 2025" },
+    { url: "https://www.metropoles.com/sao-paulo/sp-um-crime-contra-lgbts-a-cada-2h", veiculo: "Metrópoles, crimes contra pessoas LGBT" },
     { url: "https://www.cptm.sp.gov.br/", veiculo: "CPTM, Portal da Transparência" },
     { url: "https://www.artesp.sp.gov.br/", veiculo: "Artesp, relatórios anuais" },
   ];
@@ -976,6 +987,8 @@ function capMetodo(s: Seguranca, p: Plantao | null): void {
     "O histórico das linhas 8 e 9 começa em maio de 2025 e não cobre todos os dias.",
     "Só a CPTM publica uma contagem anual de paralisações desde 2019. O Metrô e as empresas privadas não publicam nada comparável.",
     "Alagamentos entram na lista dos últimos 7 dias, mas a drenagem urbana é, na maior parte, responsabilidade das prefeituras.",
+    "Em janeiro de 2023, a SSP passou a contar os feminicídios por outro sistema. A comparação com os anos anteriores atravessa essa troca.",
+    "Nos crimes contra pessoas LGBT, a polícia raramente marca no boletim de ocorrência que o crime foi motivado por homofobia ou transfobia, segundo o Metrópoles.",
   ], 4);
 }
 
@@ -1076,14 +1089,54 @@ function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined)
     const tipos = emLista(([[r.descarrilamentos, "descarrilamento", "descarrilamentos"], [r.incendios, "incêndio", "incêndios"],
       [r.colisoes, "colisão", "colisões"], [r.vitimas, "caso com feridos ou mortos", "casos com feridos ou mortos"]] as [number, string, string][])
       .filter(([n]) => n > 0).map(([n, um, varios]) => plural(n, um, varios)));
-    const u = r.ultimo;
-    const dia: Trecho = u.url ? [dataBR(u.data), { url: u.url, nome: u.veiculo ?? "imprensa" }] : dataBR(u.data);
     placa(lista, { id: "trilhos", cor: "amarelo", pre: "Pelo menos", num: [nf(r.total), "#incidentes-trilhos"],
       rotulo: "acidentes em trens e metrô",
-      legenda: [`${tipos.charAt(0).toUpperCase()}${tipos.slice(1)}. O mais recente: `, dia,
-        u.linhas.length ? `, ${u.linhas.length > 1 ? "nas" : "na"} ${linhasTxt(u.linhas)}.` : "."] });
+      legenda: [`${tipos.charAt(0).toUpperCase()}${tipos.slice(1)}.`] });
   }
   (lista as HTMLElement).style.setProperty("--placas", String(lista.children.length));
+
+  // segunda linha: crimes registrados no estado
+  const crimes = el("ul", { class: "placar-lista placar-crimes" }, undefined, sec);
+  const f = P.feminicidios;
+  if (f) placa(crimes, { id: "feminicidios", cor: "tinta", num: [nf(f.total), f.fonte],
+    rotulo: `mulheres vítimas de feminicídio no estado, ${ateDia(f.ate)}`,
+    legenda: [`Em ${f.ultimo_ano}, foram `, [nf(f.ultimo_ano_n), f.fonte],
+      f.maior_da_serie ? `, o maior número desde ${f.serie_desde}, quando a SSP começou a contar feminicídios.` : "."] });
+
+  const e = P.estupros;
+  if (e) placa(crimes, { id: "estupros", cor: "tinta", num: [nf(e.total), e.fonte],
+    rotulo: `estupros denunciados à polícia no estado, ${ateDia(e.ate)}`,
+    legenda: ["Em ", [`${nf(Math.round((e.vulneravel / e.total) * 100))}%`, e.fonte],
+      " dos casos, foi estupro de vulnerável: vítima com menos de 14 anos ou sem condição de resistir."] });
+
+  const ra = P.imprensa?.racismo;
+  if (ra) placa(crimes, { id: "racismo", cor: "tinta", num: [nf(ra.valor), ra.fonte],
+    rotulo: `casos de racismo denunciados à polícia no estado em ${ra.periodo_inicio.slice(0, 4)}`,
+    legenda: [...(ra.extras.injuria_racial ? ["E mais ", [nf(ra.extras.injuria_racial), ra.fonte] as Trecho, " de injúria racial, pelas contas do Anuário Brasileiro de Segurança Pública. "] : []),
+      "Em números absolutos, é o estado com mais casos no país."] });
+
+  const lg = P.imprensa?.lgbtfobia;
+  if (lg) {
+    const [a0, a1] = [lg.periodo_inicio.slice(0, 4), lg.periodo_fim.slice(0, 4)];
+    const ateMes = `${MESES_LONGOS[Number(lg.publicado.slice(5, 7)) - 1]} de ${lg.publicado.slice(0, 4)}`;
+    placa(crimes, { id: "lgbtfobia", cor: "tinta", num: [nf(lg.valor), lg.fonte],
+      rotulo: `crimes contra pessoas LGBT denunciados à polícia no estado ${a0 === a1 ? `em ${a0}` : `em ${a0} e ${a1}`}`,
+      legenda: ["Contagem da SSP, informada ao Metrópoles.",
+        ...(lg.extras.inqueritos_decradi ? [` De ${a0} a ${ateMes}, a delegacia de crimes de intolerância da polícia de Tarcísio abriu `,
+          [`${nf(lg.extras.inqueritos_decradi)} inquéritos`, lg.fonte] as Trecho, " por homotransfobia."] : [])] });
+  }
+
+  const ro = P.roubos;
+  if (ro) {
+    const dif = Math.round((ro.ultimo_ano_n / ro.ref_n - 1) * 100);
+    placa(crimes, { id: "roubos", cor: "tinta", num: [nf(ro.total), ro.fonte],
+      rotulo: `roubos denunciados à polícia no estado, ${ateDia(ro.ate)}`,
+      legenda: [`Em ${ro.ultimo_ano}, foram `, [nf(ro.ultimo_ano_n), ro.fonte],
+        dif === 0 ? `, tantos quanto em ${ro.ref_ano}, antes da pandemia.` : ", ",
+        ...(dif === 0 ? [] : [[`${Math.abs(dif)}%`, ro.fonte] as Trecho, ` a ${dif > 0 ? "mais" : "menos"} que em ${ro.ref_ano}, antes da pandemia.`])] });
+  }
+  if (crimes.children.length) (crimes as HTMLElement).style.setProperty("--placas", String(crimes.children.length));
+  else crimes.remove();
   sec.hidden = false;
 }
 

@@ -94,10 +94,24 @@ class Estatistica(BaseModel):
     nota: str = ""
 
 
+class NumeroImprensa(BaseModel):
+    """Número sem série oficial aberta: vem de veículo de imprensa que cita quem o produziu."""
+    id: str
+    valor: float
+    periodo_inicio: date
+    periodo_fim: date
+    dado_de: str  # "do Anuário...", "da SSP-SP": vem depois de "com dados"
+    veiculo: str
+    fonte_url: HttpUrl
+    publicado: date
+    extras: dict[str, float] = Field(default_factory=dict)
+
+
 ARQUIVOS = {
     "atos": ("atos.json", Ato),
     "incidentes_notaveis": ("incidentes_notaveis.json", Incidente),
     "estatisticas_trilhos": ("estatisticas_trilhos.json", Estatistica),
+    "placar_imprensa": ("placar_imprensa.json", NumeroImprensa),
 }
 
 

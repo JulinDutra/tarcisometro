@@ -19,11 +19,12 @@ import time
 from pathlib import Path
 
 from . import config, export
-from .sources import curated, direto_dos_trens, infosiga, metro_live, operador_log, ssp_mensal, ssp_trimestral
+from .sources import curated, direto_dos_trens, infosiga, metro_live, operador_log, ssp_mensal, ssp_mulher, ssp_trimestral
 
 FONTES = {
     "ssp_trimestral": ssp_trimestral,
     "ssp_mensal": ssp_mensal,
+    "ssp_mulher": ssp_mulher,
     "operador_log": operador_log,
     "direto_dos_trens": direto_dos_trens,
     "infosiga": infosiga,
