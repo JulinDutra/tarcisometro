@@ -55,7 +55,7 @@ Alguém que chegou por um link no celular e não sabe nada sobre como o site foi
 
 ## Tom
 
-- Corpo do texto: frases curtas, voz ativa, quem fez o quê e a favor de quem. O fato é dito sem adjetivo; a posição está na escolha do fato e na relação que ele mostra.
+- Corpo do texto: frases curtas, voz ativa, quem fez o quê e a favor de quem. O fato é dito com precisão. A posição aparece no sujeito (Tarcísio, nunca "o governo de São Paulo"), no verbo (entregou, vetou, cortou, mandou) e na relação que o fato mostra. Adjetivo só quando o fato o sustenta.
 - Ironia e escracho em títulos, cartazes e carimbos, sempre apoiados num número do próprio bloco e sempre contra o poder.
 - A justificativa do governo ou da concessionária, quando citada, vem atribuída, com link e confrontada com o dado.
 

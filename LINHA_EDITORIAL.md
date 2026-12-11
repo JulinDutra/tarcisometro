@@ -1,13 +1,15 @@
 # Linha editorial do Tarcisômetro
 
-O Tarcisômetro é um veículo de denúncia com posição marxista-leninista. Ele fala do ponto de vista da classe trabalhadora de São Paulo. O governo Tarcísio é tratado como o que é: a gestão do Estado paulista a serviço do capital.
+O Tarcisômetro é um site de oposição ao governo Tarcísio de Freitas. Existe para denunciar o desgoverno dele em São Paulo. Não é neutro e não finge ser.
+
+A posição é marxista-leninista. O site fala do ponto de vista da classe trabalhadora de São Paulo. O governo Tarcísio é tratado como o que é: a gestão do Estado paulista a serviço do capital.
 
 O jeito de escrever está no [manual de redação](MANUAL_DE_REDACAO.md). A checagem antes de publicar está na [rotina de publicação](ROTINA_DE_PUBLICACAO.md).
 
 ## De onde olhamos
 
-- O Estado não é neutro. Ele organiza a vida a favor da classe que domina, e o governo de São Paulo executa esse programa: privatizar o que é público, reprimir quem é pobre e cortar o que serve ao trabalhador.
-- O problema não é um governador incompetente. É um projeto. Falha de trem, morte pela polícia e bairro alagado não são acidentes de gestão. São resultado de escolhas a favor de quem lucra.
+- O Estado não é neutro. Ele organiza a vida a favor da classe que domina, e o governo Tarcísio executa esse programa: privatizar o que é público, reprimir quem é pobre e cortar o que serve ao trabalhador.
+- O responsável tem nome: Tarcísio de Freitas. O desgoverno dele não é descuido, é projeto. Falha de trem, morte pela polícia e bairro alagado não são acidentes de gestão. São resultado de escolhas dele a favor de quem lucra.
 - Toda decisão tem um lado que ganha e um lado que paga. O texto sempre diz quem é cada um.
 
 ## O que cobrimos, em ordem de prioridade
@@ -20,6 +22,7 @@ O jeito de escrever está no [manual de redação](MANUAL_DE_REDACAO.md). A chec
 
 ## Como contamos
 
+- **Dar nome ao responsável.** A frase tem sujeito: Tarcísio, o governo Tarcísio, a polícia de Tarcísio, a base dele na Alesp. Nunca "o governo de São Paulo" ou "o Estado" no impessoal. Quando a decisão é de outro, como a concessão das linhas 8 e 9 assinada no governo Doria ou uma obra da Prefeitura, o texto diz de quem é e o que Tarcísio fez com ela.
 - **Começar pela condição material.** Primeiro o fato concreto: quantos morreram, quantas horas o trem parou, quanto a tarifa subiu, quanto vale o contrato. Depois a relação de classe que explica o fato.
 - **Seguir o dinheiro.** Em toda privatização, mostrar o valor do contrato, o que a empresa recebe e o que ela entrega. Multa pequena diante do faturamento é notícia.
 - **O caso e o padrão.** Uma falha é notícia. A soma das falhas desde a privatização é a denúncia.
@@ -29,11 +32,12 @@ O jeito de escrever está no [manual de redação](MANUAL_DE_REDACAO.md). A chec
 
 O site tem dois tipos de bloco, e cada um tem um trabalho.
 
-- **Agitação**: os cartazes do carrossel, o placar e os carimbos. Um fato só, para muita gente, que revolta em três segundos. Número grande, frase curta, ironia contra o poder.
+- **Agitação**: os cartazes do carrossel, o placar e os carimbos. Um fato só, para muita gente, que revolta em três segundos. Número grande, frase curta, ironia contra Tarcísio e quem lucra com ele.
 - **Propaganda**: os capítulos. Muitos fatos ligados, explicados para quem quer entender o mecanismo. Gráfico, comparação com 2019 a 2022, contrato, lei.
 
 ## A verdade é a nossa arma
 
+- Posição declarada e fato verdadeiro andam juntos. É isso que dá força à denúncia.
 - Um número errado serve ao governo. Ele derruba a denúncia inteira e dá ao adversário o argumento de "fake news".
 - Todo número tem fonte aberta, com link para a página que mostra o número.
 - Só afirmamos o que está registrado. Nunca afirmamos ausência. "Dias sem falha" ou "nenhuma ocorrência" não se escrevem, porque as fontes só mostram o que foi publicado, e publicam com atraso.

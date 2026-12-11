@@ -50,3 +50,5 @@ Cada erro que foi ao ar, e a checagem que agora o impede.
 | 11 dez. 2026 | "Sem a privatização, a alta seria de 20,84%" | Fala do governo resumida sem reler a fonte | Fala oficial sempre relida na fonte antes de resumir |
 | 11 dez. 2026 | "É pouco provável que essa diferença seja acaso" | Teste que supõe contagens regulares, e as trimestrais variam muito mais | Sem frase de acaso; só a diferença e a fonte |
 | 11 dez. 2026 | Horas, duração típica e % na hora do rush das linhas 8 e 9 | Contas feitas sobre cópias esparsas da página da ViaMobilidade | Registro esparso vira só piso de contagem, nunca duração, média ou frequência |
+| 11 dez. 2026 | "A polícia mata mais do que antes" no cabeçalho | Frase sem período: em 2023 a polícia matou menos que em 2019, 2020 e 2021 | Comparação diz contra o quê: "mais do que nos quatro anos anteriores", pela média anual do mandato |
+| 11 dez. 2026 | Texto impessoal ("o governo de São Paulo", "a polícia paulista") num site de oposição | Enquadramento de classe virou sujeito oculto | Teste barra governo impessoal; a frase diz Tarcísio |

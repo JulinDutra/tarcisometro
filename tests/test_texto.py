@@ -20,7 +20,9 @@ AUSENCIA = [r"\bsem falhas?\b", r"\bdias? sem\b", r"\bnenhuma ocorr", r"\bsem ac
 # o texto fala do mundo, não de como o site foi feito
 BASTIDOR = [r"tracejad", r"s[ée]rie hist[óo]rica", r"\bepis[óo]dios?\b", r"\bpipeline\b", r"\bpor isso a (coluna|linha|barra)",
             r"\bnossos dados\b", r"\bcoletamos\b", r"\braspag"]
-PADROES = [re.compile(p, re.I) for p in AUSENCIA + BASTIDOR]
+# o responsável tem nome (LINHA_EDITORIAL.md): nada de governo impessoal
+IMPESSOAL = [r"\bgoverno (de São Paulo|paulista|do Estado)\b", r"\bpolícia paulista\b"]
+PADROES = [re.compile(p, re.I) for p in AUSENCIA + BASTIDOR + IMPESSOAL]
 
 
 def _strings_py(caminho: Path) -> list[str]:

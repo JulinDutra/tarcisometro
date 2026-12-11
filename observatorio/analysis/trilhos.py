@@ -250,8 +250,8 @@ def build() -> dict:
     if op:
         # Os avisos guardados não cobrem todos os dias: a conta é um piso, nunca uma frequência.
         ini = op["periodo"][0]
-        manchete = (f"Linhas 8 e 9: pelo menos {fmt.n(op['episodios'])} falhas desde "
-                    f"{ini[8:10]}/{ini[5:7]}/{ini[:4]}, segundo a ViaMobilidade.")
+        manchete = (f"Linhas 8 e 9, concessão que Tarcísio mantém: pelo menos {fmt.n(op['episodios'])} falhas desde "
+                    f"{ini[8:10]}/{ini[5:7]}/{ini[:4]}, segundo a própria ViaMobilidade.")
         sub = ""
     else:
         manchete, sub = "Linhas 8 e 9: histórico ainda não coletado.", ""

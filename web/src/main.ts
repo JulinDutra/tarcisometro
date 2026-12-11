@@ -404,9 +404,9 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const ag = ato("reajuste-tarifa-sabesp-2027");
   const ag62 = ag && numDe(ag, /^Reajuste médio/), agReal = ag && numDe(ag, /acima do IPCA/), agConta = ag && numDe(ag, /Conta mensal/), agFundo = ag && numDe(ag, /Fausp/);
   if (ag && ag62 && agReal && agConta) cartazes.push({
-    id: "cartaz-agua", nome: "Conta de água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro",
+    id: "cartaz-agua", nome: "Conta de água", cor: "azul", foto: FOTOS.agua, pre: "A conta da Sabesp sobe", num: ["6,2%", ag62], pos: "em janeiro de 2027",
     legenda: ["Inclui aumento real de ", ["1,5%", agReal], ", acima da inflação. Até 10 m³ por mês, a conta vai de ", ["R$ 75,39", agConta], " para ", ["R$ 80,05", agConta], ".",
-      ...(ag.contraponto_url && agFundo ? [" Para segurar a alta da empresa privada, o governo pôs ", ["R$ 4 bilhões", agFundo] as Trecho, " de um fundo público. Sem eles, diz o governo, a conta subiria ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
+      ...(ag.contraponto_url && agFundo ? [" Para segurar a alta da empresa privada, o governo Tarcísio pôs ", ["R$ 4 bilhões", agFundo] as Trecho, " de dinheiro público. Sem eles, admite o próprio governo, a conta subiria ", ["20,84%", refAto(ag, ag.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
   });
 
@@ -415,7 +415,7 @@ function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   if (ed && ed25 && ed30 && ed11) cartazes.push({
     id: "cartaz-educacao", nome: "Educação", cor: "papel", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
     legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " podem sair da educação.",
-      ...(ed.contraponto_url ? [" ", ["O governo diz que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
+      ...(ed.contraponto_url ? [" ", ["O governo Tarcísio jura que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],
   });
 
@@ -627,10 +627,10 @@ function capTrilhos(t: Trilhos): void {
   if (conc?.comparacao && rede?.comparacao) {
     const rc: Ref = { url: conc.fonte_url, nome: conc.veiculo }, rr: Ref = { url: rede.fonte_url, nome: rede.veiculo };
     manchete(corpo, {
-      cor: "laranja", pre: "Nas linhas entregues a empresas privadas,", num: [`+${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "de falhas em um ano",
+      cor: "laranja", pre: "Sob Tarcísio, as falhas nas linhas privatizadas de trem e metrô cresceram", num: [`${nf(Math.round((conc.valor / conc.comparacao.valor - 1) * 100))}%`, rc], pos: "em um ano",
       legenda: [
         "Foram ", [nf(conc.valor), rc], " no 1º semestre de 2026, contra ", [nf(conc.comparacao.valor), rc], " um ano antes, pela contagem da TV Globo.",
-        ...(l7?.comparacao ? [" Na Linha 7, entregue à TIC Trens em novembro de 2025, foram de ", [nf(l7.comparacao.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, " para ", [nf(l7.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, "."] : []),
+        ...(l7?.comparacao ? [" Na Linha 7, que Tarcísio entregou à TIC Trens em novembro de 2025, foram de ", [nf(l7.comparacao.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, " para ", [nf(l7.valor), { url: l7.fonte_url, nome: l7.veiculo }] as Trecho, "."] : []),
         " Na rede inteira de trens e metrô, ", [nf(rede.valor), rr], ", contra ", [nf(rede.comparacao.valor), rr], ".",
       ],
     });
@@ -756,7 +756,7 @@ function capTrilhos(t: Trilhos): void {
 
 /* ------------------------------------------------------------------ segurança */
 function capSeguranca(s: Seguranca): void {
-  const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Quem a polícia de São Paulo matou, em serviço e de folga, pelas contas da própria Secretaria da Segurança Pública.", "rosa");
+  const corpo = capitulo("seguranca", "titulo-seguranca", "Polícia", "Quem a polícia de Tarcísio matou, em serviço e de folga, pelas contas da Secretaria da Segurança Pública do próprio governo.", "rosa");
   const sspTri: Ref = { url: s.fontes[0].url, nome: s.fontes[0].nome ?? "SSP-SP" };
   const sspMes: Ref = s.fontes[1] ? { url: s.fontes[1].url, nome: s.fontes[1].nome ?? "SSP-SP" } : sspTri;
   const antes = s.serie_anual.filter((a) => a.completo && a.ano >= 2019 && a.ano <= 2022);
@@ -834,7 +834,7 @@ function carimbosDoAto(a: Ato): string[] {
 const situacao = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/Justica/g, "Justiça").replace(/concluido/g, "concluído");
 
 function capAtos(a: Atos): void {
-  const corpo = capitulo("atos", "titulo-atos", "Canetadas", "Privatizações, operações policiais, despejos, cortes e reajustes do governo e da sua base desde 2023.", "papel");
+  const corpo = capitulo("atos", "titulo-atos", "Canetadas", "Privatizações, operações policiais, despejos, cortes e reajustes de Tarcísio e da sua base na Alesp desde 2023.", "papel");
 
   const filtros = el("div", { class: "filtros", role: "group", "aria-label": "Filtrar decisões" }, undefined, corpo);
   let categoria = "";
@@ -892,7 +892,7 @@ function capAtos(a: Atos): void {
         }
       }
       if (i.contraponto) {
-        el("h4", {}, "O que diz o governo", corpoAto);
+        el("h4", {}, "A versão oficial", corpoAto);
         const p = el("p", { class: "contraponto" }, undefined, corpoAto);
         comDados(p, i.contraponto, i.contraponto_url ? refAto(i, i.contraponto_url) : daqui);
         if (i.contraponto_url) { p.append(" "); link(i.contraponto_url, "Fonte", p); }
@@ -927,7 +927,7 @@ function capMetodo(s: Seguranca, p: Plantao | null): void {
   lista("Como comparamos", [
     "Por taxa, contra 2019–2022, os quatro anos antes do mandato.",
     "Uma notícia entra na contagem de falhas quando duas fontes a confirmam ou quando o operador registra a falha.",
-    "Mudança depois de 2023 não prova que o governo causou a mudança.",
+    "Tarcísio escolhe o secretário da Segurança e o comando da polícia, e decide o que privatizar. As mortes pela polícia e as falhas nos trens do mandato dele são cobradas dele.",
   ], 4);
   const ativas = (p?.fontes_ativas ?? []).filter((f) => f.ok);
   const tipo = (f: Plantao["fontes_ativas"][number]) =>
@@ -1011,7 +1011,7 @@ function desenharPlacar(lento: Placar | undefined, vivo: PlacarVivo | undefined)
   const sec = secao("placar");
   sec.replaceChildren();
   if (!P) { sec.hidden = true; return; }
-  el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Quem paga a conta desde 1º de janeiro de ${P.desde.slice(0, 4)}`, sec);
+  el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Quem pagou a conta desde que Tarcísio assumiu, em 1º de janeiro de ${P.desde.slice(0, 4)}`, sec);
   const lista = el("ul", { class: "placar-lista" }, undefined, sec);
 
   placa(lista, { id: "policia", cor: "rosa", num: [nf(P.policia.total), P.policia.fonte],

@@ -80,7 +80,7 @@ def run() -> dict:
              "rotulo": f"pessoas mortas pela polícia no mandato (até {seg['kpis']['ultimo_trimestre']})",
              "detalhe": ""},
             {"id": "atos", "valor": len(caps["atos"]["itens"]),
-             "rotulo": "decisões do governo", "detalhe": caps["atos"]["manchete_sub"]},
+             "rotulo": "canetadas de Tarcísio e da sua base", "detalhe": caps["atos"]["manchete_sub"]},
         ],
         "placar": placar.build(seg),
         "capitulos": [{"id": c["id"], "titulo": c["titulo"], "manchete": c["manchete"],

@@ -79,7 +79,7 @@ def build() -> dict:
     recorde_razao = int(razoes.idxmax())
 
     manchete = (
-        f"Em {ultimo_ano}, a polícia paulista matou {fmt.n(vult.mortos_total)} pessoas. "
+        f"Em {ultimo_ano}, a polícia {'de Tarcísio' if ultimo_ano >= 2023 else 'paulista'} matou {fmt.n(vult.mortos_total)} pessoas. "
         f"Uma a cada {fmt.horas(h_por_morte)}."
     )
     if maior_desde:
