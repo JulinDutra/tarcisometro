@@ -290,23 +290,15 @@
               "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
             }
           ],
-          " cidades. Só na capital, ",
+          " cidades. Na capital, foram ",
           [
-            "21",
+            "mais de quatro vezes",
             {
               "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
               "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
             }
           ],
-          " em 2026, contra no máximo ",
-          [
-            "5",
-            {
-              "url": "https://dadosabertos.saude.gov.br/dataset/sisagua-controle-mensal-parametros-basicos",
-              "nome": "Ministério da Saúde, Sisagua, análises de controle da Sabesp"
-            }
-          ],
-          " por ano antes. Em 2026, a Sabesp analisou ",
+          " o pior desses anos. Em 2026, a Sabesp analisou ",
           [
             "124 mil",
             {
@@ -425,6 +417,428 @@
         ]
       }
     ],
+    "mapa": {
+      "titulo": "Onde a E. coli apareceu na rede da Sabesp, de janeiro a setembro de 2026",
+      "sub": "Amostras com a bactéria na água da rede de distribuição, a que chega às torneiras.",
+      "rotulo": "Amostras com E. coli",
+      "rotulo_base": "Amostras analisadas na rede",
+      "faixas": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "cidades": [
+        {
+          "ibge": 355030,
+          "nome": "São Paulo",
+          "valor": 21,
+          "base": 8916
+        },
+        {
+          "ibge": 354990,
+          "nome": "São José dos Campos",
+          "valor": 9,
+          "base": 5737
+        },
+        {
+          "ibge": 351510,
+          "nome": "Embu-Guaçu",
+          "valor": 7,
+          "base": 756
+        },
+        {
+          "ibge": 351880,
+          "nome": "Guarulhos",
+          "valor": 6,
+          "base": 1496
+        },
+        {
+          "ibge": 350270,
+          "nome": "Apiaí",
+          "valor": 4,
+          "base": 616
+        },
+        {
+          "ibge": 351380,
+          "nome": "Diadema",
+          "valor": 3,
+          "base": 885
+        },
+        {
+          "ibge": 351870,
+          "nome": "Guarujá",
+          "valor": 3,
+          "base": 2145
+        },
+        {
+          "ibge": 352220,
+          "nome": "Itapecerica da Serra",
+          "valor": 3,
+          "base": 987
+        },
+        {
+          "ibge": 353060,
+          "nome": "Mogi das Cruzes",
+          "valor": 3,
+          "base": 318
+        },
+        {
+          "ibge": 353550,
+          "nome": "Paraguaçu Paulista",
+          "valor": 3,
+          "base": 519
+        },
+        {
+          "ibge": 350580,
+          "nome": "Bastos",
+          "valor": 2,
+          "base": 200
+        },
+        {
+          "ibge": 350925,
+          "nome": "Cajati",
+          "valor": 2,
+          "base": 361
+        },
+        {
+          "ibge": 351490,
+          "nome": "Elias Fausto",
+          "valor": 2,
+          "base": 267
+        },
+        {
+          "ibge": 351500,
+          "nome": "Embu das Artes",
+          "valor": 2,
+          "base": 596
+        },
+        {
+          "ibge": 351860,
+          "nome": "Guariba",
+          "valor": 2,
+          "base": 408
+        },
+        {
+          "ibge": 352400,
+          "nome": "Itupeva",
+          "valor": 2,
+          "base": 596
+        },
+        {
+          "ibge": 353180,
+          "nome": "Monte Mor",
+          "valor": 2,
+          "base": 755
+        },
+        {
+          "ibge": 353910,
+          "nome": "Pirapora do Bom Jesus",
+          "valor": 2,
+          "base": 226
+        },
+        {
+          "ibge": 354130,
+          "nome": "Presidente Epitácio",
+          "valor": 2,
+          "base": 473
+        },
+        {
+          "ibge": 354850,
+          "nome": "Santos",
+          "valor": 2,
+          "base": 2349
+        },
+        {
+          "ibge": 354995,
+          "nome": "São Lourenço da Serra",
+          "valor": 2,
+          "base": 232
+        },
+        {
+          "ibge": 355010,
+          "nome": "São Manuel",
+          "valor": 2,
+          "base": 466
+        },
+        {
+          "ibge": 355070,
+          "nome": "São Sebastião",
+          "valor": 2,
+          "base": 978
+        },
+        {
+          "ibge": 355100,
+          "nome": "São Vicente",
+          "valor": 2,
+          "base": 2373
+        },
+        {
+          "ibge": 355400,
+          "nome": "Tatuí",
+          "valor": 2,
+          "base": 1113
+        },
+        {
+          "ibge": 355410,
+          "nome": "Taubaté",
+          "valor": 2,
+          "base": 1667
+        },
+        {
+          "ibge": 355650,
+          "nome": "Várzea Paulista",
+          "valor": 2,
+          "base": 886
+        },
+        {
+          "ibge": 350010,
+          "nome": "Adamantina",
+          "valor": 1,
+          "base": 346
+        },
+        {
+          "ibge": 350075,
+          "nome": "Alambari",
+          "valor": 1,
+          "base": 329
+        },
+        {
+          "ibge": 350335,
+          "nome": "Arco-Íris",
+          "valor": 1,
+          "base": 45
+        },
+        {
+          "ibge": 350400,
+          "nome": "Assis",
+          "valor": 1,
+          "base": 762
+        },
+        {
+          "ibge": 350630,
+          "nome": "Bernardino de Campos",
+          "valor": 1,
+          "base": 102
+        },
+        {
+          "ibge": 350635,
+          "nome": "Bertioga",
+          "valor": 1,
+          "base": 835
+        },
+        {
+          "ibge": 350860,
+          "nome": "Cachoeira Paulista",
+          "valor": 1,
+          "base": 273
+        },
+        {
+          "ibge": 350960,
+          "nome": "Campo Limpo Paulista",
+          "valor": 1,
+          "base": 532
+        },
+        {
+          "ibge": 351470,
+          "nome": "Echaporã",
+          "valor": 1,
+          "base": 92
+        },
+        {
+          "ibge": 351530,
+          "nome": "Estrela do Norte",
+          "valor": 1,
+          "base": 45
+        },
+        {
+          "ibge": 351535,
+          "nome": "Euclides da Cunha Paulista",
+          "valor": 1,
+          "base": 180
+        },
+        {
+          "ibge": 351760,
+          "nome": "Guapiara",
+          "valor": 1,
+          "base": 630
+        },
+        {
+          "ibge": 352120,
+          "nome": "Iporanga",
+          "valor": 1,
+          "base": 130
+        },
+        {
+          "ibge": 352210,
+          "nome": "Itanhaém",
+          "valor": 1,
+          "base": 821
+        },
+        {
+          "ibge": 352610,
+          "nome": "Juquiá",
+          "valor": 1,
+          "base": 367
+        },
+        {
+          "ibge": 352640,
+          "nome": "Laranjal Paulista",
+          "valor": 1,
+          "base": 298
+        },
+        {
+          "ibge": 352660,
+          "nome": "Lavrinhas",
+          "valor": 1,
+          "base": 91
+        },
+        {
+          "ibge": 352720,
+          "nome": "Lorena",
+          "valor": 1,
+          "base": 834
+        },
+        {
+          "ibge": 352850,
+          "nome": "Mairiporã",
+          "valor": 1,
+          "base": 983
+        },
+        {
+          "ibge": 352940,
+          "nome": "Mauá",
+          "valor": 1,
+          "base": 660
+        },
+        {
+          "ibge": 353020,
+          "nome": "Mirante do Paranapanema",
+          "valor": 1,
+          "base": 165
+        },
+        {
+          "ibge": 353110,
+          "nome": "Mongaguá",
+          "valor": 1,
+          "base": 617
+        },
+        {
+          "ibge": 353220,
+          "nome": "Narandiba",
+          "valor": 1,
+          "base": 90
+        },
+        {
+          "ibge": 353620,
+          "nome": "Pariquera-Açu",
+          "valor": 1,
+          "base": 291
+        },
+        {
+          "ibge": 353670,
+          "nome": "Pederneiras",
+          "valor": 1,
+          "base": 628
+        },
+        {
+          "ibge": 353800,
+          "nome": "Pindamonhangaba",
+          "valor": 1,
+          "base": 1162
+        },
+        {
+          "ibge": 353830,
+          "nome": "Piquerobi",
+          "valor": 1,
+          "base": 45
+        },
+        {
+          "ibge": 354085,
+          "nome": "Pracinha",
+          "valor": 1,
+          "base": 45
+        },
+        {
+          "ibge": 354140,
+          "nome": "Presidente Prudente",
+          "valor": 1,
+          "base": 1542
+        },
+        {
+          "ibge": 354260,
+          "nome": "Registro",
+          "valor": 1,
+          "base": 656
+        },
+        {
+          "ibge": 354325,
+          "nome": "Ribeirão Grande",
+          "valor": 1,
+          "base": 192
+        },
+        {
+          "ibge": 354500,
+          "nome": "Salesópolis",
+          "valor": 1,
+          "base": 182
+        },
+        {
+          "ibge": 354530,
+          "nome": "Salto de Pirapora",
+          "valor": 1,
+          "base": 448
+        },
+        {
+          "ibge": 354780,
+          "nome": "Santo André",
+          "valor": 1,
+          "base": 1356
+        },
+        {
+          "ibge": 354830,
+          "nome": "Santo Expedito",
+          "valor": 1,
+          "base": 45
+        },
+        {
+          "ibge": 355160,
+          "nome": "Serra Negra",
+          "valor": 1,
+          "base": 388
+        },
+        {
+          "ibge": 354870,
+          "nome": "São Bernardo do Campo",
+          "valor": 1,
+          "base": 1933
+        },
+        {
+          "ibge": 355060,
+          "nome": "São Roque",
+          "valor": 1,
+          "base": 680
+        },
+        {
+          "ibge": 355360,
+          "nome": "Tapiratiba",
+          "valor": 1,
+          "base": 136
+        },
+        {
+          "ibge": 355350,
+          "nome": "Tapiraí",
+          "valor": 1,
+          "base": 173
+        },
+        {
+          "ibge": 355540,
+          "nome": "Ubatuba",
+          "valor": 1,
+          "base": 777
+        }
+      ]
+    },
     "notas": [
       "A E. coli vive no intestino de pessoas e animais. A portaria do Ministério da Saúde sobre água potável a trata como indicador de contaminação por fezes e não admite a bactéria em nenhuma amostra de 100 mL da rede de distribuição. As amostras contadas são as análises de rotina que a própria Sabesp faz e entrega todo mês ao Ministério da Saúde, de janeiro a setembro de cada ano. Em 2019 e 2020, a Sabesp entregou menos análises. Mesmo na proporção de amostras positivas, 2026 é o pior ano desde 2019. A vigilância cabe às prefeituras e à Secretaria da Saúde de Tarcísio. Quem regula a Sabesp é a Arsesp, agência do governo Tarcísio.",
       "A tarifa de luz é aprovada pela ANEEL, do governo federal, e o contrato da Enel também é federal. A Eletropaulo foi vendida em 1998, no governo Mário Covas (PSDB).",
@@ -474,6 +888,10 @@
       {
         "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
         "veiculo": "Agência Brasil, um ano da Sabesp privada"
+      },
+      {
+        "url": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
+        "veiculo": "IBGE, malha dos municípios de São Paulo"
       }
     ]
   },

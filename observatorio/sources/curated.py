@@ -154,6 +154,30 @@ class Fato(BaseModel):
     legenda: list[Trecho] = Field(default_factory=list)
 
 
+class CidadeMapa(BaseModel):
+    ibge: int  # código do IBGE com 6 dígitos, como o Sisagua escreve
+    nome: str
+    valor: int = Field(gt=0)
+    base: int  # de quantas amostras analisadas
+
+
+class Mapa(BaseModel):
+    """Mapa dos municípios do estado: só as cidades da lista aparecem pintadas."""
+    titulo: str
+    sub: str
+    rotulo: str
+    rotulo_base: str
+    faixas: list[int] = Field(min_length=2, max_length=4)  # começo de cada faixa de cor, do menor para o maior
+    cidades: list[CidadeMapa] = Field(min_length=1)
+
+    @field_validator("faixas")
+    @classmethod
+    def _faixas_crescentes(cls, v):
+        if v[0] != 1 or any(b <= a for a, b in zip(v, v[1:])):
+            raise ValueError("faixas começam em 1 e crescem")
+        return v
+
+
 class Servico(BaseModel):
     """Capítulo curto montado à mão: contas antes e depois e cartazes, cada número com a sua fonte."""
     id: str
@@ -163,6 +187,7 @@ class Servico(BaseModel):
     contas: list[Conta] = Field(default_factory=list)
     cartazes: list[CartazCapitulo] = Field(default_factory=list)
     fatos: list[Fato] = Field(default_factory=list)
+    mapa: Mapa | None = None
     notas: list[str] = Field(default_factory=list)
     fontes: list[Fonte] = Field(min_length=1)
 

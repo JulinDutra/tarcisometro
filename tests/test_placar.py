@@ -267,3 +267,8 @@ def test_capitulos_curtos_validam_e_cada_numero_tem_fonte():
     for c in caps:
         for x in [*c["cartazes"], *c["fatos"]]:
             assert re.search(rf'^\s+"?{re.escape(x["foto"])}"?: {{ src:', fotos, re.M), x["foto"]
+    # o mapa da E. coli soma as amostras e as cidades do cartaz de Água e luz
+    agua = next(c for c in caps if c["id"] == "agua-luz")
+    cidades = agua["mapa"]["cidades"]
+    assert str(sum(x["valor"] for x in cidades)) == agua["cartazes"][0]["num"][0]
+    assert f"em {len(cidades)} cidades" in agua["cartazes"][0]["pos"]

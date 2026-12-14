@@ -510,6 +510,10 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 2.2rem); font-weight: 900; font-stretch: 70
 .grafico summary { cursor: pointer; color: var(--ink-2); }
 .multiplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--gutter); }
 .multiplos .grafico { margin: 0 0 1.6rem; }
+.mapa svg { display: block; width: 100%; max-width: 62rem; margin: 0 auto; }
+.municipio { fill: #e2e2de; stroke: #fff; stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.municipio.pintado { stroke: var(--tinta); stroke-width: 0.6; cursor: pointer; }
+.municipio.pintado:hover { stroke-width: 2; }
 
 table.tabela { border-collapse: collapse; width: 100%; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { text-align: right; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--grid); }
