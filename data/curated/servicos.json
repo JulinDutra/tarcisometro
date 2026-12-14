@@ -6,6 +6,7 @@
     "papel": "",
     "cartazes": [
       {
+        "nome": "Fila por consulta",
         "cor": "laranja",
         "foto": "saudeFila",
         "pre": "No SUS de Tarcísio, a fila por consulta médica cresceu",
@@ -65,7 +66,8 @@
     "fatos": [
       {
         "id": "urgencia",
-        "cor": "laranja",
+        "nome": "Espera na urgência",
+        "foto": "saudeUrgencia",
         "num": [
           "2,4 horas",
           {
@@ -88,7 +90,8 @@
       },
       {
         "id": "oss",
-        "cor": "laranja",
+        "nome": "Gestão privada",
+        "foto": "saudeOss",
         "num": [
           "62 de 102",
           {
@@ -250,6 +253,7 @@
     ],
     "cartazes": [
       {
+        "nome": "Bactéria na água",
         "cor": "azul",
         "foto": "torneira",
         "pre": "Na rede da Sabesp, a E. coli, bactéria das fezes, apareceu em",
@@ -333,7 +337,8 @@
     "fatos": [
       {
         "id": "apagao",
-        "cor": "azul",
+        "nome": "Apagão",
+        "foto": "apagao",
         "num": [
           "4,4 milhões",
           {
@@ -364,7 +369,8 @@
       },
       {
         "id": "multas",
-        "cor": "azul",
+        "nome": "Multas da Enel",
+        "foto": "multas",
         "num": [
           "R$ 374 milhões",
           {
@@ -387,7 +393,8 @@
       },
       {
         "id": "dividendos",
-        "cor": "azul",
+        "nome": "Lucro da Sabesp",
+        "foto": "dividendos",
         "pre": "Até",
         "num": [
           "100%",
@@ -478,8 +485,9 @@
     "contas": [],
     "cartazes": [
       {
+        "nome": "Temporários",
         "cor": "laranja",
-        "foto": "",
+        "foto": "educacaoSala",
         "pre": "Dos professores em sala na rede estadual,",
         "num": [
           "58,2%",
@@ -513,6 +521,8 @@
     "fatos": [
       {
         "id": "efetivos",
+        "nome": "Professores faltando",
+        "foto": "educacaoEfetivos",
         "pre": "Pelo menos",
         "num": [
           "40.155",
@@ -536,6 +546,8 @@
       },
       {
         "id": "especial",
+        "nome": "Educação especial",
+        "foto": "educacaoEspecial",
         "num": [
           "42.500",
           {
@@ -566,6 +578,8 @@
       },
       {
         "id": "merenda",
+        "nome": "Merenda",
+        "foto": "merenda",
         "num": [
           "R$ 372 milhões",
           {
@@ -673,8 +687,9 @@
     ],
     "cartazes": [
       {
+        "nome": "Benefícios fiscais",
         "cor": "papel",
-        "foto": "",
+        "foto": "economiaTorres",
         "pre": "Dos benefícios em imposto que Tarcísio dá, cerca de",
         "num": [
           "80%",
@@ -716,6 +731,8 @@
     "fatos": [
       {
         "id": "renuncia",
+        "nome": "Imposto não cobrado",
+        "foto": "economiaFazenda",
         "num": [
           "R$ 73 bilhões",
           {
@@ -746,6 +763,8 @@
       },
       {
         "id": "parque",
+        "nome": "Parques de diversão",
+        "foto": "economiaParque",
         "num": [
           "R$ 89 milhões",
           {
@@ -760,6 +779,8 @@
       },
       {
         "id": "bonus",
+        "nome": "Bônus da PM",
+        "foto": "economiaBonus",
         "num": [
           "R$ 440 milhões",
           {
@@ -782,6 +803,8 @@
       },
       {
         "id": "propaganda",
+        "nome": "Propaganda",
+        "foto": "economiaPropaganda",
         "num": [
           "R$ 342 milhões",
           {
@@ -859,8 +882,9 @@
     "contas": [],
     "cartazes": [
       {
+        "nome": "Casas vazias",
         "cor": "papel",
-        "foto": "",
+        "foto": "moradiaVazio",
         "pre": "No Censo de 2022, o estado tinha mais de",
         "num": [
           "2,1",
@@ -894,6 +918,8 @@
     "fatos": [
       {
         "id": "rua",
+        "nome": "Gente na rua",
+        "foto": "moradiaRua",
         "num": [
           "84%",
           {
@@ -916,6 +942,8 @@
       },
       {
         "id": "casas",
+        "nome": "Entregas anunciadas",
+        "foto": "moradiaCasas",
         "num": [
           "90,5 mil",
           {
@@ -946,6 +974,8 @@
       },
       {
         "id": "venda",
+        "nome": "Venda de imóveis",
+        "foto": "moradiaVenda",
         "num": [
           "R$ 1,3 bilhão",
           {

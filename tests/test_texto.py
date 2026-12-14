@@ -43,6 +43,7 @@ def _strings_ts(texto: str) -> list[str]:
     texto = re.sub(r"(?m)^\s*//.*$", "", texto)
     texto = re.sub(r"\s//[^\"'`\n]*$", "", texto, flags=re.M)
     texto = re.sub(r"\$\{[^{}]*(\{[^{}]*\}[^{}]*)*\}", " ", texto)  # ${expressão} não é texto
+    texto = re.sub(r'\bautor: "[^"\n]*"', " ", texto)  # autor da foto é nome de terceiro, como o nome da fonte
     lits = re.findall(r'"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`|\'((?:[^\'\\\n]|\\.)*)\'', texto)
     return [s for t in lits for s in t if s and " " in s]
 
@@ -69,7 +70,7 @@ def _textos() -> list[tuple[str, str]]:
         if isinstance(v, str):
             return [] if chave in {"url", "nome", "veiculo", "id", "foto", "cor", "papel"} else [v]
         if isinstance(v, dict):
-            return [s for k, x in v.items() for s in _todas(x, k)]
+            return [s for k, x in v.items() for s in _todas(x, k if k != "nome" or "url" in v else "")]
         if isinstance(v, list):
             return [s for x in v for s in _todas(x, chave)]
         return []

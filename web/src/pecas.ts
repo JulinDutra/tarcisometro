@@ -1,4 +1,5 @@
 // Peças de página que os capítulos repetem: faixa, bloco, notas, cartaz e legenda dos governos.
+import { carrossel } from "./carrossel";
 import { chaveLegenda } from "./charts";
 import { dado, trechos } from "./citacao";
 import { cor, el, link, secao } from "./dom";
@@ -96,8 +97,11 @@ export interface Manchete { cor: CorCartaz; foto?: Foto; pre: string; num: [stri
 /** Manchete que vira cartaz do carrossel, com foto, carimbo e link para o capítulo. */
 export interface Cartaz extends Manchete { id: string; nome: string; etiqueta: string; foto: Foto; carimbo: string; mais: [string, string] }
 
+/** Cartaz do carrossel de um capítulo: sempre com foto, e com o nome que vai na barra embaixo. */
+export interface Slide extends Manchete { nome: string; foto: Foto }
+
 function numeroGrande(f: Element, m: Manchete): void {
-  el("p", { class: "cc-pre" }, m.pre, f);
+  if (m.pre) el("p", { class: "cc-pre" }, m.pre, f);
   const n = el("p", { class: "cc-numero" }, undefined, f);
   n.style.setProperty("--chars", String(Math.max(2, m.num[0].length)));
   dado(m.num[0], m.num[1], n);
@@ -110,6 +114,27 @@ export function manchete(parent: Element, m: Manchete): HTMLElement {
   numeroGrande(f, m);
   if (m.foto) fotoFundo(f, m.foto);
   return f;
+}
+
+/** Abre o capítulo com os cartazes dele num carrossel igual ao da capa. Um cartaz só fica parado. */
+export function carrosselDoCapitulo(corpo: Element, id: string, titulo: string, slides: Slide[]): void {
+  if (slides.length < 2) { slides.forEach((s) => manchete(corpo, s)); return; }
+  const raiz = el("div", { class: "carrossel", role: "region", "aria-roledescription": "carrossel", "aria-label": titulo }, undefined, corpo);
+  const palco = el("div", { class: "carrossel-palco", "aria-live": "polite" }, undefined, raiz);
+  const abas = slides.map((s, i) => {
+    // texto comprido embaixo do número vai em letra menor, para o número mandar no cartaz
+    const longo = s.pos.length > 70 ? " pos-longo" : "";
+    const f = el("div", { class: `cartaz slide ${s.cor}${longo}`, id: `${id}-cartaz-${i + 1}` }, undefined, palco);
+    numeroGrande(f, s);
+    fotoFundo(f, s.foto);
+    return { id: f.id, nome: s.nome };
+  });
+  el("button", { type: "button", class: "ci-seta ci-ant", "aria-label": "Cartaz anterior" }, "←", raiz);
+  el("button", { type: "button", class: "ci-seta ci-prox", "aria-label": "Próximo cartaz" }, "→", raiz);
+  const controles = el("div", { class: "carrossel-controles" }, undefined, raiz);
+  el("div", { class: "ci-pontos", role: "tablist", "aria-label": "Cartazes" }, undefined, controles);
+  el("button", { type: "button", class: "ci-pausa" }, "Pausar", controles);
+  carrossel(raiz, abas);
 }
 
 export function cartazSlide(palco: Element, c: Cartaz): void {

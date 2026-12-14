@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, datetime
 
 import duckdb
@@ -261,3 +262,8 @@ def test_capitulos_curtos_validam_e_cada_numero_tem_fonte():
         for t in [*(x["legenda"] for x in c["contas"]), *(x["legenda"] for x in c["cartazes"]), *(x["legenda"] for x in c["fatos"])]:
             for trecho in t:
                 assert isinstance(trecho, str) or (trecho[1]["url"].startswith("https://") and trecho[1]["nome"])
+    # todo cartaz do carrossel tem foto de fundo, e a foto existe
+    fotos = (config.ROOT / "web" / "src" / "fotos.ts").read_text(encoding="utf-8")
+    for c in caps:
+        for x in [*c["cartazes"], *c["fatos"]]:
+            assert re.search(rf'^\s+"?{re.escape(x["foto"])}"?: {{ src:', fotos, re.M), x["foto"]

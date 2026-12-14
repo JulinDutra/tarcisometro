@@ -185,7 +185,7 @@ main { overflow-x: clip; }
 .ci-ponto:hover .ci-nome { color: var(--tinta); }
 .ci-ponto[aria-selected="true"] { color: var(--tinta); font-weight: 900; }
 .ci-ponto[aria-selected="true"] .ci-barra { animation: enche 8s linear forwards; }
-.carrossel:hover .ci-barra { animation-play-state: paused; }
+.carrossel:is(:hover, .fora) .ci-barra { animation-play-state: paused; }
 .carrossel.parado .ci-ponto[aria-selected="true"] .ci-barra { animation: none; transform: none; }
 .ci-ponto:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 @keyframes enche { to { transform: scaleX(1); } }
@@ -208,7 +208,9 @@ main { overflow-x: clip; }
   :is(.slide, .manchete) > .cc-pre { grid-column: 1 / -1; }
   :is(.slide, .manchete) > .cc-numero { grid-column: 1; grid-row: 2 / span 5; }
   .slide > .etiqueta { grid-column: 1 / -1; }
-  .slide > .cc-numero { grid-row: 3 / span 5; }
+  .slide > .etiqueta ~ .cc-numero { grid-row: 3 / span 5; }
+  .slide > .cc-numero:first-child { grid-row: 1 / span 5; align-self: center; }
+  .slide.pos-longo > .cc-pos { max-width: 30ch; font-size: clamp(1.5rem, 2.1vw, 2.4rem); line-height: 0.95; }
   :is(.slide, .manchete) > .cc-pos { margin-top: 0.4em; max-width: 18ch; font-size: clamp(2.2rem, 3.4vw, 4rem); }
   :is(.slide, .manchete) > .cc-legenda { font-size: clamp(1.05rem, 1.15vw, 1.3rem); line-height: 1.38; max-width: 60ch; margin-top: 1rem; }
   .slide > .carimbo { justify-self: start; font-size: clamp(1.1rem, 1.7vw, 1.9rem); margin-top: 1rem; }
@@ -231,6 +233,7 @@ main { overflow-x: clip; }
 .cc-legenda .dado-fonte { top: auto; bottom: 100%; margin: 0 0 0.3rem; }
 @media (min-width: 1101px) { .cc-numero { font-size: min(23rem, 22vw, var(--w) * 0.72 / var(--chars, 2)); } }
 .cc-pos { font-size: clamp(1.7rem, 3.6vw, 3.7rem); max-width: 16ch; }
+.pos-longo > .cc-pos { font-size: clamp(1.3rem, 5.4vw, 1.7rem); max-width: 26ch; line-height: 0.95; }
 .cc-legenda { margin-top: 1.4rem; font-size: 1.05rem; line-height: 1.4; max-width: 46ch; font-weight: 500; }
 .cc-legenda strong { font-weight: 800; }
 
@@ -264,12 +267,12 @@ main { overflow-x: clip; }
 /* ------------------------------------------------------------------ placar do mandato
    Folha de lambe branca colada no concreto, com fita crepe e borda rasgada.
    Todos os números grandes na mesma tinta preta: o rótulo diz o assunto. Só a alta, ao lado, vai em vermelho. */
-.placar, .placar-lista.fatos {
+.placar {
   position: relative; background: var(--papel); clip-path: var(--rasgo);
   padding: clamp(1.6rem, 2.6vw, 2.6rem) clamp(1.1rem, 2.6vw, 2.6rem) clamp(1.8rem, 3vw, 3rem);
 }
 .placar { margin: 0 var(--borda) clamp(1.5rem, 3vw, 3rem); rotate: -0.2deg; }
-.placar::before, .placar-lista.fatos::before {
+.placar::before {
   content: ""; position: absolute; top: 0; left: 50%; width: 7.5rem; height: 1.5rem; translate: -50% 0; rotate: 1.5deg;
   background: rgba(222, 208, 160, 0.75); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
@@ -329,7 +332,6 @@ main { overflow-x: clip; }
   .conta:only-child .conta-valores { flex-direction: row; align-items: flex-end; gap: clamp(1.5rem, 3vw, 3rem); }
   .conta:only-child .conta-legenda { margin: 0; }
 }
-.fatos { margin-top: clamp(1.4rem, 2.6vw, 2.4rem); }
 
 /* ------------------------------------------------------------------ abas das linhas (celular) */
 .abas-linhas { display: none; gap: 6px; margin: 0.2rem 0 0.8rem; }
@@ -443,8 +445,6 @@ nav .ed-agua-luz { --ed: var(--azul); }
 
 .texto { max-width: var(--texto); }
 .texto p { margin-bottom: 0.7em; }
-.destaque { background: var(--papel); padding: 1.2rem 1.4rem 1rem; margin: 1.5rem 0; border-left: 10px solid var(--tinta); }
-.destaque p:last-child { margin-bottom: 0; }
 @media (min-width: 1101px) {
   .texto-tres { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
   .texto-tres > p, .texto-tres > .destaque { margin: 0; }
@@ -538,6 +538,9 @@ table.tabela { border-collapse: collapse; width: 100%; margin-top: 0.5rem; font-
 .abre-lista > summary { list-style: none; }
 .abre-lista > summary::-webkit-details-marker { display: none; }
 .abre-lista[open] > summary { margin-bottom: 0.8rem; }
+/* botões das listas lado a lado; a lista aberta ocupa a linha toda */
+.listas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.5rem; }
+.listas > [open] { flex-basis: 100%; }
 
 /* ------------------------------------------------------------------ decisões */
 .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.4rem 0 1.2rem; }

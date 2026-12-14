@@ -19,7 +19,7 @@ export function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   const cartazes = [cartazPolicia(seg), ...cartazesDeAtos(atos)];
   const palco = secao("carrossel-palco");
   cartazes.forEach((c) => cartazSlide(palco, c));
-  carrossel([{ id: "placa", nome: "Trilhos hoje" }, ...cartazes.map((c) => ({ id: c.id, nome: c.nome }))]);
+  carrossel(secao("carrossel"), [{ id: "placa", nome: "Trilhos hoje" }, ...cartazes.map((c) => ({ id: c.id, nome: c.nome }))]);
 }
 
 function cartazPolicia(seg: Seguranca): Cartaz {

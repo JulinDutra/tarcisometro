@@ -209,10 +209,6 @@ def _cptm_oficial(estat: list[dict]) -> dict | None:
                        else f"em média, {fmt.n(ev_a / len(mand), 0)} por ano de {mand[0]['ano']} a {mand[-1]['ano']}")
             n_linhas = len(mesmas)
             texto.append(f"Nas mesmas {fmt.n(n_linhas)} linhas ({linhas_txt}), foram {antes} e, {mandato}.")
-            texto.append({
-                "aumento": "A alta é grande demais para ser acaso.",
-                "queda": "A queda é grande demais para ser acaso.",
-            }.get(c.veredito, "A diferença é pequena demais para dizer que melhorou ou piorou."))
             comparacao = {"razao": c.razao, "ic95": c.ic95, "veredito": c.veredito}
     internas = [a for a in anos if a["internas"] is not None and a["completo"]]
     # só anos com as mesmas linhas do último: 2019 tinha 7 linhas, 2025 tem 5

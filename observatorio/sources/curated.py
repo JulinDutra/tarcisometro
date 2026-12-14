@@ -133,8 +133,10 @@ class Conta(BaseModel):
 
 
 class CartazCapitulo(BaseModel):
+    """Primeiro cartaz do carrossel do capítulo. Todo cartaz do carrossel tem foto de fundo."""
+    nome: str  # o nome curto que vai na barra do carrossel
     cor: Literal["amarelo", "rosa", "papel", "laranja", "azul"]
-    foto: str = ""
+    foto: str = Field(min_length=1)  # chave de FOTOS em web/src/fotos.ts
     pre: str
     num: tuple[str, Ref]
     pos: str
@@ -142,9 +144,10 @@ class CartazCapitulo(BaseModel):
 
 
 class Fato(BaseModel):
-    """Número grande com uma linha embaixo, como no placar."""
+    """Número que vira cartaz do carrossel do capítulo, depois do cartaz principal."""
     id: str
-    cor: Literal["amarelo", "rosa", "laranja", "azul", "tinta"] = "tinta"
+    nome: str
+    foto: str = Field(min_length=1)
     pre: str = ""
     num: tuple[str, Ref]
     rotulo: str
