@@ -101,7 +101,7 @@ class NumeroImprensa(BaseModel):
     minimo: bool = False  # "mais de": a fonte dá só o piso
     periodo_inicio: date
     periodo_fim: date
-    dado_de: str  # "do Anuário...", "da SSP-SP": vem depois de "com dados"
+    dado_de: str = ""  # "do Anuário...", "da SSP-SP": vem depois de "com números"; vazio quando quem publica é quem contou
     veiculo: str
     fonte_url: HttpUrl
     publicado: date
@@ -164,12 +164,41 @@ class Servico(BaseModel):
     fontes: list[Fonte] = Field(min_length=1)
 
 
+class Canal(BaseModel):
+    """Um lugar para reclamar: a empresa, a agência que a regula ou quem manda nela."""
+    quem: str
+    contato: str = ""  # telefone, como a fonte escreve
+    url: HttpUrl
+    quando: str = ""  # em que caso usar este canal
+
+
+class Setor(BaseModel):
+    """Onde reclamar de um serviço, na ordem em que a reclamação sobe."""
+    id: str
+    nome: str
+    canais: list[Canal] = Field(min_length=1)
+
+
+class Protesto(BaseModel):
+    """Ato marcado, com a chamada pública que o anuncia."""
+    id: str
+    titulo: str
+    data: date
+    hora: str = ""
+    local: str
+    cidade: str = "São Paulo"
+    chamada: str  # quem convoca
+    fonte: Ref
+
+
 ARQUIVOS = {
     "atos": ("atos.json", Ato),
     "incidentes_notaveis": ("incidentes_notaveis.json", Incidente),
     "estatisticas_trilhos": ("estatisticas_trilhos.json", Estatistica),
     "placar_imprensa": ("placar_imprensa.json", NumeroImprensa),
     "servicos": ("servicos.json", Servico),
+    "canais": ("canais.json", Setor),
+    "protestos": ("protestos.json", Protesto),
 }
 
 

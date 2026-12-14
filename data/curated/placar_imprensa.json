@@ -1,14 +1,24 @@
 [
   {
     "id": "lgbtfobia",
-    "valor": 1000,
+    "valor": 2919,
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-10-31",
+    "veiculo": "Ministério dos Direitos Humanos, painel do Disque 100",
+    "fonte_url": "https://www.gov.br/mdh/pt-br/ondh/painel-de-dados/2026",
+    "publicado": "2026-12-14",
+    "extras": {"anterior": 1966}
+  },
+  {
+    "id": "lgbt-mortes",
+    "valor": 18,
     "minimo": true,
     "periodo_inicio": "2026-01-01",
-    "periodo_fim": "2026-04-30",
-    "dado_de": "do Disque 100",
-    "veiculo": "Agência Diadorim",
-    "fonte_url": "https://adiadorim.org/noticias/2026/09/sp-tarcisio-e-haddad-nao-apresentam-propostas-especificas-para-lgbtqia/",
-    "publicado": "2026-09-12",
-    "extras": {"anterior": 714}
+    "periodo_fim": "2026-05-12",
+    "dado_de": "do Grupo Gay da Bahia",
+    "veiculo": "Correio",
+    "fonte_url": "https://blogs.correio24horas.com.br/mesalte/brasil-registra-111-mortes-de-lgbt-em-menos-de-cinco-meses/",
+    "publicado": "2026-05-19",
+    "extras": {}
   }
 ]

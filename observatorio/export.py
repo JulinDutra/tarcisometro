@@ -76,5 +76,7 @@ def run() -> dict:
         publicar_json(nome, cap)
     publicar_json("resumo", resumo)
     publicar_json("servicos", {"capitulos": curated.load("servicos", registrar=False)})
+    publicar_json("pressao", {"setores": curated.load("canais", registrar=False),
+                              "protestos": curated.load("protestos", registrar=False)})
     publicar_json("qualidade", _qualidade())
     return resumo

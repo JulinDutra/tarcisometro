@@ -469,5 +469,553 @@
         "veiculo": "Agência Brasil, um ano da Sabesp privada"
       }
     ]
+  },
+  {
+    "id": "educacao",
+    "titulo": "Educação",
+    "sub": "Tarcísio deixou vencer o concurso de professores. Mais da metade de quem dá aula na rede estadual é temporário.",
+    "papel": "",
+    "contas": [],
+    "cartazes": [
+      {
+        "cor": "laranja",
+        "foto": "",
+        "pre": "Dos professores em sala na rede estadual,",
+        "num": [
+          "58,2%",
+          {
+            "url": "https://www.cnnbrasil.com.br/educacao/professores-temporarios-ja-representam-58-do-total-de-profissionais-em-sp/",
+            "nome": "CNN Brasil, com números da Secretaria da Educação"
+          }
+        ],
+        "pos": "são temporários",
+        "legenda": [
+          "Em 2018, eram ",
+          [
+            "18,8%",
+            {
+              "url": "https://www.cnnbrasil.com.br/educacao/professores-temporarios-ja-representam-58-do-total-de-profissionais-em-sp/",
+              "nome": "CNN Brasil, com números da Secretaria da Educação"
+            }
+          ],
+          ": a troca começou antes de Tarcísio. O concurso de 2023 perdeu a validade em julho de 2026, e ele não o prorrogou. A Secretaria da Educação responde com outra conta: diz que ",
+          [
+            "70,6%",
+            {
+              "url": "https://www.brasildefato.com.br/2026/09/21/educacao-na-gestao-tarcisio-acumula-queda-no-ideb-evasao-recorde-e-desgaste-com-professores/",
+              "nome": "Brasil de Fato"
+            }
+          ],
+          " das horas-aula ficam com professores efetivos."
+        ]
+      }
+    ],
+    "fatos": [
+      {
+        "id": "efetivos",
+        "pre": "Pelo menos",
+        "num": [
+          "40.155",
+          {
+            "url": "https://iclnoticias.com.br/?p=74477",
+            "nome": "ICL Notícias, com a Folhapress"
+          }
+        ],
+        "rotulo": "professores efetivos faltavam na rede estadual, pela conta do Ministério Público na ação de março de 2025",
+        "legenda": [
+          "O MP foi à Justiça para obrigar Tarcísio a contratar professores, diretores e supervisores efetivos. Faltavam também ",
+          [
+            "1.177",
+            {
+              "url": "https://iclnoticias.com.br/promotoria-acao-tarcisio-professores-em-sp/",
+              "nome": "ICL Notícias, com a Folhapress"
+            }
+          ],
+          " diretores de escola."
+        ]
+      },
+      {
+        "id": "especial",
+        "num": [
+          "42.500",
+          {
+            "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
+            "nome": "Tribunal de Contas do Estado"
+          }
+        ],
+        "rotulo": "alunos da educação especial ficaram sem atendimento especializado, pela auditoria do Tribunal de Contas publicada em 2025",
+        "legenda": [
+          "Eram ",
+          [
+            "51,8%",
+            {
+              "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          " deles. Em ",
+          [
+            "160",
+            {
+              "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
+              "nome": "Tribunal de Contas do Estado"
+            }
+          ],
+          " cidades do estado, nenhuma escola é acessível, diz o Tribunal de Contas."
+        ]
+      },
+      {
+        "id": "merenda",
+        "num": [
+          "R$ 372 milhões",
+          {
+            "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/340948-pregao-de-rs-1-bilhao-para-merenda-em-sp-e-alvo-de-suspeita-de-cartel.html",
+            "nome": "Correio da Manhã"
+          }
+        ],
+        "rotulo": "em contratos da merenda de 2026 com empresas que aparecem no relatório da Operação Prato Feito, da Polícia Federal",
+        "legenda": [
+          "São pelo menos 7 das 15 vencedoras de um pregão de ",
+          [
+            "R$ 1,076 bilhão",
+            {
+              "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/340948-pregao-de-rs-1-bilhao-para-merenda-em-sp-e-alvo-de-suspeita-de-cartel.html",
+              "nome": "Correio da Manhã"
+            }
+          ],
+          ". O Tribunal de Contas analisa 21 representações contra o pregão. A Secretaria da Educação diz que não achou irregularidade que justificasse rever o resultado."
+        ]
+      }
+    ],
+    "notas": [
+      "Temporário é o professor da categoria O, contratado por tempo determinado e sem a estabilidade do concursado. A conta dos temporários é dos professores em sala em agosto de 2026, com números que a Secretaria da Educação entregou ao Centro do Professorado Paulista pela Lei de Acesso à Informação.",
+      "Pela conta do Tribunal de Contas, que inclui todos os professores da rede e não só os que estão em sala, os temporários eram 48,1% em 2022, antes de Tarcísio, e 52,6% em 2024.",
+      "Em 2024, a Secretaria da Educação passou a exigir carteira de trabalho ou contrato de aprendiz de quem quisesse cursar o ensino médio regular à noite. Em 2025, afrouxou a exigência.",
+      "O Ministério Público e a Defensoria Pública foram à Justiça contra a obrigação de usar as plataformas digitais da Secretaria da Educação nas aulas e contra as punições a quem não cumpre as metas de uso."
+    ],
+    "fontes": [
+      {
+        "url": "https://www.cnnbrasil.com.br/educacao/professores-temporarios-ja-representam-58-do-total-de-profissionais-em-sp/",
+        "veiculo": "CNN Brasil, professores temporários"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/09/21/educacao-na-gestao-tarcisio-acumula-queda-no-ideb-evasao-recorde-e-desgaste-com-professores/",
+        "veiculo": "Brasil de Fato, resposta da Secretaria da Educação"
+      },
+      {
+        "url": "https://folha.qconcursos.com/n/concurso-see-sp-2023-perde-validade",
+        "veiculo": "Folha Dirigida, validade do concurso de 2023"
+      },
+      {
+        "url": "https://iclnoticias.com.br/promotoria-acao-tarcisio-professores-em-sp/",
+        "veiculo": "ICL Notícias, ação do Ministério Público"
+      },
+      {
+        "url": "https://iclnoticias.com.br/?p=74477",
+        "veiculo": "ICL Notícias, professores que faltam"
+      },
+      {
+        "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
+        "veiculo": "Tribunal de Contas do Estado, educação especial"
+      },
+      {
+        "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/12/340948-pregao-de-rs-1-bilhao-para-merenda-em-sp-e-alvo-de-suspeita-de-cartel.html",
+        "veiculo": "Correio da Manhã, pregão da merenda"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/mpsp-questiona-plataformas-aulas",
+        "veiculo": "Metrópoles, plataformas digitais"
+      },
+      {
+        "url": "https://www.brasil247.com/regionais/sudeste/tarcisio-e-cobrado-pelo-trubunal-de-contas-por-ma-administracao-em-educacao-e-seguranca",
+        "veiculo": "Brasil 247, professores temporários em 2024"
+      }
+    ]
+  },
+  {
+    "id": "economia",
+    "titulo": "Economia",
+    "sub": "Tarcísio deixa de cobrar bilhões em impostos de grandes empresas e não diz quais são. Quem anda de metrô paga mais todo ano.",
+    "papel": "",
+    "contas": [
+      {
+        "id": "passagem",
+        "rotulo": "Passagem de metrô e trem",
+        "recorte": "Uma viagem, tarifa inteira.",
+        "antes": {
+          "valor": 4.4,
+          "quando": "em 2023",
+          "fonte": {
+            "url": "https://www.cut.org.br/noticias/tarcisio-de-freitas-manda-aumentar-tarifa-de-trem-e-metro-em-sp-para-r-5-852b/",
+            "nome": "CUT"
+          }
+        },
+        "depois": {
+          "valor": 5.4,
+          "quando": "desde janeiro de 2026",
+          "fonte": {
+            "url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro",
+            "nome": "Diário do Grande ABC"
+          }
+        },
+        "legenda": [
+          "Tarcísio aumentou a passagem em 2024, em 2025 e em 2026. No primeiro aumento, disse que ",
+          [
+            "não tem almoço de graça",
+            {
+              "url": "https://www.cut.org.br/noticias/tarcisio-de-freitas-manda-aumentar-tarifa-de-trem-e-metro-em-sp-para-r-5-852b/",
+              "nome": "CUT"
+            }
+          ],
+          "."
+        ]
+      }
+    ],
+    "cartazes": [
+      {
+        "cor": "papel",
+        "foto": "",
+        "pre": "Dos benefícios em imposto que Tarcísio dá, cerca de",
+        "num": [
+          "80%",
+          {
+            "url": "https://www.tce.sp.gov.br/6524-tce-aprova-com-ressalvas-contas-governador-sp-e-relator-alerta-para-necessidade-modernizacao",
+            "nome": "Tribunal de Contas do Estado, contas de 2025"
+          }
+        ],
+        "pos": "ficam com 1% das empresas",
+        "legenda": [
+          "Pelo Tribunal de Contas, 25 grandes devedoras do estado, que lhe devem ",
+          [
+            "R$ 3,9 bilhões",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-tce-aprova-com-ressalvas-contas-governador-sp-e-relator-alerta-para-necessidade-modernizacao",
+              "nome": "Tribunal de Contas do Estado, contas de 2025"
+            }
+          ],
+          ", ganharam ",
+          [
+            "R$ 12,2 bilhões",
+            {
+              "url": "https://www.tce.sp.gov.br/6524-tce-aprova-com-ressalvas-contas-governador-sp-e-relator-alerta-para-necessidade-modernizacao",
+              "nome": "Tribunal de Contas do Estado, contas de 2025"
+            }
+          ],
+          " em benefícios. A Justiça mandou divulgar a lista das empresas, e a gestão Tarcísio alegou que isso é ",
+          [
+            "operacionalmente inviável",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/tjsp-tarcisio-beneficiadas-icms",
+              "nome": "Metrópoles"
+            }
+          ],
+          "."
+        ]
+      }
+    ],
+    "fatos": [
+      {
+        "id": "renuncia",
+        "num": [
+          "R$ 73 bilhões",
+          {
+            "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+            "nome": "Metrópoles"
+          }
+        ],
+        "rotulo": "em impostos que Tarcísio deixou de cobrar em 2025",
+        "legenda": [
+          "A Secretaria da Fazenda diz que, dos ",
+          [
+            "266",
+            {
+              "url": "https://legisweb.com.br/noticia/?id=34846",
+              "nome": "LegisWeb, com a Secretaria da Fazenda"
+            }
+          ],
+          " benefícios que havia em 2023, cortou ",
+          [
+            "85",
+            {
+              "url": "https://legisweb.com.br/noticia/?id=34846",
+              "nome": "LegisWeb, com a Secretaria da Fazenda"
+            }
+          ],
+          "."
+        ]
+      },
+      {
+        "id": "parque",
+        "num": [
+          "R$ 89 milhões",
+          {
+            "url": "https://portal.fazenda.sp.gov.br/servicos/orcamento/Documents/LDO/LDO_2027.pdf",
+            "nome": "Secretaria da Fazenda, LDO 2027"
+          }
+        ],
+        "rotulo": "em imposto que Tarcísio deixa de cobrar em 2026 na importação de brinquedos para parques de diversão, pela estimativa da Fazenda",
+        "legenda": [
+          "A isenção é de um decreto de janeiro de 2025, assinado pelo vice Felício Ramuth no exercício do governo, com aval do Confaz, e vale até o fim de 2026."
+        ]
+      },
+      {
+        "id": "bonus",
+        "num": [
+          "R$ 440 milhões",
+          {
+            "url": "https://www.brasildefato.com.br/2026/04/23/em-ano-eleitoral-tarcisio-paga-bonus-a-pms-maior-do-que-a-todos-os-outros-servidores-juntos/",
+            "nome": "Ponte Jornalismo, no Brasil de Fato"
+          }
+        ],
+        "rotulo": "em bônus para policiais militares de 1º de janeiro a 17 de abril de 2026, ano de eleição",
+        "legenda": [
+          "É mais do que os servidores das outras 22 secretarias receberam juntos: ",
+          [
+            "R$ 397,3 milhões",
+            {
+              "url": "https://www.brasildefato.com.br/2026/04/23/em-ano-eleitoral-tarcisio-paga-bonus-a-pms-maior-do-que-a-todos-os-outros-servidores-juntos/",
+              "nome": "Ponte Jornalismo, no Brasil de Fato"
+            }
+          ],
+          ". A Casa Civil diz que o bônus é política de Estado há quase 20 anos."
+        ]
+      },
+      {
+        "id": "propaganda",
+        "num": [
+          "R$ 342 milhões",
+          {
+            "url": "https://cnnbrasil.com.br/politica/governo-de-sp-turbina-verba-para-secretaria-de-kassab-e-propaganda/",
+            "nome": "CNN Brasil"
+          }
+        ],
+        "rotulo": "que Tarcísio propôs gastar em propaganda em 2025",
+        "legenda": [
+          "Para 2024, depois do corte da Alesp, ficaram ",
+          [
+            "R$ 155 milhões",
+            {
+              "url": "https://cnnbrasil.com.br/politica/governo-de-sp-turbina-verba-para-secretaria-de-kassab-e-propaganda/",
+              "nome": "CNN Brasil"
+            }
+          ],
+          "."
+        ]
+      }
+    ],
+    "notas": [
+      "Benefício em imposto é o que o estado deixa de cobrar por isenção, desconto ou crédito. Parte deles vem de antes de Tarcísio. Manter os benefícios e esconder quem os recebe são decisões dele.",
+      "A passagem de metrô e trem é decidida por Tarcísio. A do ônibus da capital é da prefeitura. Os preços são os da época, sem correção pela inflação.",
+      "A verba de propaganda é a proposta para o orçamento, não a gasta."
+    ],
+    "fontes": [
+      {
+        "url": "https://www.tce.sp.gov.br/6524-tce-aprova-com-ressalvas-contas-governador-sp-e-relator-alerta-para-necessidade-modernizacao",
+        "veiculo": "Tribunal de Contas do Estado, contas de 2025"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+        "veiculo": "Metrópoles, benefícios em imposto"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/tjsp-tarcisio-beneficiadas-icms",
+        "veiculo": "Metrópoles, lista das empresas"
+      },
+      {
+        "url": "https://legisweb.com.br/noticia/?id=34846",
+        "veiculo": "LegisWeb, revisão dos benefícios pela Secretaria da Fazenda"
+      },
+      {
+        "url": "https://portal.fazenda.sp.gov.br/servicos/orcamento/Documents/LDO/LDO_2027.pdf",
+        "veiculo": "Secretaria da Fazenda, LDO 2027"
+      },
+      {
+        "url": "https://www.brasildefato.com.br/2026/04/23/em-ano-eleitoral-tarcisio-paga-bonus-a-pms-maior-do-que-a-todos-os-outros-servidores-juntos/",
+        "veiculo": "Ponte Jornalismo e Brasil de Fato, bônus"
+      },
+      {
+        "url": "https://cnnbrasil.com.br/politica/governo-de-sp-turbina-verba-para-secretaria-de-kassab-e-propaganda/",
+        "veiculo": "CNN Brasil, verba de propaganda"
+      },
+      {
+        "url": "https://www.cut.org.br/noticias/tarcisio-de-freitas-manda-aumentar-tarifa-de-trem-e-metro-em-sp-para-r-5-852b/",
+        "veiculo": "CUT, aumento da passagem em 2024"
+      },
+      {
+        "url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro",
+        "veiculo": "Diário do Grande ABC, aumento da passagem em 2026"
+      },
+      {
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69304-09.01.2025.html",
+        "veiculo": "Alesp, Decreto 69.304"
+      }
+    ]
+  },
+  {
+    "id": "moradia",
+    "titulo": "Moradia",
+    "sub": "Sobra casa vazia e falta casa para quem precisa. No mandato de Tarcísio, quase dobrou o número de pessoas vivendo na rua no estado.",
+    "papel": "",
+    "contas": [],
+    "cartazes": [
+      {
+        "cor": "papel",
+        "foto": "",
+        "pre": "No Censo de 2022, o estado tinha mais de",
+        "num": [
+          "2,1",
+          {
+            "url": "https://apisidra.ibge.gov.br/values/t/4711/n1/all/n3/35/n6/3550308/v/617,1000617/p/all/c3/59993,2505,60002,60003",
+            "nome": "IBGE, Censo 2022"
+          }
+        ],
+        "pos": "milhões de casas e apartamentos vazios",
+        "legenda": [
+          "Em maio de 2026, ",
+          [
+            "159.290",
+            {
+              "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-05/populacao-em-situacao-de-rua-passa-de-388-mil-em-maio-sp-lidera",
+              "nome": "Agência Brasil, com a UFMG"
+            }
+          ],
+          " pessoas viviam na rua no estado. Faltam ",
+          [
+            "1,25 milhão",
+            {
+              "url": "https://diariodocomercio.com.br/economia/deficit-habitacional-minas-gerais/",
+              "nome": "Diário do Comércio, com a Fundação João Pinheiro"
+            }
+          ],
+          " de moradias no estado, o maior déficit do país em número."
+        ]
+      }
+    ],
+    "fatos": [
+      {
+        "id": "rua",
+        "num": [
+          "84%",
+          {
+            "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-05/populacao-em-situacao-de-rua-passa-de-388-mil-em-maio-sp-lidera",
+            "nome": "Agência Brasil, com a UFMG"
+          }
+        ],
+        "rotulo": "a mais de pessoas vivendo na rua no estado, do início de 2023 a maio de 2026",
+        "legenda": [
+          "No início de 2023, no começo do mandato de Tarcísio, eram ",
+          [
+            "86.782",
+            {
+              "url": "https://www.cartacapital.com.br/?p=337629",
+              "nome": "CartaCapital, com a UFMG"
+            }
+          ],
+          "."
+        ]
+      },
+      {
+        "id": "casas",
+        "num": [
+          "90,5 mil",
+          {
+            "url": "https://www.dgabc.com.br/Noticia/4343346/se-em-sp-o-mcmv-vai-bem-e-por-subsidios-do-governo-estadual-diz-tarcisio",
+            "nome": "Diário do Grande ABC"
+          }
+        ],
+        "rotulo": "moradias que Tarcísio diz ter entregue até agosto de 2026",
+        "legenda": [
+          "A meta que ele anunciou era de ",
+          [
+            "200 mil",
+            {
+              "url": "https://sbtnews.sbt.com.br/noticia/brasil/43-mil-casas-serao-construidas-em-231-cidades-paulistas-diz-governo-de-sp",
+              "nome": "SBT News"
+            }
+          ],
+          " até o fim de 2026. Desde 2023, ",
+          [
+            "52,7 mil",
+            {
+              "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/09/317035-programa-casa-paulista-oferece-subsidios-para-compra-de-10-mil-moradias-em-sao-paulo.html",
+              "nome": "Correio da Manhã"
+            }
+          ],
+          " das moradias entregues foram compradas pelas famílias no mercado, com uma carta de crédito do estado."
+        ]
+      },
+      {
+        "id": "venda",
+        "num": [
+          "R$ 1,3 bilhão",
+          {
+            "url": "https://apublica.org/2026/07/governo-tarcisio-vende-imoveis-publicos-em-plataforma-com-pouca-transparencia/",
+            "nome": "Agência Pública"
+          }
+        ],
+        "rotulo": "com a venda de imóveis do estado e de cotas do fundo imobiliário dele em 2025",
+        "legenda": [
+          "Para 2026, a meta é ",
+          [
+            "R$ 2,4 bilhões",
+            {
+              "url": "https://apublica.org/2026/07/governo-tarcisio-vende-imoveis-publicos-em-plataforma-com-pouca-transparencia/",
+              "nome": "Agência Pública"
+            }
+          ],
+          ". Tarcísio, em outubro de 2024: ",
+          [
+            "“Não dá para ficar se apegando à área, patrimônio.”",
+            {
+              "url": "https://iclnoticias.com.br/economia/tarcisio-diz-nao-se-apegar-a-patrimonio/",
+              "nome": "ICL Notícias"
+            }
+          ]
+        ]
+      }
+    ],
+    "notas": [
+      "Quem vive na rua é contado pelos inscritos no CadÚnico, do governo federal, em levantamento da UFMG. Parte da alta pode vir de novas inscrições, e não só de mais gente na rua. A prefeitura da capital contesta a conta e usa um censo próprio, de 2021.",
+      "O acolhimento de quem vive na rua cabe às prefeituras. Na capital, a prefeitura é de Ricardo Nunes, aliado de Tarcísio. O estado divide o custo da assistência e comanda a PM que age na rua.",
+      "Os imóveis vazios do Censo incluem os que estão à venda ou para alugar. O déficit de moradias é da Fundação João Pinheiro e conta 2024."
+    ],
+    "fontes": [
+      {
+        "url": "https://apisidra.ibge.gov.br/values/t/4711/n1/all/n3/35/n6/3550308/v/617,1000617/p/all/c3/59993,2505,60002,60003",
+        "veiculo": "IBGE, domicílios vagos no Censo 2022"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-05/populacao-em-situacao-de-rua-passa-de-388-mil-em-maio-sp-lidera",
+        "veiculo": "Agência Brasil, pessoas em situação de rua"
+      },
+      {
+        "url": "https://www.cartacapital.com.br/?p=337629",
+        "veiculo": "CartaCapital, pessoas em situação de rua em 2023"
+      },
+      {
+        "url": "https://diariodocomercio.com.br/economia/deficit-habitacional-minas-gerais/",
+        "veiculo": "Diário do Comércio, déficit habitacional"
+      },
+      {
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/43-mil-casas-serao-construidas-em-231-cidades-paulistas-diz-governo-de-sp",
+        "veiculo": "SBT News, meta de moradias"
+      },
+      {
+        "url": "https://www.dgabc.com.br/Noticia/4343346/se-em-sp-o-mcmv-vai-bem-e-por-subsidios-do-governo-estadual-diz-tarcisio",
+        "veiculo": "Diário do Grande ABC, moradias entregues"
+      },
+      {
+        "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/09/317035-programa-casa-paulista-oferece-subsidios-para-compra-de-10-mil-moradias-em-sao-paulo.html",
+        "veiculo": "Correio da Manhã, carta de crédito"
+      },
+      {
+        "url": "https://apublica.org/2026/07/governo-tarcisio-vende-imoveis-publicos-em-plataforma-com-pouca-transparencia/",
+        "veiculo": "Agência Pública, venda de imóveis"
+      },
+      {
+        "url": "https://iclnoticias.com.br/economia/tarcisio-diz-nao-se-apegar-a-patrimonio/",
+        "veiculo": "ICL Notícias, frase de Tarcísio sobre os imóveis"
+      }
+    ]
   }
 ]

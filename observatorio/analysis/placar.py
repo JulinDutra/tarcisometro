@@ -139,7 +139,8 @@ def _feminicidios() -> dict | None:
 def _imprensa() -> dict:
     out = {}
     for i in curated.load("placar_imprensa", registrar=False):
-        out[i["id"]] = {**i, "fonte": {"url": i["fonte_url"], "nome": f"{i['veiculo']}, com dados {i['dado_de']}"}}
+        nome = f"{i['veiculo']}, com números {i['dado_de']}" if i["dado_de"] else i["veiculo"]
+        out[i["id"]] = {**i, "fonte": {"url": i["fonte_url"], "nome": nome}}
     return out
 
 

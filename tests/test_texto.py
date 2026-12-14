@@ -73,7 +73,8 @@ def _textos() -> list[tuple[str, str]]:
         if isinstance(v, list):
             return [s for x in v for s in _todas(x, chave)]
         return []
-    out += [("servicos.json", s) for s in _todas(json.loads((RAIZ / "data" / "curated" / "servicos.json").read_text(encoding="utf-8")))]
+    for nome in ("servicos.json", "canais.json", "protestos.json"):
+        out += [(nome, s) for s in _todas(json.loads((RAIZ / "data" / "curated" / nome).read_text(encoding="utf-8")))]
     return out
 
 

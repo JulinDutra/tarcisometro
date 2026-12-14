@@ -57,7 +57,7 @@ function cartazesDeAtos(atos: Atos): Cartaz[] {
   const ed = ato("pec-reducao-piso-educacao-30-25-2024");
   const ed25 = ed && numDe(ed, /^Novo piso/), ed30 = ed && numDe(ed, /^Piso anterior/), ed11 = ed && numDe(ed, /oposição/);
   if (ed && ed25 && ed30 && ed11) cartazes.push({
-    id: "cartaz-educacao", nome: "Educação", etiqueta: "Educação", cor: "laranja", foto: FOTOS.educacao, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
+    id: "cartaz-educacao", nome: "Educação", etiqueta: "Educação", cor: "laranja", foto: FOTOS.professores, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
     legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " podem sair da educação.",
       ...(ed.contraponto_url ? [" ", ["O governo Tarcísio jura que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
     carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],

@@ -981,24 +981,12 @@
     "id": "reajuste-tarifa-metro-cptm-2026",
     "data": "2025-12-29",
     "data_precisao": "dia",
-    "titulo": "Reajuste da tarifa de metrô e trens de R$ 5,20 para R$ 5,40",
+    "titulo": "Reajuste da tarifa de metrô e trens em janeiro de 2026",
     "categoria": "trilhos",
     "tipo": "reajuste_tarifa",
-    "resumo": "O governo Tarcísio de Freitas anunciou no fim de dezembro de 2025 o reajuste da tarifa básica do sistema metroferroviário da Região Metropolitana, que inclui Metrô, CPTM e linhas da ViaMobilidade, de R$ 5,20 para R$ 5,40. A nova tarifa entrou em vigor em 6 de janeiro de 2026.",
+    "resumo": "O governo Tarcísio de Freitas anunciou no fim de dezembro de 2025 o reajuste da tarifa básica do sistema metroferroviário da Região Metropolitana, que inclui Metrô, CPTM e linhas da ViaMobilidade. A nova tarifa entrou em vigor em 6 de janeiro de 2026.",
     "impacto": "Alta de 3,85% na passagem para os usuários de metrô e trens; o Estado informou que aportaria cerca de R$ 5,1 bilhões no sistema para sustentar a tarifa.",
     "numeros": [
-      {
-        "rotulo": "Tarifa anterior",
-        "valor": 5.2,
-        "unidade": "R$",
-        "fonte_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro"
-      },
-      {
-        "rotulo": "Nova tarifa",
-        "valor": 5.4,
-        "unidade": "R$",
-        "fonte_url": "https://www.dgabc.com.br/Noticia/4276955/governo-do-estado-reajusta-passagens-de-trens-e-metro"
-      },
       {
         "rotulo": "Percentual de reajuste",
         "valor": 3.85,

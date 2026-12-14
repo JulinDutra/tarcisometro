@@ -1,0 +1,212 @@
+[
+  {
+    "id": "luz",
+    "nome": "Luz",
+    "canais": [
+      {
+        "quem": "Enel",
+        "contato": "0800 72 72 120",
+        "url": "https://www.enel.com.br/pt-saopaulo/megamenu/atendimento.html",
+        "quando": ""
+      },
+      {
+        "quem": "Ouvidoria da Enel",
+        "contato": "0800 72 73 110",
+        "url": "https://www.enel.com.br/pt-saopaulo/megamenu/atendimento/ouvidoria.html",
+        "quando": "Dias úteis, das 8h às 18h."
+      },
+      {
+        "quem": "ANEEL",
+        "contato": "",
+        "url": "https://www.gov.br/aneel/pt-br/consumidores/como-registrar-reclamacao",
+        "quando": "A agência federal que fiscaliza a Enel."
+      }
+    ]
+  },
+  {
+    "id": "agua",
+    "nome": "Água e esgoto",
+    "canais": [
+      {
+        "quem": "Sabesp",
+        "contato": "0800 055 0195",
+        "url": "https://www.sabesp.com.br/",
+        "quando": ""
+      },
+      {
+        "quem": "Ouvidoria da Sabesp",
+        "contato": "0800 055 0565",
+        "url": "https://www.sabesp.com.br/",
+        "quando": ""
+      },
+      {
+        "quem": "Arsesp",
+        "contato": "0800 771 6883",
+        "url": "https://www.arsesp.sp.gov.br/Paginas/espaco-do-consumidor.aspx",
+        "quando": "A agência de Tarcísio que regula a Sabesp. Pede o protocolo da Sabesp."
+      }
+    ]
+  },
+  {
+    "id": "trilhos",
+    "nome": "Trens e metrô",
+    "canais": [
+      {
+        "quem": "Metrô",
+        "contato": "0800 770 7722",
+        "url": "https://www.metro.sp.gov.br/",
+        "quando": "Todos os dias, das 5h à meia-noite."
+      },
+      {
+        "quem": "CPTM, linha 10",
+        "contato": "0800 055 0121",
+        "url": "https://www.cptm.sp.gov.br/cptm/contato/fale-conosco",
+        "quando": "Das 5h às 23h."
+      },
+      {
+        "quem": "TIC Trens, linha 7",
+        "contato": "0800 007 0670",
+        "url": "https://www.tictrens.com.br/fale-conosco",
+        "quando": "Segunda a sexta, das 6h30 às 22h. Sábado e domingo, das 8h às 18h."
+      },
+      {
+        "quem": "Trivia Trens, linhas 11, 12 e 13",
+        "contato": "0800 074 6733",
+        "url": "https://www.triviatrens.com.br/central-de-atendimento",
+        "quando": "Segunda a sexta, das 6h30 às 22h. Sábado e domingo, das 8h às 18h."
+      },
+      {
+        "quem": "ViaQuatro, linha 4",
+        "contato": "0800 770 7100",
+        "url": "https://trilhos.motiva.com.br/linha-4-amarela/contatos",
+        "quando": ""
+      },
+      {
+        "quem": "ViaMobilidade, linhas 5, 8 e 9",
+        "contato": "0800 770 7106",
+        "url": "https://trilhos.motiva.com.br/viamobilidade8e9/contatos",
+        "quando": ""
+      }
+    ]
+  },
+  {
+    "id": "policia",
+    "nome": "Polícia",
+    "canais": [
+      {
+        "quem": "Ouvidoria da Polícia",
+        "contato": "0800 017 7070",
+        "url": "https://www.ssp.sp.gov.br/ouvidoria/servicos/denuncias",
+        "quando": "Denúncia contra policial, também anônima. Dias úteis, das 9h às 17h."
+      },
+      {
+        "quem": "Ministério Público",
+        "contato": "(11) 3119-9700",
+        "url": "https://www.mpsp.mp.br/ouvidoria",
+        "quando": "Aceita denúncia anônima."
+      },
+      {
+        "quem": "Defensoria Pública",
+        "contato": "0800 773 4340",
+        "url": "https://www.defensoria.sp.def.br/atendimento/agende-seu-atendimento",
+        "quando": "Advogado de graça para família com renda de até 3 salários mínimos."
+      },
+      {
+        "quem": "Disque 100",
+        "contato": "100",
+        "url": "https://www.gov.br/mdh/pt-br/ondh",
+        "quando": "Violação de direitos humanos, 24 horas, também anônima."
+      },
+      {
+        "quem": "Ligue 180",
+        "contato": "180",
+        "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+        "quando": "Violência contra a mulher, 24 horas, de graça."
+      }
+    ]
+  },
+  {
+    "id": "saude",
+    "nome": "Saúde",
+    "canais": [
+      {
+        "quem": "Ouvidoria do SUS na Secretaria da Saúde",
+        "contato": "",
+        "url": "https://ouvidoria.saude.sp.gov.br/manifestacao/",
+        "quando": "Aceita queixa anônima."
+      },
+      {
+        "quem": "Ouvidoria-Geral do SUS",
+        "contato": "136",
+        "url": "https://www.gov.br/saude/pt-br/canais-de-atendimento/ouvsus",
+        "quando": "Do Ministério da Saúde. Segunda a sexta, das 8h às 20h, e sábado, das 8h às 18h."
+      }
+    ]
+  },
+  {
+    "id": "educacao",
+    "nome": "Escola",
+    "canais": [
+      {
+        "quem": "Ouvidoria da Secretaria da Educação, pelo Fala.SP",
+        "contato": "",
+        "url": "https://atendimento.educacao.sp.gov.br/knowledgebase/article/SED-02068/pt-br",
+        "quando": "Ou na Praça da República, 53, sala 26, dias úteis, das 8h às 17h."
+      }
+    ]
+  },
+  {
+    "id": "consumidor",
+    "nome": "Contra qualquer empresa",
+    "canais": [
+      {
+        "quem": "Procon-SP",
+        "contato": "151",
+        "url": "https://www.procon.sp.gov.br/horario-de-atendimento-endereco-e-telefone/",
+        "quando": "O telefone vale para ligações da capital. Pela internet, a qualquer hora."
+      },
+      {
+        "quem": "consumidor.gov.br",
+        "contato": "",
+        "url": "https://www.consumidor.gov.br/",
+        "quando": "A empresa tem 10 dias para responder. Pede conta gov.br prata ou ouro."
+      }
+    ]
+  },
+  {
+    "id": "governo",
+    "nome": "Tarcísio e a Alesp",
+    "canais": [
+      {
+        "quem": "Fala.SP",
+        "contato": "",
+        "url": "https://fala.sp.gov.br/",
+        "quando": "A ouvidoria de todos os órgãos do estado."
+      },
+      {
+        "quem": "Ouvidoria da Alesp",
+        "contato": "(11) 3885-7106",
+        "url": "https://transparencia.al.sp.gov.br/servicos-ao-cidadao/ouvidoria",
+        "quando": "Dias úteis, das 10h às 18h."
+      },
+      {
+        "quem": "Deputados estaduais",
+        "contato": "",
+        "url": "https://www.al.sp.gov.br/deputado/contato/",
+        "quando": "Telefone e e-mail de cada um."
+      },
+      {
+        "quem": "Tarcísio no Instagram",
+        "contato": "@tarcisiogdf",
+        "url": "https://www.instagram.com/tarcisiogdf/",
+        "quando": ""
+      },
+      {
+        "quem": "Tarcísio no X",
+        "contato": "@tarcisiogdf",
+        "url": "https://x.com/tarcisiogdf",
+        "quando": ""
+      }
+    ]
+  }
+]

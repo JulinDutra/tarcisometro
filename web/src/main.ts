@@ -4,6 +4,7 @@ import { abertura } from "./capitulos/abertura";
 import { capAtos } from "./capitulos/atos";
 import { capMetodo } from "./capitulos/metodo";
 import { PlacarDoMandato } from "./capitulos/placar";
+import { capPressao, type Pressao } from "./capitulos/pressao";
 import { capSeguranca } from "./capitulos/seguranca";
 import { capServico, type Servico } from "./capitulos/servicos";
 import { Semana } from "./capitulos/semana";
@@ -19,9 +20,10 @@ import type { Atos, Resumo, Seguranca, Trilhos } from "./tipos";
 async function iniciar(): Promise<void> {
   ligarAjusteDaFonte();
   try {
-    const [resumo, trilhos, seg, atos, plantao, servicos] = await Promise.all([
+    const [resumo, trilhos, seg, atos, plantao, servicos, pressao] = await Promise.all([
       carregar<Resumo>("resumo"), carregar<Trilhos>("trilhos"), carregar<Seguranca>("seguranca"), carregar<Atos>("atos"), carregarPlantao(),
       carregar<{ capitulos: Servico[] }>("servicos").catch(() => ({ capitulos: [] as Servico[] })),
+      carregar<Pressao>("pressao").catch(() => ({ setores: [], protestos: [] })),
     ]);
     const placar = new PlacarDoMandato();
     const semana = new Semana();
@@ -32,6 +34,7 @@ async function iniciar(): Promise<void> {
     capSeguranca(seg);
     servicos.capitulos.forEach(capServico);
     capAtos(atos);
+    capPressao(pressao);
     capMetodo(seg, plantao);
     // atalho só para capítulo que está na página
     document.querySelectorAll<HTMLAnchorElement>(".topo nav a").forEach((a) => {
