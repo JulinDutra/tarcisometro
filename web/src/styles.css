@@ -118,7 +118,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1; }
 }
 .dado:hover .dado-fonte, .dado:focus-visible .dado-fonte { opacity: 1; translate: 0 0; }
 
-/* ------------------------------------------------------------------ abertura: carrossel + quadro */
+/* ------------------------------------------------------------------ abertura: carrossel */
 .abertura { display: grid; gap: clamp(1.4rem, 2.4vw, 2.2rem); padding-block: clamp(1.6rem, 3vw, 3rem) clamp(2.5rem, 5vw, 4.5rem); }
 @media (min-width: 1101px) { .abertura { gap: 1.1rem; padding-top: 1.3rem; } }
 /* o canto do cartaz inclinado não pode empurrar a página para o lado no celular */
@@ -247,7 +247,7 @@ main { overflow-x: clip; }
   background: #000; color: var(--led); padding: 1rem 1.1rem 0.9rem;
   border: 8px solid #2b2b2b; border-radius: 3px; box-shadow: inset 0 0 0 1px #3a3a3a;
 }
-.quadro h2 { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; color: #fff; font-weight: 700; padding-bottom: 0.6rem; border-bottom: 1px solid #262626; }
+.quadro h3 { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font-size: 1rem; font-stretch: 100%; text-transform: none; line-height: 1; color: #fff; font-weight: 700; padding-bottom: 0.6rem; border-bottom: 1px solid #262626; }
 .quadro-hora { color: var(--led); font-variant-numeric: tabular-nums; }
 .quadro-linhas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 2.5rem; }
 .ql { flex-basis: 100%; display: grid; grid-template-columns: 2rem minmax(5.5rem, 7.5rem) minmax(0, 1fr); gap: 0.25rem 0.7rem; align-items: center; padding: 0.42rem 0; border-bottom: 1px solid #1c1c1c; }
@@ -263,7 +263,7 @@ main { overflow-x: clip; }
 
 /* ------------------------------------------------------------------ placar do mandato
    Folha de lambe branca colada no concreto, com fita crepe e borda rasgada.
-   Todos os números na mesma tinta preta: o rótulo diz o assunto. */
+   Todos os números grandes na mesma tinta preta: o rótulo diz o assunto. Só a alta, ao lado, vai em vermelho. */
 .placar, .placar-lista.fatos {
   position: relative; background: var(--papel); clip-path: var(--rasgo);
   padding: clamp(1.6rem, 2.6vw, 2.6rem) clamp(1.1rem, 2.6vw, 2.6rem) clamp(1.8rem, 3vw, 3rem);
@@ -289,6 +289,15 @@ main { overflow-x: clip; }
 .placa-num .dado { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .placa-rotulo { margin: 0.45rem 0 0.4rem; font-weight: 800; font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.2; }
 .placa-legenda { margin: 0; font-size: 0.95rem; line-height: 1.42; color: var(--ink-2); }
+/* ao lado do número, quanto ele mudou: alta em vermelho de carimbo, queda em tinta */
+.placa-topo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.45rem 0.9rem; }
+.placa-var { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; font-weight: 700; line-height: 1.1; color: var(--ink-2); }
+.placa-var .dado { font-weight: 900; font-stretch: 62%; font-size: 1.45em; color: var(--tinta); white-space: nowrap; }
+.placa-var .dado-fonte { white-space: normal; }
+.placa-seta { display: inline-block; width: 1.15em; font-size: 0.85em; color: var(--tinta); }
+.placa-var .alta :is(.placa-seta, .dado) { color: var(--carimbo); }
+/* o ano do placar em tarja amarela, colada torta */
+.placar-ano { display: inline-block; background: var(--amarelo); padding: 0.06em 0.12em 0; rotate: -2deg; }
 @media (min-width: 900px) { .placar-lista { grid-template-columns: repeat(var(--placas, 5), minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .placar-lista { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }

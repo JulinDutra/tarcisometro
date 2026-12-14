@@ -1,8 +1,8 @@
 // Placar do ano: quem pagou a conta no ano corrente do governo Tarcísio. Primeira linha: mortes e desastres.
 // Segunda linha: crimes denunciados à polícia no estado.
 import { el, secao } from "../dom";
-import { ateDia, dataBR, emLista, hora, inicialMaiuscula, MESES_LONGOS, nf, plural } from "../formato";
-import { detectorDeMudanca, placa } from "../pecas";
+import { ateDia, dataBR, emLista, hora, inicialMaiuscula, MESES, MESES_LONGOS, nf, plural } from "../formato";
+import { detectorDeMudanca, placa, type Variacao } from "../pecas";
 import type { NoAno, NumeroImprensa, Placar, PlacarVivo, Trecho } from "../tipos";
 
 const mesDe = (iso: string) => MESES_LONGOS[Number(iso.slice(5, 7)) - 1];
@@ -16,6 +16,17 @@ function antes(r: NoAno, tantos: string, comAnterior = true): Trecho[] {
   if (r.antes_mandato !== null) out.push(`Antes de Tarcísio, de 2019 a 2022, a média de ${periodo} era de `, [nf(r.antes_mandato), r.fonte], ". ");
   if (comAnterior && r.anterior !== null) out.push(`No mesmo período de ${r.ano - 1}, foram `, [nf(r.anterior), r.fonte], ". ");
   if (r.maior_desde !== null) out.push(`Nenhum ano desde ${r.maior_desde} teve ${tantos} de ${periodo}.`);
+  return out;
+}
+
+/** "jan. a set.": os meses que o número do ano cobre. */
+const mesesAte = (iso: string) => (Number(iso.slice(5, 7)) === 1 ? "jan." : `jan. a ${MESES[Number(iso.slice(5, 7)) - 1]}`);
+
+/** Quanto o trecho do ano mudou contra o mesmo trecho do ano anterior e contra a média dele de 2019 a 2022. */
+function variacoes(r: NoAno, comMedia = true): Variacao[] {
+  const out: Variacao[] = [];
+  if (r.anterior) out.push({ pct: (r.total / r.anterior - 1) * 100, sobre: `sobre ${mesesAte(r.ate)} ${r.ano - 1}`, fonte: r.fonte });
+  if (comMedia && r.antes_mandato) out.push({ pct: (r.total / r.antes_mandato - 1) * 100, sobre: "sobre a média de 2019 a 2022", fonte: r.fonte });
   return out;
 }
 
@@ -39,7 +50,9 @@ export class PlacarDoMandato {
     const sec = secao("placar");
     sec.replaceChildren();
     if (!P) { sec.hidden = true; return; }
-    el("h2", { class: "placar-titulo", id: "titulo-placar" }, `Quem pagou a conta em ${P.ano}, no governo Tarcísio`, sec);
+    const titulo = el("h2", { class: "placar-titulo", id: "titulo-placar" }, "Quem pagou a conta em ", sec);
+    el("span", { class: "placar-ano" }, String(P.ano), titulo);
+    titulo.append(", no governo Tarcísio");
     const lista = el("ul", { class: "placar-lista" }, undefined, sec);
     mortesEDesastres(lista, P, vivo);
     lista.style.setProperty("--placas", String(lista.children.length));
@@ -52,12 +65,12 @@ export class PlacarDoMandato {
 
 function mortesEDesastres(lista: HTMLElement, P: Placar, vivo: PlacarVivo | undefined): void {
   const pm = P.policia;
-  if (pm) placa(lista, { id: "policia", cor: "rosa", num: [nf(pm.total), pm.fonte],
+  if (pm) placa(lista, { id: "policia", variacoes: variacoes(pm), cor: "rosa", num: [nf(pm.total), pm.fonte],
     rotulo: `pessoas mortas pela polícia no estado ${noAno(pm)}`,
     legenda: ["Por policiais militares e civis, em serviço ou de folga. ", ...antes(pm, "tantas mortes pela polícia")] });
 
   const q = P.policiais;
-  if (q) placa(lista, { id: "policiais", cor: "rosa", num: [nf(q.total), q.fonte],
+  if (q) placa(lista, { id: "policiais", variacoes: variacoes(q), cor: "rosa", num: [nf(q.total), q.fonte],
     rotulo: `policiais mortos no estado ${noAno(q)}`,
     legenda: ["Em serviço ou de folga. ", ...antes(q, "tantos policiais mortos")] });
 
@@ -91,33 +104,36 @@ function mortesEDesastres(lista: HTMLElement, P: Placar, vivo: PlacarVivo | unde
 
 function crimesNoEstado(crimes: HTMLElement, P: Placar): void {
   const f = P.feminicidios;
-  if (f) placa(crimes, { id: "feminicidios", cor: "tinta", num: [nf(f.total), f.fonte],
+  // a SSP mudou a conta em 2023: a variação sobre 2019 a 2022 compararia contas diferentes
+  if (f) placa(crimes, { id: "feminicidios", variacoes: variacoes(f, false), cor: "tinta", num: [nf(f.total), f.fonte],
     rotulo: `mulheres vítimas de feminicídio no estado ${noAno(f)}`,
     legenda: [...antes(f, "tantos feminicídios"), " Em 2023, a SSP mudou a forma de contar."] });
 
   const e = P.estupros;
-  if (e) placa(crimes, { id: "estupros", cor: "tinta", num: [nf(e.total), e.fonte],
+  if (e) placa(crimes, { id: "estupros", variacoes: variacoes(e), cor: "tinta", num: [nf(e.total), e.fonte],
     rotulo: `estupros denunciados à polícia no estado ${noAno(e)}`,
     legenda: ["Em ", [`${nf(Math.round((e.vulneravel / e.total) * 100))}%`, e.fonte],
       " dos casos, foi estupro de vulnerável: vítima com menos de 14 anos ou sem condição de resistir.",
       " ", ...antes(e, "tantos estupros", false)] });
 
   const h = P.homicidios;
-  if (h) placa(crimes, { id: "homicidios", cor: "tinta", num: [nf(h.total), h.fonte],
+  if (h) placa(crimes, { id: "homicidios", variacoes: variacoes(h), cor: "tinta", num: [nf(h.total), h.fonte],
     rotulo: `pessoas assassinadas (homicídio doloso) no estado ${noAno(h)}`, legenda: antes(h, "tantos assassinatos") });
 
   const l = P.latrocinios;
-  if (l) placa(crimes, { id: "latrocinios", cor: "tinta", num: [nf(l.total), l.fonte],
+  if (l) placa(crimes, { id: "latrocinios", variacoes: variacoes(l), cor: "tinta", num: [nf(l.total), l.fonte],
     rotulo: `pessoas mortas em assaltos no estado ${noAno(l)}`, legenda: antes(l, "tantas mortes em assaltos") });
 
   const ro = P.roubos;
-  if (ro) placa(crimes, { id: "roubos", cor: "tinta", num: [nf(ro.total), ro.fonte],
+  if (ro) placa(crimes, { id: "roubos", variacoes: variacoes(ro), cor: "tinta", num: [nf(ro.total), ro.fonte],
     rotulo: `roubos denunciados à polícia no estado ${noAno(ro)}`, legenda: antes(ro, "tantos roubos") });
 
   // números da imprensa só entram se forem do ano do placar
   const doAno = (i?: NumeroImprensa) => i && Number(i.periodo_inicio.slice(0, 4)) === P.ano && Number(i.periodo_fim.slice(0, 4)) === P.ano ? i : undefined;
   const lg = doAno(P.imprensa?.lgbtfobia);
-  if (lg) placa(crimes, { id: "lgbtfobia", cor: "tinta", pre: lg.minimo ? "Mais de" : undefined, num: [nf(lg.valor), lg.fonte],
+  const lgAntes = !lg?.minimo && lg?.extras.anterior;
+  if (lg) placa(crimes, { id: "lgbtfobia", cor: "tinta",
+    variacoes: lgAntes ? [{ pct: (lg.valor / lgAntes - 1) * 100, sobre: `sobre ${mesesAte(lg.periodo_fim)} ${P.ano - 1}`, fonte: lg.fonte }] : undefined, pre: lg.minimo ? "Mais de" : undefined, num: [nf(lg.valor), lg.fonte],
     rotulo: `denúncias de violência contra pessoas LGBT no estado ao Disque 100 em ${P.ano}, ${ateDia(lg.periodo_fim)}`,
     legenda: lg.extras.anterior ? [`No mesmo período de ${P.ano - 1}, foram `, [nf(lg.extras.anterior), lg.fonte], "."] : [] });
 }

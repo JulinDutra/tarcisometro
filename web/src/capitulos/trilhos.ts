@@ -1,7 +1,7 @@
 // Trens e metrô: as linhas entregues a empresas privadas e as que ainda são públicas.
 import { barrasH, colunas, figura } from "../charts";
 import { comDados, trechos } from "../citacao";
-import { cor, el, link } from "../dom";
+import { cor, el, link, secao } from "../dom";
 import { dataBR, nf, plural, ponto } from "../formato";
 import { INTERNET_ARCHIVE, VIA_MOBILIDADE_8_9 } from "../fontes";
 import { FOTOS } from "../fotos";
@@ -15,10 +15,11 @@ const INCIDENTES_INICIAIS = 4;
 export function capTrilhos(t: Trilhos): void {
   const corpo = capitulo("trilhos", "titulo-trilhos", "Trens e metrô", "As linhas entregues a empresas privadas e as que ainda são públicas, desde 2019.", "amarelo");
   mancheteFalhas(corpo, t);
+  // o quadro ao vivo vem da página estática e é redesenhado pelo plantão
+  corpo.append(secao("quadro"));
   if (t.operador) linhas8e9(corpo, t.operador);
   contasDaCptm(corpo, t);
-  const comNota = notaDoRegulador(corpo, t);
-  incidentes(corpo, t, comNota);
+  incidentes(corpo, t);
   notas(bloco(corpo), "Como contamos", t.notas, [
     { url: VIA_MOBILIDADE_8_9, veiculo: "ViaMobilidade, situação das linhas" },
     { url: INTERNET_ARCHIVE, veiculo: "Internet Archive" },
@@ -111,32 +112,11 @@ function contasDaCptm(corpo: HTMLElement, t: Trilhos): void {
   pf.append(".");
 }
 
-/** Devolve true se desenhou: o bloco de incidentes encolhe para caber ao lado. */
-function notaDoRegulador(corpo: HTMLElement, t: Trilhos): boolean {
-  const iqs = t.curados.artesp_iqs;
-  if (!iqs?.linhas.length) return false;
-  const ano = iqs.linhas[0].ano;
-  const ba = bloco(corpo, 5);
-  el("h3", {}, "A nota do regulador", ba);
-  el("p", {}, `A Artesp, agência que fiscaliza as concessões, dá a cada linha privada um índice de qualidade. 1,00 é o contrato cumprido.`, ba);
-  const fi = figura(ba, `Índice de Qualidade dos Serviços, ${ano}`, "Linhas operadas por empresas privadas.", {
-    cabecalho: ["Linha", "Índice"], linhas: iqs.linhas.map((l) => [nomeLinha(l.linha), nf(l.valor, 2)]),
-  });
-  fi.legenda.remove();
-  barrasH(fi.area, iqs.linhas.map((l) => ({ rotulo: nomeLinha(l.linha), valor: l.valor, cor: cor("--marca-enfase") })), (v) => nf(v, 2));
-  const pf = el("p", { class: "nota" }, undefined, ba);
-  if (iqs.melhora) comDados(pf, `${iqs.melhora} `, { url: iqs.fonte_url, nome: "Artesp" });
-  pf.append("Fonte: ");
-  link(iqs.fonte_url, `Artesp, Relatório Anual de Atividades ${ano}`, pf);
-  pf.append(".");
-  return true;
-}
-
-function incidentes(corpo: HTMLElement, t: Trilhos, aoLado: boolean): void {
+function incidentes(corpo: HTMLElement, t: Trilhos): void {
   // greve é luta de trabalhador e obra é programada: nenhuma das duas entra como incidente
   const incTrilhos = t.curados.itens.filter((i) => i.dominio === "trilhos" && i.tipo !== "greve" && i.tipo !== "obra");
   if (!incTrilhos.length) return;
-  const bi = bloco(corpo, aoLado ? 7 : undefined);
+  const bi = bloco(corpo);
   bi.id = "incidentes-trilhos";
   el("h3", {}, "Incidentes desde 2019", bi);
   el("p", { class: "nota" }, "Casos noticiados pela imprensa.", bi);

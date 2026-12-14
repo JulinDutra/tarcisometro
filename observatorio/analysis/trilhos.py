@@ -165,7 +165,7 @@ def _camada_curada() -> dict:
     if (config.CURATED / "estatisticas_trilhos.json").exists():
         estat = curated.load("estatisticas_trilhos", registrar=False)
     return {"itens": sorted(itens, key=lambda x: x["data"], reverse=True), "por_ano": por_ano,
-            "estatisticas": estat, "cptm_oficial": _cptm_oficial(estat), "artesp_iqs": _artesp_iqs(estat)}
+            "estatisticas": estat, "cptm_oficial": _cptm_oficial(estat)}
 
 
 def _cptm_oficial(estat: list[dict]) -> dict | None:
@@ -222,21 +222,6 @@ def _cptm_oficial(estat: list[dict]) -> dict | None:
                      f"em {internas[0]['ano']} e {internas[-1]['internas']} em {internas[-1]['ano']}. O resto vem de "
                      f"fora: chuva, vandalismo, raios, pessoas na via.")
     return {"anos": anos, "texto": texto, "comparacao": comparacao}
-
-
-def _artesp_iqs(estat: list[dict]) -> dict | None:
-    """Índice de qualidade contratual das linhas concedidas, publicado pela Artesp (1,00 = meta cumprida)."""
-    itens = [e for e in estat if e["id"].startswith("artesp-iqs-")]
-    if not itens:
-        return None
-    linhas = []
-    for e in itens:
-        ls = e["linhas"] if isinstance(e["linhas"], list) else [e["linhas"]]
-        linhas.append({"linha": ls[0], "valor": e["valor"], "ano": int(e["periodo_inicio"][:4])})
-    linhas.sort(key=lambda x: (-x["valor"], int(x["linha"])))
-    nota = itens[0].get("nota") or ""
-    melhora = "A Artesp registra que a Linha 8 melhorou no segundo semestre." if "melhorou" in nota else None
-    return {"linhas": linhas, "fonte_url": itens[0]["fonte_url"], "melhora": melhora}
 
 
 def build() -> dict:

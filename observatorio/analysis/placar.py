@@ -55,7 +55,7 @@ def _no_ano(df: pd.DataFrame, passo: str, fim: Callable[[int, int], date]) -> di
     mandato_antes = [a for a in ANTES_DO_MANDATO if a in trecho.index]
     return {"ano": ano, "total": int(trecho[ano]), "ate": fim(ano, ult),
             "anterior": int(trecho[ano - 1]) if ano - 1 in trecho.index else None,
-            "antes_mandato": int(trecho[mandato_antes].mean() + 0.5) if len(mandato_antes) == len(ANTES_DO_MANDATO) else None,
+            "antes_mandato": round(float(trecho[mandato_antes].mean()), 2) if len(mandato_antes) == len(ANTES_DO_MANDATO) else None,
             "maior_desde": int(trecho.index.min()) if len(antes) >= 3 and trecho[ano] > antes.max() else None}
 
 

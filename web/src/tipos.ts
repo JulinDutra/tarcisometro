@@ -52,7 +52,6 @@ export interface Trilhos {
     itens: Incidente[];
     cptm_oficial?: { anos: CptmAno[]; texto: string[] } | null;
     estatisticas?: { id: string; valor: number; fonte_url: string; veiculo: string; comparacao: { valor: number } | null }[];
-    artesp_iqs?: { linhas: { linha: string; valor: number; ano: number }[]; fonte_url: string; melhora: string | null } | null;
   };
 }
 

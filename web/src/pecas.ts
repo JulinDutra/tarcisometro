@@ -3,6 +3,7 @@ import { chaveLegenda } from "./charts";
 import { dado, trechos } from "./citacao";
 import { cor, el, link, secao } from "./dom";
 import { fotoDoCapitulo, fotoFundo } from "./fotos";
+import { nf } from "./formato";
 import type { Fonte, Foto, Ref, Trecho } from "./tipos";
 
 /* ------------------------------------------------------------------ capítulo */
@@ -46,11 +47,14 @@ export function irPara(href: string, a: HTMLAnchorElement): void {
 
 /* ------------------------------------------------------------------ placa: número com rótulo e legenda */
 /** Número de uma placa: com fonte (Ref) ou link para um item da página (#id), com a fonte escrita no hover. */
-export interface Placa { id: string; cor: string; pre?: string; num: [string, Ref | string]; fonte?: string; rotulo: string; legenda: Trecho[] }
+export interface Placa { id: string; cor: string; pre?: string; num: [string, Ref | string]; fonte?: string; rotulo: string; legenda: Trecho[]; variacoes?: Variacao[] }
+/** Quanto o número da placa mudou, em %, contra o mesmo trecho de outro período ("sobre 2025"). */
+export interface Variacao { pct: number; sobre: string; fonte: Ref }
 
 export function placa(lista: Element, p: Placa): void {
   const li = el("li", { class: `placa ${p.cor}`, id: `placa-${p.id}` }, undefined, lista);
-  const n = el("p", { class: "placa-num" }, undefined, li);
+  const topo = p.variacoes?.length ? el("div", { class: "placa-topo" }, undefined, li) : li;
+  const n = el("p", { class: "placa-num" }, undefined, topo);
   if (p.pre) el("span", { class: "placa-pre" }, `${p.pre} `, n);
   const [valor, alvo] = p.num;
   if (typeof alvo === "string") {
@@ -58,6 +62,16 @@ export function placa(lista: Element, p: Placa): void {
     if (p.fonte) el("span", { class: "dado-fonte" }, `Fonte: ${p.fonte}`, a);
     irPara(alvo, a);
   } else dado(valor, alvo, n);
+  if (p.variacoes?.length) {
+    const ul = el("ul", { class: "placa-var" }, undefined, topo);
+    for (const v of p.variacoes) {
+      const pct = Math.round(v.pct);
+      const item = el("li", { class: pct > 0 ? "alta" : pct < 0 ? "queda" : "igual" }, undefined, ul);
+      el("span", { class: "placa-seta", "aria-hidden": "true" }, pct > 0 ? "▲" : pct < 0 ? "▼" : "=", item);
+      dado(`${pct > 0 ? "+" : pct < 0 ? "−" : ""}${nf(Math.abs(pct))}%`, v.fonte, item);
+      item.append(` ${v.sobre}`);
+    }
+  }
   el("p", { class: "placa-rotulo" }, p.rotulo, li);
   if (p.legenda.length) trechos(el("p", { class: "placa-legenda" }, undefined, li), p.legenda);
 }

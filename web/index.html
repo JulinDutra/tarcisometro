@@ -59,18 +59,18 @@
             <button type="button" class="ci-pausa" id="ci-pausa">Pausar</button>
           </div>
         </div>
-
-        <section class="quadro" id="quadro" hidden aria-labelledby="titulo-quadro">
-          <h2 id="titulo-quadro"><span>Situação das linhas</span> <span class="quadro-hora" id="quadro-hora"></span></h2>
-          <ol class="quadro-linhas" id="quadro-linhas"></ol>
-          <p class="quadro-fonte" id="quadro-fonte"></p>
-        </section>
       </section>
 
       <section class="placar" id="placar" aria-labelledby="titulo-placar" hidden></section>
 
       <section class="capitulo" id="semana" aria-labelledby="titulo-semana" hidden></section>
 
+      <!-- o quadro ao vivo entra no capítulo Trens e metrô quando a página monta -->
+      <section class="quadro" id="quadro" hidden aria-labelledby="titulo-quadro">
+        <h3 id="titulo-quadro"><span>Situação das linhas</span> <span class="quadro-hora" id="quadro-hora"></span></h3>
+        <ol class="quadro-linhas" id="quadro-linhas"></ol>
+        <p class="quadro-fonte" id="quadro-fonte"></p>
+      </section>
       <section class="capitulo" id="trilhos" aria-labelledby="titulo-trilhos"></section>
       <section class="capitulo" id="seguranca" aria-labelledby="titulo-seguranca"></section>
       <section class="capitulo" id="saude" aria-labelledby="titulo-saude" hidden></section>
