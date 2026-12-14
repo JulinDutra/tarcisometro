@@ -22,12 +22,15 @@ function antes(r: NoAno, tantos: string, comAnterior = true): Trecho[] {
 /** "jan. a set.": os meses que o número do ano cobre. */
 const mesesAte = (iso: string) => (Number(iso.slice(5, 7)) === 1 ? "jan." : `jan. a ${MESES[Number(iso.slice(5, 7)) - 1]}`);
 
+/** Todo número do placar conta um dano: só a alta, já arredondada, vai ao lado dele. */
+const piorou = (vs: Variacao[]) => vs.filter((v) => Math.round(v.pct) > 0);
+
 /** Quanto o trecho do ano mudou contra o mesmo trecho do ano anterior e contra a média dele de 2019 a 2022. */
 function variacoes(r: NoAno, comMedia = true): Variacao[] {
   const out: Variacao[] = [];
   if (r.anterior) out.push({ pct: (r.total / r.anterior - 1) * 100, sobre: `sobre ${mesesAte(r.ate)} ${r.ano - 1}`, fonte: r.fonte });
   if (comMedia && r.antes_mandato) out.push({ pct: (r.total / r.antes_mandato - 1) * 100, sobre: "sobre a média de 2019 a 2022", fonte: r.fonte });
-  return out;
+  return piorou(out);
 }
 
 const noAno = (r: { ano: number; ate: string }) => `em ${r.ano}, ${ateDia(r.ate)}`;
@@ -133,7 +136,7 @@ function crimesNoEstado(crimes: HTMLElement, P: Placar): void {
   const lg = doAno(P.imprensa?.lgbtfobia);
   const lgAntes = !lg?.minimo && lg?.extras.anterior;
   if (lg) placa(crimes, { id: "lgbtfobia", cor: "tinta",
-    variacoes: lgAntes ? [{ pct: (lg.valor / lgAntes - 1) * 100, sobre: `sobre ${mesesAte(lg.periodo_fim)} ${P.ano - 1}`, fonte: lg.fonte }] : undefined, pre: lg.minimo ? "Mais de" : undefined, num: [nf(lg.valor), lg.fonte],
+    variacoes: lgAntes ? piorou([{ pct: (lg.valor / lgAntes - 1) * 100, sobre: `sobre ${mesesAte(lg.periodo_fim)} ${P.ano - 1}`, fonte: lg.fonte }]) : undefined, pre: lg.minimo ? "Mais de" : undefined, num: [nf(lg.valor), lg.fonte],
     rotulo: `denúncias de violência contra pessoas LGBT no estado ao Disque 100 em ${P.ano}, ${ateDia(lg.periodo_fim)}`,
     legenda: lg.extras.anterior ? [`No mesmo período de ${P.ano - 1}, foram `, [nf(lg.extras.anterior), lg.fonte], "."] : [] });
 }
