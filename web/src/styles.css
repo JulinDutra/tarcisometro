@@ -76,7 +76,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1; }
 }
 
 /* ------------------------------------------------------------------ topo + cabeça */
-.topo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.9rem 0; flex-wrap: wrap; }
+/* as letras do título passam do alto da caixa dele (line-height 0.8): o menu fica por cima para o mouse alcançar os links */
+.topo { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.9rem 0; flex-wrap: wrap; }
 .topo-dia { margin: 0; font-weight: 700; font-size: 0.95rem; }
 .topo nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-weight: 700; font-size: 0.95rem; }
 .topo nav a { white-space: nowrap; }
