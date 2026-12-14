@@ -1,7 +1,7 @@
 // Placar do ano: quem pagou a conta no ano corrente do governo Tarcísio. Primeira linha: mortes e desastres.
 // Segunda linha: crimes denunciados à polícia no estado.
 import { el, secao } from "../dom";
-import { ateDia, dataBR, emLista, hora, inicialMaiuscula, MESES_LONGOS, nf, plural, ponto } from "../formato";
+import { ateDia, dataBR, emLista, hora, inicialMaiuscula, MESES_LONGOS, nf, plural } from "../formato";
 import { detectorDeMudanca, placa } from "../pecas";
 import type { NoAno, NumeroImprensa, Placar, PlacarVivo, Trecho } from "../tipos";
 
@@ -117,11 +117,7 @@ function crimesNoEstado(crimes: HTMLElement, P: Placar): void {
   // números da imprensa só entram se forem do ano do placar
   const doAno = (i?: NumeroImprensa) => i && Number(i.periodo_inicio.slice(0, 4)) === P.ano && Number(i.periodo_fim.slice(0, 4)) === P.ano ? i : undefined;
   const lg = doAno(P.imprensa?.lgbtfobia);
-  const mortes = doAno(P.imprensa?.["lgbt-mortes"]);
   if (lg) placa(crimes, { id: "lgbtfobia", cor: "tinta", pre: lg.minimo ? "Mais de" : undefined, num: [nf(lg.valor), lg.fonte],
     rotulo: `denúncias de violência contra pessoas LGBT no estado ao Disque 100 em ${P.ano}, ${ateDia(lg.periodo_fim)}`,
-    legenda: [
-      ...(lg.extras.anterior ? [`No mesmo período de ${P.ano - 1}, foram `, [nf(lg.extras.anterior), lg.fonte], ". "] as Trecho[] : []),
-      ...(mortes ? ["O Grupo Gay da Bahia contou pelo menos ", [nf(mortes.valor), mortes.fonte], ponto(` mortes violentas de pessoas LGBT no estado em ${P.ano}, ${ateDia(mortes.periodo_fim)}`)] as Trecho[] : []),
-    ] });
+    legenda: lg.extras.anterior ? [`No mesmo período de ${P.ano - 1}, foram `, [nf(lg.extras.anterior), lg.fonte], "."] : [] });
 }

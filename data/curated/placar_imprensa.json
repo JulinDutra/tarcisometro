@@ -7,18 +7,8 @@
     "veiculo": "Ministério dos Direitos Humanos, painel do Disque 100",
     "fonte_url": "https://www.gov.br/mdh/pt-br/ondh/painel-de-dados/2026",
     "publicado": "2026-12-14",
-    "extras": {"anterior": 1966}
-  },
-  {
-    "id": "lgbt-mortes",
-    "valor": 18,
-    "minimo": true,
-    "periodo_inicio": "2026-01-01",
-    "periodo_fim": "2026-05-12",
-    "dado_de": "do Grupo Gay da Bahia",
-    "veiculo": "Correio",
-    "fonte_url": "https://blogs.correio24horas.com.br/mesalte/brasil-registra-111-mortes-de-lgbt-em-menos-de-cinco-meses/",
-    "publicado": "2026-05-19",
-    "extras": {}
+    "extras": {
+      "anterior": 1966
+    }
   }
 ]

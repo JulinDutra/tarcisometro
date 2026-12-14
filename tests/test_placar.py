@@ -246,7 +246,7 @@ def test_ssp_mulher_le_o_id_mesmo_com_acento_quebrado():
 def test_numeros_da_imprensa_tem_fonte_e_periodo():
     from observatorio.sources import curated
     itens = {i["id"]: i for i in curated.load("placar_imprensa", registrar=False)}
-    assert set(itens) == {"lgbtfobia", "lgbt-mortes"}
+    assert set(itens) == {"lgbtfobia"}
     for i in itens.values():
         assert i["fonte_url"].startswith("https://") and i["periodo_inicio"] <= i["periodo_fim"] <= i["publicado"]
 
