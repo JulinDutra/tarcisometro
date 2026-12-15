@@ -15,22 +15,22 @@ export function capSeguranca(s: Seguranca): void {
   notas(bloco(corpo), "Como contamos", s.notas, s.fontes.map((f) => ({ ...f, veiculo: f.veiculo ?? f.nome ?? f.url })));
 }
 
-/** O último ano completo contra 2019 a 2022: as mortes e, para cada 100 assassinatos, quantas foram da polícia. */
+/** As mortes do mandato por trimestre contra os quatro anos antes, e as do último trimestre contra os mesmos meses de 2019 a 2022. */
 function cartazesMortes(s: Seguranca, ssp: Ref): Slide[] {
-  const antes = s.serie_anual.filter((a) => a.completo && a.ano >= 2019 && a.ano <= 2022);
-  const ult = [...s.serie_anual].reverse().find((a) => a.completo);
-  if (!antes.length || !ult || ult.ano < ANO_POSSE) return [];
-  const soma = (k: "mortos" | "vitimas_homicidio") => antes.reduce((acc, a) => acc + a[k], 0);
-  const media = soma("mortos") / antes.length;
-  const pct = Math.round((ult.mortos / media - 1) * 100);
+  const j = s.janela, agora = j.anos.find((a) => a.ano === j.ano), ultAntes = j.anos.find((a) => a.ano === ANO_POSSE - 1);
+  const antes = j.anos.filter((a) => a.ano >= 2019 && a.ano < ANO_POSSE);
+  if (antes.length !== ANO_POSSE - 2019 || !agora || !ultAntes || j.ano < ANO_POSSE) return [];
+  const c = s.comparacao_baseline, mand = s.kpis.mortos_mandato;
+  const mediaTri = Math.round(antes.reduce((acc, a) => acc + a.mortos_ultimo_tri, 0) / antes.length);
+  const meses = `${MESES_LONGOS[j.meses - 3]} a ${MESES_LONGOS[j.meses - 1]} de ${j.ano}`;
   return [{
-    nome: "Mortes pela polícia", cor: "rosa", foto: FOTOS.choque, pre: `Mortes pela polícia em ${ult.ano}:`, num: [`${pct >= 0 ? "+" : "−"}${nf(Math.abs(pct))}%`, ssp],
-    pos: "em relação à média de antes do mandato",
-    legenda: ["De 2019 a 2022, a média foi de ", [`${nf(Math.round(media))} mortes`, ssp], " por ano."],
+    nome: "Mortes no mandato", cor: "rosa", foto: FOTOS.choque, pre: "A polícia de Tarcísio matou", num: [nf(mand), ssp],
+    pos: `pessoas de janeiro de ${ANO_POSSE} a ${MESES_LONGOS[j.meses - 1]} de ${j.ano}`,
+    legenda: ["São ", [nf(Math.round(c.taxa_a)), ssp], " por trimestre, em média. Nos quatro anos antes dele, de 2019 a 2022, foram ", [nf(Math.round(c.taxa_b)), ssp], "."],
   }, {
-    nome: "Para cada 100 assassinatos", cor: "rosa", foto: FOTOS.segurancaRazao, pre: `Para cada 100 pessoas assassinadas (homicídio doloso) em ${ult.ano}, a polícia de Tarcísio matou outras`,
-    num: [nf(Math.round((ult.mortos / ult.vitimas_homicidio) * 100)), ssp], pos: "pessoas",
-    legenda: ["De 2019 a 2022, foram ", [`${nf(Math.round((soma("mortos") / soma("vitimas_homicidio")) * 100))} para cada 100`, ssp], "."],
+    nome: "Último trimestre", cor: "rosa", foto: FOTOS.segurancaRazao, pre: "Em três meses, a polícia de Tarcísio matou", num: [nf(agora.mortos_ultimo_tri), ssp],
+    pos: `pessoas, de ${meses}`,
+    legenda: ["Nos mesmos três meses de 2019 a 2022, a média foi de ", [nf(mediaTri), ssp], ". Em ", String(ultAntes.ano), ", o último ano antes de Tarcísio, foram ", [nf(ultAntes.mortos_ultimo_tri), ssp], "."],
   }];
 }
 

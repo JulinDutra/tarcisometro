@@ -2,9 +2,9 @@
 import { carrossel } from "../carrossel";
 import { refAto } from "../citacao";
 import { secao } from "../dom";
-import { nf } from "../formato";
+import { nf, periodoAte } from "../formato";
 import { FOTOS, fotoFundo } from "../fotos";
-import { cartazSlide, irPara, type Cartaz } from "../pecas";
+import { ANO_POSSE, cartazSlide, irPara, type Cartaz } from "../pecas";
 import type { Ato, Atos, Ref, Resumo, Seguranca, Trecho } from "../tipos";
 
 const UM_DIA_MS = 86_400_000;
@@ -16,17 +16,31 @@ export function abertura(resumo: Resumo, atos: Atos, seg: Seguranca): void {
   irPara("#semana", secao("placa-mais").querySelector("a")!);
   fotoFundo(secao("placa"), FOTOS.trilhosHoje);
 
-  const cartazes = [cartazPolicia(seg), ...cartazesDeAtos(atos)];
+  const pol = cartazPolicia(seg);
+  const cartazes = [...(pol ? [pol] : []), ...cartazesDeAtos(atos)];
   const palco = secao("carrossel-palco");
   cartazes.forEach((c) => cartazSlide(palco, c));
   carrossel(secao("carrossel"), [{ id: "placa", nome: "Trilhos hoje" }, ...cartazes.map((c) => ({ id: c.id, nome: c.nome }))]);
 }
 
-function cartazPolicia(seg: Seguranca): Cartaz {
-  const k = seg.kpis;
+/** Nos meses mais recentes que a SSP publicou, mortes pela polícia para cada 100 assassinatos, contra os mesmos meses de 2019 a 2022. */
+function cartazPolicia(seg: Seguranca): Cartaz | null {
+  const j = seg.janela;
+  const agora = j.anos.find((a) => a.ano === j.ano);
+  const antes = j.anos.filter((a) => a.ano >= 2019 && a.ano < ANO_POSSE);
+  if (!agora?.vitimas_homicidio || antes.length !== ANO_POSSE - 2019 || antes.some((a) => !a.vitimas_homicidio)) return null;
+  const soma = (k: "mortos" | "vitimas_homicidio") => antes.reduce((acc, a) => acc + (a[k] ?? 0), 0);
   const ssp: Ref = { url: seg.fontes[0].url, nome: "SSP-SP, estatísticas trimestrais" };
-  return { id: "cartaz-policia", nome: "Polícia", etiqueta: "Polícia", cor: "rosa", foto: FOTOS.policia, pre: `Em ${k.ultimo_ano_completo}, a polícia de Tarcísio matou`, num: [nf(k.mortos_ultimo_ano), ssp], pos: "pessoas",
-    legenda: ["Uma a cada ", [`${nf(k.horas_por_morte, 1)} horas`, ssp], `. ${seg.manchete_sub}`], carimbo: "Operação especial", mais: ["Mais sobre a polícia", "#seguranca"] };
+  const sspMensal: Ref = { url: seg.fontes[1].url, nome: "SSP-SP, ocorrências mensais" };
+  const quedaHom = Math.round((1 - agora.vitimas_homicidio / (soma("vitimas_homicidio") / antes.length)) * 100);
+  const policiaNaoCaiu = agora.mortos >= soma("mortos") / antes.length;
+  return { id: "cartaz-policia", nome: "Polícia", etiqueta: "Polícia", cor: "rosa", foto: FOTOS.policia,
+    pre: "A polícia de Tarcísio matou",
+    num: [nf(Math.round((agora.mortos / agora.vitimas_homicidio) * 100)), ssp],
+    pos: `pessoas para cada 100 assassinadas (homicídio doloso) ${periodoAte(j.ano, j.meses)}`,
+    legenda: ["Nos mesmos meses de 2019 a 2022, foram ", [`${nf(Math.round((soma("mortos") / soma("vitimas_homicidio")) * 100))} para cada 100`, ssp], ".",
+      ...(quedaHom > 0 && policiaNaoCaiu ? [" Os assassinatos caíram ", [`${nf(quedaHom)}%`, sspMensal] as Trecho, " em relação à média daqueles anos. As mortes pela polícia, não."] : [])],
+    carimbo: "Operação especial", mais: ["Mais sobre a polícia", "#seguranca"] };
 }
 
 /** Decisões em destaque: cada número vem do item, com a fonte do próprio item. Item que falta não vira cartaz. */
@@ -54,13 +68,13 @@ function cartazesDeAtos(atos: Atos): Cartaz[] {
     carimbo: "Reajuste aprovado", mais: ["Mais sobre a Sabesp", `#ato-${ag.id}`],
   });
 
-  const ed = ato("pec-reducao-piso-educacao-30-25-2024");
-  const ed25 = ed && numDe(ed, /^Novo piso/), ed30 = ed && numDe(ed, /^Piso anterior/), ed11 = ed && numDe(ed, /oposição/);
-  if (ed && ed25 && ed30 && ed11) cartazes.push({
-    id: "cartaz-educacao", nome: "Educação", etiqueta: "Educação", cor: "laranja", foto: FOTOS.professores, pre: "O piso da educação caiu para", num: ["25%", ed25], pos: "da receita de impostos",
-    legenda: ["Era ", ["30%", ed30], ". A Alesp aprovou a emenda do governador em novembro de 2024. Pela conta da oposição, até ", ["R$ 11,3 bilhões", ed11], " podem sair da educação.",
-      ...(ed.contraponto_url ? [" ", ["O governo Tarcísio jura que não é corte", refAto(ed, ed.contraponto_url)] as Trecho, "."] : [])],
-    carimbo: "Nota de corte", mais: ["Mais sobre a emenda", `#ato-${ed.id}`],
+  const pq = ato("pl-928-2026-extincao-fundos-institutos-pesquisa");
+  const pq15 = pq && numDe(pq, /institutos de pesquisa/), pq43 = pq && numDe(pq, /^Fundos a extinguir/);
+  if (pq && pq15 && pq43) cartazes.push({
+    id: "cartaz-pesquisa", nome: "Pesquisa", etiqueta: "Ciência", cor: "laranja", foto: FOTOS.pesquisa, pre: "Tarcísio quer extinguir", num: ["15 fundos", pq15], pos: "de institutos de pesquisa, como Butantan, Adolfo Lutz e Pasteur",
+    legenda: ["Estão entre os ", ["43", pq43], " fundos de um projeto que ele mandou à Alesp em 16 nov., com pedido de urgência. As sobras iriam para aposentadorias. A Academia Brasileira de Ciências e a SBPC pediram a retirada do projeto.",
+      ...(pq.contraponto_url ? [" O secretário da Casa Civil, Nerylson Lima, diz que ", ["“não é uma medida de corte fiscal”", refAto(pq, pq.contraponto_url)] as Trecho, "."] : [])],
+    carimbo: "Urgência", mais: ["Mais sobre o projeto", `#ato-${pq.id}`],
   });
   return cartazes;
 }

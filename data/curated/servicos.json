@@ -332,47 +332,64 @@
         "nome": "Apagão",
         "foto": "apagao",
         "num": [
-          "4,4 milhões",
+          "900 mil",
           {
-            "url": "https://www.dgabc.com.br/Noticia/4279330/enel-diz-que-apagao-em-sp-afetou-4-4-milhoes-de-clientes-o-dobro-do-divulgado-anteriormente",
-            "nome": "Diário do Grande ABC, com o Estadão"
+            "url": "https://www.metropoles.com/sao-paulo/apagao-em-sp-um-dia-apos-vendaval-50-mil-imoveis-seguem-sem-energia",
+            "nome": "Metrópoles"
           }
         ],
-        "rotulo": "de clientes da Enel ficaram sem luz em 10 dez. 2025, pelas contas que a própria empresa entregou à ANEEL",
+        "rotulo": "clientes da Enel ficaram sem luz em 7 dez., depois de um vendaval",
         "legenda": [
-          "No dia, a Enel falava em ",
+          "Um dia depois, ",
           [
-            "metade disso",
+            "50 mil",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/apagao-em-sp-um-dia-apos-vendaval-50-mil-imoveis-seguem-sem-energia",
+              "nome": "Metrópoles"
+            }
+          ],
+          " ainda estavam no escuro. A Enel culpou as rajadas de mais de 70 km/h. No apagão de 10 dez. 2025, foram ",
+          [
+            "4,4 milhões",
             {
               "url": "https://www.dgabc.com.br/Noticia/4279330/enel-diz-que-apagao-em-sp-afetou-4-4-milhoes-de-clientes-o-dobro-do-divulgado-anteriormente",
               "nome": "Diário do Grande ABC, com o Estadão"
             }
           ],
-          ". Em outubro de 2024, um temporal tinha deixado sem luz ",
-          [
-            "3,1 milhões",
-            {
-              "url": "https://www.cnnbrasil.com.br/infra/aneel-tem-maioria-pela-caducidade-da-enel-mas-diretor-geral-adia-decisao/",
-              "nome": "CNN Brasil"
-            }
-          ],
-          " de clientes."
-        ]
+          " de clientes, pelas contas que a própria empresa entregou à ANEEL."
+        ],
+        "pre": "Cerca de"
       },
       {
         "id": "multas",
-        "nome": "Multas da Enel",
+        "nome": "Concessão da Enel",
         "foto": "multas",
         "num": [
-          "R$ 374 milhões",
+          "4 de 5",
           {
-            "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
-            "nome": "Metrópoles, com números da ANEEL"
+            "url": "https://www.infomoney.com.br/economia/aneel-forma-maioria-para-recomendar-caducidade-da-concessao-da-enel-sao-paulo/",
+            "nome": "InfoMoney, com a Reuters"
           }
         ],
-        "rotulo": "em cinco multas da ANEEL contra a Enel em São Paulo, de 2019 a 2024",
+        "rotulo": "diretores da ANEEL votaram, até 17 nov., por recomendar o fim da concessão da Enel em São Paulo",
         "legenda": [
-          "A Enel pagou cerca de ",
+          "O diretor-geral, Sandoval Feitosa, pediu vista, e o caso ficou fora da última reunião do ano. A Justiça Federal chamou a demora de ",
+          [
+            "“desarrazoada e desproporcional”",
+            {
+              "url": "https://www.terra.com.br/noticias/brasil/cidades/justica-cobra-que-agencia-federal-decida-sobre-votacao-do-caso-enel-em-sp,4bd061220c3add795a1a0a2d3cd701c47znmo5hu.html",
+              "nome": "Terra, com o Estadão"
+            }
+          ],
+          ". De 2019 a 2024, a ANEEL multou a Enel em ",
+          [
+            "R$ 374 milhões",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
+              "nome": "Metrópoles, com números da ANEEL"
+            }
+          ],
+          ", e a empresa pagou cerca de ",
           [
             "R$ 29 milhões",
             {
@@ -380,24 +397,33 @@
               "nome": "Metrópoles, com números da ANEEL"
             }
           ],
-          ". Em dez. 2025, duas multas estavam na Justiça e uma, em recurso."
-        ]
+          "."
+        ],
+        "pre": ""
       },
       {
         "id": "dividendos",
         "nome": "Lucro da Sabesp",
         "foto": "dividendos",
-        "pre": "Até",
+        "pre": "",
         "num": [
-          "100%",
+          "R$ 2,6 bilhões",
           {
-            "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
-            "nome": "Agência Brasil, com o Instituto Água e Saneamento"
+            "url": "https://www.infomoney.com.br/mercados/sabesp-sbps3-aprova-r-26-bilhoes-em-proventos-veja-quem-tem-direito/",
+            "nome": "InfoMoney"
           }
         ],
-        "rotulo": "do lucro da Sabesp poderá ir para os acionistas a partir de 2030",
+        "rotulo": "do lucro de janeiro a setembro de 2026 vão para os acionistas da Sabesp, anunciou a empresa em 5 nov.",
         "legenda": [
-          "Antes da venda, eram ",
+          "É metade do lucro dos nove meses, como manda a nova política de dividendos para ",
+          [
+            "2026 e 2027",
+            {
+              "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+              "nome": "Agência Brasil, com o Instituto Água e Saneamento"
+            }
+          ],
+          ". Antes da venda, eram ",
           [
             "25%",
             {
@@ -405,15 +431,23 @@
               "nome": "Agência Brasil, com o Instituto Água e Saneamento"
             }
           ],
-          ". Em 2026 e 2027, o teto é de ",
+          ". A partir de 2030, poderá ser ",
           [
-            "50%",
+            "até 100%",
             {
               "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
               "nome": "Agência Brasil, com o Instituto Água e Saneamento"
             }
           ],
-          "."
+          ". Em um ano, a empresa ficou com ",
+          [
+            "249",
+            {
+              "url": "https://filemanager-cdn.mziq.com/published/9e47ee51-f833-4a23-af98-2bac9e54e0b3/0893b718-acaa-4fb8-af6e-629cd24dd620",
+              "nome": "Sabesp, resultados do 3º trimestre de 2026"
+            }
+          ],
+          " empregados a menos."
         ]
       }
     ],
@@ -842,7 +876,7 @@
     "notas": [
       "A E. coli vive no intestino de pessoas e animais. A portaria do Ministério da Saúde sobre água potável a trata como indicador de contaminação por fezes e não admite a bactéria em nenhuma amostra de 100 mL da rede de distribuição. As amostras contadas são as análises de rotina que a própria Sabesp faz e entrega todo mês ao Ministério da Saúde, de janeiro a setembro de cada ano. Em 2019 e 2020, a Sabesp entregou menos análises. Mesmo na proporção de amostras positivas, 2026 é o pior ano desde 2019. A vigilância cabe às prefeituras e à Secretaria da Saúde de Tarcísio. Quem regula a Sabesp é a Arsesp, agência do governo Tarcísio.",
       "A tarifa de luz é aprovada pela ANEEL, do governo federal, e o contrato da Enel também é federal. A Eletropaulo foi vendida em 1998, no governo Mário Covas (PSDB).",
-      "Em novembro de 2023, no meio de um apagão da Enel, Tarcísio defendeu a venda da Sabesp dizendo que o contrato dela não seria frouxo. Em 16 dez. 2025, anunciou com o ministro de Minas e Energia e o prefeito Ricardo Nunes o pedido de fim do contrato da Enel. Em 17 nov., quatro dos cinco diretores da ANEEL votaram por recomendar esse fim, mas o diretor-geral adiou a decisão, que cabe ao governo federal."
+      "Em novembro de 2023, no meio de um apagão da Enel, Tarcísio defendeu a venda da Sabesp dizendo que o contrato dela não seria frouxo. Em 16 dez. 2025, anunciou com o ministro de Minas e Energia e o prefeito Ricardo Nunes o pedido de fim do contrato da Enel. A decisão cabe ao governo federal."
     ],
     "fontes": [
       {
@@ -870,10 +904,6 @@
         "veiculo": "Diário do Grande ABC, apagão de dezembro de 2025"
       },
       {
-        "url": "https://www.cnnbrasil.com.br/infra/aneel-tem-maioria-pela-caducidade-da-enel-mas-diretor-geral-adia-decisao/",
-        "veiculo": "CNN Brasil, voto da ANEEL sobre a Enel"
-      },
-      {
         "url": "https://www.metropoles.com/sao-paulo/enel-374-milhoes-em-multas-desde-2020",
         "veiculo": "Metrópoles, multas da Enel"
       },
@@ -892,6 +922,26 @@
       {
         "url": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
         "veiculo": "IBGE, malha dos municípios de São Paulo"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/apagao-em-sp-um-dia-apos-vendaval-50-mil-imoveis-seguem-sem-energia",
+        "veiculo": "Metrópoles, apagão de dezembro de 2026"
+      },
+      {
+        "url": "https://www.infomoney.com.br/economia/aneel-forma-maioria-para-recomendar-caducidade-da-concessao-da-enel-sao-paulo/",
+        "veiculo": "InfoMoney, votos da ANEEL sobre a concessão da Enel"
+      },
+      {
+        "url": "https://www.terra.com.br/noticias/brasil/cidades/justica-cobra-que-agencia-federal-decida-sobre-votacao-do-caso-enel-em-sp,4bd061220c3add795a1a0a2d3cd701c47znmo5hu.html",
+        "veiculo": "Terra, a Justiça Federal e a demora da ANEEL"
+      },
+      {
+        "url": "https://filemanager-cdn.mziq.com/published/9e47ee51-f833-4a23-af98-2bac9e54e0b3/0893b718-acaa-4fb8-af6e-629cd24dd620",
+        "veiculo": "Sabesp, resultados do 3º trimestre de 2026"
+      },
+      {
+        "url": "https://www.infomoney.com.br/mercados/sabesp-sbps3-aprova-r-26-bilhoes-em-proventos-veja-quem-tem-direito/",
+        "veiculo": "InfoMoney, proventos da Sabesp sobre o lucro de 2026"
       }
     ]
   },
@@ -941,25 +991,33 @@
         "id": "efetivos",
         "nome": "Professores faltando",
         "foto": "educacaoEfetivos",
-        "pre": "Pelo menos",
+        "pre": "Só",
         "num": [
-          "40.155",
+          "5 mil",
           {
-            "url": "https://iclnoticias.com.br/?p=74477",
-            "nome": "ICL Notícias, com a Folhapress"
+            "url": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/",
+            "nome": "Agência SP"
           }
         ],
-        "rotulo": "professores efetivos faltavam na rede estadual, pela conta do Ministério Público na ação de março de 2025",
+        "rotulo": "vagas de professor efetivo no concurso que Tarcísio abriu em 19 nov., com inscrições até 15 fev. 2027",
         "legenda": [
-          "O MP foi à Justiça para obrigar Tarcísio a contratar professores, diretores e supervisores efetivos. Faltavam também ",
+          "Em março de 2025, o Ministério Público contou que faltavam pelo menos ",
           [
-            "1.177",
+            "40.155",
             {
               "url": "https://iclnoticias.com.br/promotoria-acao-tarcisio-professores-em-sp/",
               "nome": "ICL Notícias, com a Folhapress"
             }
           ],
-          " diretores de escola."
+          " professores efetivos na rede estadual e foi à Justiça para obrigar Tarcísio a contratar. A Secretaria da Educação diz que chamou ",
+          [
+            "15 mil",
+            {
+              "url": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/",
+              "nome": "Agência SP"
+            }
+          ],
+          " professores do concurso de 2023."
         ]
       },
       {
@@ -967,32 +1025,41 @@
         "nome": "Educação especial",
         "foto": "educacaoEspecial",
         "num": [
-          "42.500",
+          "7.659",
           {
-            "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
-            "nome": "Tribunal de Contas do Estado"
+            "url": "https://tce.sp.gov.br/sites/default/files/publicacoes/Um%20Ano%20da%20Nova%20Politica%20de%20Educa%C3%A7%C3%A3o%20especial.pdf",
+            "nome": "Tribunal de Contas do Estado, com o CNJ"
           }
         ],
-        "rotulo": "alunos da educação especial ficaram sem atendimento especializado, pela auditoria do Tribunal de Contas publicada em 2025",
+        "rotulo": "processos novos na Justiça de São Paulo pedindo profissional de apoio para alunos com deficiência, em escolas de qualquer rede, de janeiro a agosto de 2026",
         "legenda": [
-          "Eram ",
+          "Foram ",
           [
-            "51,8%",
+            "7",
+            {
+              "url": "https://tce.sp.gov.br/sites/default/files/publicacoes/Um%20Ano%20da%20Nova%20Politica%20de%20Educa%C3%A7%C3%A3o%20especial.pdf",
+              "nome": "Tribunal de Contas do Estado, com o CNJ"
+            }
+          ],
+          " em 2020 e ",
+          [
+            "9.415",
+            {
+              "url": "https://tce.sp.gov.br/sites/default/files/publicacoes/Um%20Ano%20da%20Nova%20Politica%20de%20Educa%C3%A7%C3%A3o%20especial.pdf",
+              "nome": "Tribunal de Contas do Estado, com o CNJ"
+            }
+          ],
+          " em 2025. Na rede estadual, a auditoria do Tribunal de Contas de 2025 achou ",
+          [
+            "42.500",
             {
               "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
               "nome": "Tribunal de Contas do Estado"
             }
           ],
-          " deles. Em ",
-          [
-            "160",
-            {
-              "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
-              "nome": "Tribunal de Contas do Estado"
-            }
-          ],
-          " cidades do estado, nenhuma escola é acessível, diz o Tribunal de Contas."
-        ]
+          " alunos da educação especial sem atendimento especializado."
+        ],
+        "pre": ""
       },
       {
         "id": "merenda",
@@ -1043,10 +1110,6 @@
         "veiculo": "ICL Notícias, ação do Ministério Público"
       },
       {
-        "url": "https://iclnoticias.com.br/?p=74477",
-        "veiculo": "ICL Notícias, professores que faltam"
-      },
-      {
         "url": "https://tce.sp.gov.br/6524-auditoria-tce-revela-falhas-estruturais-e-pedagogicas-inclusao-escolar-alunos-com-deficiencia",
         "veiculo": "Tribunal de Contas do Estado, educação especial"
       },
@@ -1061,6 +1124,14 @@
       {
         "url": "https://www.brasil247.com/regionais/sudeste/tarcisio-e-cobrado-pelo-trubunal-de-contas-por-ma-administracao-em-educacao-e-seguranca",
         "veiculo": "Brasil 247, professores temporários em 2024"
+      },
+      {
+        "url": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/",
+        "veiculo": "Agência SP, concurso para professores de 2026"
+      },
+      {
+        "url": "https://tce.sp.gov.br/sites/default/files/publicacoes/Um%20Ano%20da%20Nova%20Politica%20de%20Educa%C3%A7%C3%A3o%20especial.pdf",
+        "veiculo": "Tribunal de Contas do Estado, um ano da nova política de educação especial"
       }
     ]
   },
@@ -1152,15 +1223,23 @@
         "nome": "Imposto não cobrado",
         "foto": "economiaFazenda",
         "num": [
-          "R$ 73 bilhões",
+          "R$ 83 bilhões",
           {
-            "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
-            "nome": "Metrópoles"
+            "url": "https://www.tce.sp.gov.br/6524-tce-aprova-com-ressalvas-contas-governador-sp-e-relator-alerta-para-necessidade-modernizacao",
+            "nome": "Tribunal de Contas do Estado, contas de 2025"
           }
         ],
-        "rotulo": "em impostos que Tarcísio deixou de cobrar em 2025",
+        "rotulo": "em impostos que Tarcísio deve deixar de cobrar em 2026, pela previsão citada pelo Tribunal de Contas",
         "legenda": [
-          "A Secretaria da Fazenda diz que, dos ",
+          "Em 2025, foram ",
+          [
+            "R$ 73 bilhões",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/tce-ve-orcamento-paralelo-com-incentivos-fiscais-da-gestao-tarcisio",
+              "nome": "Metrópoles"
+            }
+          ],
+          ". A Secretaria da Fazenda diz que, dos ",
           [
             "266",
             {
@@ -1177,7 +1256,8 @@
             }
           ],
           "."
-        ]
+        ],
+        "pre": ""
       },
       {
         "id": "parque",
@@ -1224,24 +1304,41 @@
         "nome": "Propaganda",
         "foto": "economiaPropaganda",
         "num": [
-          "R$ 342 milhões",
+          "R$ 18,2 milhões",
           {
-            "url": "https://cnnbrasil.com.br/politica/governo-de-sp-turbina-verba-para-secretaria-de-kassab-e-propaganda/",
+            "url": "https://www.cnnbrasil.com.br/eleicoes/tarcisio-eleva-verba-de-comunicacao-da-seguranca-publica-em-ano-eleitoral/",
             "nome": "CNN Brasil"
           }
         ],
-        "rotulo": "que Tarcísio propôs gastar em propaganda em 2025",
+        "rotulo": "em 15 meses na nova contratação de comunicação da Secretaria da Segurança Pública, prevista em fevereiro, ano de eleição",
         "legenda": [
-          "Para 2024, depois do corte da Alesp, ficaram ",
+          "O contrato em vigor, só de assessoria de imprensa, custava ",
           [
-            "R$ 155 milhões",
+            "R$ 6,7 milhões",
+            {
+              "url": "https://www.cnnbrasil.com.br/eleicoes/tarcisio-eleva-verba-de-comunicacao-da-seguranca-publica-em-ano-eleitoral/",
+              "nome": "CNN Brasil"
+            }
+          ],
+          " no mesmo período. A gestão Tarcísio fala em ",
+          [
+            "“comunicação pública eficiente”",
+            {
+              "url": "https://www.cnnbrasil.com.br/eleicoes/tarcisio-eleva-verba-de-comunicacao-da-seguranca-publica-em-ano-eleitoral/",
+              "nome": "CNN Brasil"
+            }
+          ],
+          ". Para 2025, Tarcísio tinha proposto gastar ",
+          [
+            "R$ 342 milhões",
             {
               "url": "https://cnnbrasil.com.br/politica/governo-de-sp-turbina-verba-para-secretaria-de-kassab-e-propaganda/",
               "nome": "CNN Brasil"
             }
           ],
-          "."
-        ]
+          " em propaganda."
+        ],
+        "pre": "Até"
       }
     ],
     "notas": [
@@ -1289,6 +1386,10 @@
       {
         "url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69304-09.01.2025.html",
         "veiculo": "Alesp, Decreto 69.304"
+      },
+      {
+        "url": "https://www.cnnbrasil.com.br/eleicoes/tarcisio-eleva-verba-de-comunicacao-da-seguranca-publica-em-ano-eleitoral/",
+        "veiculo": "CNN Brasil, comunicação da Segurança Pública"
       }
     ]
   },
@@ -1300,20 +1401,28 @@
     "contas": [],
     "cartazes": [
       {
-        "nome": "Casas vazias",
+        "nome": "Falta de moradia",
         "cor": "papel",
         "foto": "moradiaVazio",
-        "pre": "No Censo de 2022, o estado tinha mais de",
+        "pre": "Faltam",
         "num": [
-          "2,1",
+          "1,25 milhão",
           {
-            "url": "https://apisidra.ibge.gov.br/values/t/4711/n1/all/n3/35/n6/3550308/v/617,1000617/p/all/c3/59993,2505,60002,60003",
-            "nome": "IBGE, Censo 2022"
+            "url": "https://fjp.mg.gov.br/deficit-habitacional-recua-34-no-brasil-e-soma-5-773-983-domicilios/",
+            "nome": "Fundação João Pinheiro"
           }
         ],
-        "pos": "milhões de casas e apartamentos vazios",
+        "pos": "de moradias no estado em 2024, o maior déficit do país em número",
         "legenda": [
-          "Em maio de 2026, ",
+          "No Censo de 2022, havia mais de ",
+          [
+            "2,1 milhões",
+            {
+              "url": "https://apisidra.ibge.gov.br/values/t/4711/n1/all/n3/35/n6/3550308/v/617,1000617/p/all/c3/59993,2505,60002,60003",
+              "nome": "IBGE, Censo 2022"
+            }
+          ],
+          " de casas e apartamentos vazios no estado. Em maio de 2026, ",
           [
             "159.290",
             {
@@ -1321,15 +1430,7 @@
               "nome": "Agência Brasil, com a UFMG"
             }
           ],
-          " pessoas viviam na rua no estado. Faltam ",
-          [
-            "1,25 milhão",
-            {
-              "url": "https://diariodocomercio.com.br/economia/deficit-habitacional-minas-gerais/",
-              "nome": "Diário do Comércio, com a Fundação João Pinheiro"
-            }
-          ],
-          " de moradias no estado, o maior déficit do país em número."
+          " pessoas viviam na rua."
         ]
       }
     ],
@@ -1395,15 +1496,39 @@
         "nome": "Venda de imóveis",
         "foto": "moradiaVenda",
         "num": [
-          "R$ 1,3 bilhão",
+          "25",
           {
-            "url": "https://apublica.org/2026/07/governo-tarcisio-vende-imoveis-publicos-em-plataforma-com-pouca-transparencia/",
-            "nome": "Agência Pública"
+            "url": "https://www.metropoles.com/sao-paulo/gestao-tarcisio-desiste-de-leiloar-imoveis-ligados-a-institutos-de-pesquisa",
+            "nome": "Metrópoles"
           }
         ],
-        "rotulo": "com a venda de imóveis do estado e de cotas do fundo imobiliário dele em 2025",
+        "rotulo": "imóveis do estado que Tarcísio ainda quer leiloar, depois de tirar 33 da lista em 7 dez.",
         "legenda": [
-          "Para 2026, a meta é ",
+          "O projeto que ele mandou à Alesp em 25 nov. tinha ",
+          [
+            "58",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/gestao-tarcisio-desiste-de-leiloar-imoveis-ligados-a-institutos-de-pesquisa",
+              "nome": "Metrópoles"
+            }
+          ],
+          ", entre eles fazendas experimentais de institutos de pesquisa e um presídio feminino. A gestão Tarcísio diz que são bens que ",
+          [
+            "“não atendem às suas necessidades atuais”",
+            {
+              "url": "https://www.metropoles.com/sao-paulo/lista-de-lugares-que-tarcisio-quer-leiloar-inclui-cadeia-e-area-de-pesquisa",
+              "nome": "Metrópoles"
+            }
+          ],
+          ". Em 2025, a venda de imóveis e cotas rendeu ",
+          [
+            "R$ 1,3 bilhão",
+            {
+              "url": "https://apublica.org/2026/07/governo-tarcisio-vende-imoveis-publicos-em-plataforma-com-pouca-transparencia/",
+              "nome": "Agência Pública"
+            }
+          ],
+          ". Para 2026, a meta é ",
           [
             "R$ 2,4 bilhões",
             {
@@ -1411,15 +1536,9 @@
               "nome": "Agência Pública"
             }
           ],
-          ". Tarcísio, em outubro de 2024: ",
-          [
-            "“Não dá para ficar se apegando à área, patrimônio.”",
-            {
-              "url": "https://iclnoticias.com.br/economia/tarcisio-diz-nao-se-apegar-a-patrimonio/",
-              "nome": "ICL Notícias"
-            }
-          ]
-        ]
+          "."
+        ],
+        "pre": ""
       }
     ],
     "notas": [
@@ -1441,10 +1560,6 @@
         "veiculo": "CartaCapital, pessoas em situação de rua em 2023"
       },
       {
-        "url": "https://diariodocomercio.com.br/economia/deficit-habitacional-minas-gerais/",
-        "veiculo": "Diário do Comércio, déficit habitacional"
-      },
-      {
         "url": "https://sbtnews.sbt.com.br/noticia/brasil/43-mil-casas-serao-construidas-em-231-cidades-paulistas-diz-governo-de-sp",
         "veiculo": "SBT News, meta de moradias"
       },
@@ -1461,8 +1576,16 @@
         "veiculo": "Agência Pública, venda de imóveis"
       },
       {
-        "url": "https://iclnoticias.com.br/economia/tarcisio-diz-nao-se-apegar-a-patrimonio/",
-        "veiculo": "ICL Notícias, frase de Tarcísio sobre os imóveis"
+        "url": "https://fjp.mg.gov.br/deficit-habitacional-recua-34-no-brasil-e-soma-5-773-983-domicilios/",
+        "veiculo": "Fundação João Pinheiro, déficit habitacional"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/gestao-tarcisio-desiste-de-leiloar-imoveis-ligados-a-institutos-de-pesquisa",
+        "veiculo": "Metrópoles, lista de imóveis reduzida"
+      },
+      {
+        "url": "https://www.metropoles.com/sao-paulo/lista-de-lugares-que-tarcisio-quer-leiloar-inclui-cadeia-e-area-de-pesquisa",
+        "veiculo": "Metrópoles, imóveis que o governo quer leiloar"
       }
     ]
   }

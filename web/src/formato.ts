@@ -3,6 +3,8 @@
 export const nf = (v: number, casas = 0) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 export const MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+/** "de janeiro a setembro de 2026", ou "em 2026" quando o ano já fechou. */
+export const periodoAte = (ano: number, meses: number) => (meses === 12 ? `em ${ano}` : `de janeiro a ${MESES_LONGOS[meses - 1]} de ${ano}`);
 export const SEMANA = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
 
 const UM_DIA_MS = 86_400_000;

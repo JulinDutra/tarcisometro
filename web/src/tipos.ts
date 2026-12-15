@@ -59,8 +59,9 @@ export interface Trilhos {
 export interface Ano { ano: number; mortos: number; pm_servico: number; pm_folga: number; pc: number; vitimas_homicidio: number; mortos_por_100_homicidios: number; completo: boolean; trimestres: number; governo: string }
 export interface Seguranca {
   titulo: string; manchete: string; manchete_sub: string; texto: string[]; notas: string[]; fontes: (Fonte & { nome?: string })[];
-  comparacao_baseline: { texto: string; ic95: [number, number]; veredito: string; razao: number; periodo_a: string; periodo_b: string };
+  comparacao_baseline: { texto: string; ic95: [number, number]; veredito: string; razao: number; taxa_a: number; taxa_b: number; periodo_a: string; periodo_b: string };
   kpis: { ultimo_ano_completo: number; mortos_ultimo_ano: number; horas_por_morte: number; variacao_vs_base_pct: number; mortos_mandato: number; ultimo_trimestre: string };
+  janela: { ano: number; meses: number; anos: { ano: number; mortos: number; mortos_ultimo_tri: number; vitimas_homicidio: number | null }[] };
   serie_anual: Ano[];
 }
 

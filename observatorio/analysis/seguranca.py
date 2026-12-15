@@ -41,6 +41,21 @@ def _homicidios_anuais() -> pd.DataFrame:
     return df
 
 
+def _janela(est: pd.DataFrame) -> dict:
+    """Os meses do ano mais recente já publicados e o último trimestre, contra os mesmos meses de cada ano."""
+    ano = int(est.ano.max())
+    tri = int(est[est.ano == ano].trimestre.max())
+    mortos = est[est.trimestre <= tri].groupby("ano").mortos_total.sum()
+    ultimo_tri = est[est.trimestre == tri].groupby("ano").mortos_total.sum()
+    hom = storage.read(
+        "SELECT ano, sum(valor) AS vitimas FROM silver.ssp_ocorrencias_mensais "
+        "WHERE delito_id = ? AND mes <= ? GROUP BY ano", [VITIMAS_HOMICIDIO_ID, tri * 3]).set_index("ano").vitimas
+    return {"ano": ano, "meses": tri * 3,
+            "anos": [{"ano": int(a), "mortos": int(m), "mortos_ultimo_tri": int(ultimo_tri[a]),
+                      "vitimas_homicidio": None if a not in hom.index else int(hom[a])}
+                     for a, m in mortos.items()]}
+
+
 def build() -> dict:
     tri = _trimestral()
     est = tri[tri.regiao == "estado"].copy()
@@ -124,6 +139,7 @@ def build() -> dict:
             "trimestres_mandato": int(len(mand)),
             "ultimo_trimestre": mand.periodo.max(),
         },
+        "janela": _janela(est),
         "serie_anual": [
             {"ano": int(r.ano), "mortos": int(r.mortos_total), "pm_servico": int(r.mortos_pm_servico),
              "pm_folga": int(r.mortos_pm_folga), "pc": int(r.mortos_pc_servico + r.mortos_pc_folga),
